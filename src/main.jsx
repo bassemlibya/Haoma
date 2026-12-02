@@ -1,0 +1,92 @@
+import React, { useEffect, useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import './styles.css';
+
+const copy = {
+  ar: {
+    nav: { about: 'من نحن', services: 'خدماتنا', products: 'منتجاتنا', why: 'لماذا هاوما', contact: 'تواصل معنا' },
+    hero: {
+      eyebrow: 'هندسة برمجيات وحلول رقمية',
+      title: 'نحوّل الأفكار إلى أنظمة تصنع المستقبل.',
+      text: 'نطوّر البرمجيات، ونبني الأنظمة الذكية، ونقدم حلولاً تقنية متكاملة تساعد المؤسسات والأعمال على العمل بكفاءة أعلى، واتخاذ قرارات أفضل، ومواكبة المستقبل الرقمي.',
+      primary: 'اكتشف حلولنا', secondary: 'ابدأ محادثة', stat1: 'منتجات رقمية', stat2: 'حلول قابلة للتوسع', stat3: 'مدن نخدمها',
+      scroll: 'استكشف HAOMA'
+    },
+    about: { label: '01 / من نحن', title: 'التكنولوجيا ليست مجرد أدوات. إنها بنية تصنع فرصاً جديدة.', text1: 'HAOMA | هاوما شركة متخصصة في هندسة البرمجيات وتطوير الأنظمة الإلكترونية والحلول التقنية المتكاملة.', text2: 'نعمل على ابتكار وتطوير حلول رقمية تجمع بين قوة التكنولوجيا، ودقة التصميم، وذكاء إدارة العمليات، بهدف مساعدة المؤسسات والشركات على تطوير أعمالها وتحسين كفاءتها التشغيلية.', quote: 'نبني الحلول التقنية، ونصمم إمكانات المستقبل.' },
+    services: { label: '02 / خدماتنا', title: 'حلول تقنية مصممة حول احتياجاتك الحقيقية.', intro: 'من الفكرة إلى التشغيل، نربط الاستراتيجية بالهندسة لنصنع أنظمة عملية، آمنة، وقابلة للنمو.', items: [
+      ['01', 'هندسة وتطوير البرمجيات', 'أنظمة وبرامج مخصصة تبدأ بتحليل المتطلبات وتنتهي بتجربة موثوقة قابلة للتوسع.'],
+      ['02', 'الأنظمة الإدارية والمؤسسية', 'حلول ERP لإدارة الموارد والعمليات والمبيعات والمخزون والموظفين والبيانات.'],
+      ['03', 'تطبيقات الهواتف والمنصات الرقمية', 'تجارب Android وiOS ومنصات إلكترونية سريعة لخدمات رقمية أكثر قرباً من عملائك.'],
+      ['04', 'الذكاء الاصطناعي والأتمتة', 'تحليل البيانات وأتمتة المهام المتكررة لدعم القرار ورفع الإنتاجية.'],
+      ['05', 'البنية التقنية وأمن المعلومات', 'قواعد بيانات، تخزين، صلاحيات، حماية ونسخ احتياطي مبنية على أسس متينة.'],
+      ['06', 'الاستشارات والتحول الرقمي', 'هندسة الحلول وتحديث الأنظمة وتحويل الإجراءات التقليدية إلى عمليات رقمية.']
+    ] },
+    products: { label: '03 / محفظتنا', title: 'منتجات تحمل اسم HAOMA إلى قطاعات مختلفة.', intro: 'منظومات متخصصة، لكل منها وظيفة واضحة وتأثير قابل للقياس. نعرض حالة كل منتج بوضوح.', available: 'متاح', beta: 'تجريبي', building: 'قيد التطوير', items: [
+      ['HAOMA EDU', 'أنظمة التعليم والإدارة المدرسية', 'إدارة الطلاب والمعلمين والفصول والجداول والامتحانات والتقارير من مساحة واحدة.', 'متاح', 'edu'],
+      ['HAOMA OIL', 'الأنظمة الصناعية والتجارية', 'نظام متكامل لمراكز تغيير الزيوت وقطع الغيار، من نقطة البيع حتى التقارير التشغيلية.', 'متاح', 'oil'],
+      ['HAOMA FINANCE', 'الحلول المالية', 'إدارة المصروفات والإيرادات والميزانيات والتقارير والتحليلات المالية.', 'تجريبي', 'finance'],
+      ['HAOMA NEXUS', 'المنصات الرقمية والتجارة', 'منظومة منصات مترابطة للتجارة والخدمات والتوصيل والتنقل وإدارة الأعمال.', 'قيد التطوير', 'nexus'],
+      ['HAOMA INDUSTRIAL', 'الحلول الصناعية', 'إدارة الخزانات والمخزون والعمليات الصناعية وتحليل المؤشرات التشغيلية.', 'قيد التطوير', 'industrial'],
+      ['HAOMA MOBILITY', 'الموقع والتنقل الذكي', 'خرائط وملاحة وخدمات مواقع وحلول رقمية مرتبطة بالتنقل والخدمات الميدانية.', 'تجريبي', 'mobility']
+    ] },
+    why: { label: '04 / لماذا HAOMA', title: 'هندسة مدروسة. أثر واضح.', items: [['01', 'هندسة برمجية مدروسة', 'معمارية قابلة للصيانة والتوسع، لا حلول مؤقتة.'], ['02', 'أتمتة ذكية', 'نبسّط الإجراءات ونقلل الأعمال اليدوية ونرفع كفاءة التشغيل.'], ['03', 'الخصوصية وأمن البيانات', 'حماية المعلومات والتحكم في الوصول جزء من التصميم منذ البداية.'], ['04', 'حلول مصممة حسب الاحتياج', 'لا نؤمن بحل واحد للجميع؛ نبني ما يناسب طبيعة نشاطك.'], ['05', 'دعم وتطوير مستمر', 'نرافقك بعد الإطلاق بالتحديثات والتحسينات والمساندة التقنية.']] },
+    vision: { label: '05 / توجهنا', visionTitle: 'رؤيتنا', vision: 'أن نكون من الشركات التقنية الرائدة في تطوير الأنظمة الإلكترونية والحلول الرقمية، وأن نساهم في بناء مستقبل أكثر ذكاءً وكفاءة للأعمال والمؤسسات في ليبيا والمنطقة.', missionTitle: 'رسالتنا', mission: 'تقديم حلول تقنية مبتكرة وعملية، تجمع بين الجودة الهندسية والابتكار وسهولة الاستخدام، وتساعد عملاءنا على تحقيق أهدافهم من خلال التكنولوجيا.', valuesTitle: 'قيمنا', values: ['الابتكار والتطوير', 'الجودة والموثوقية', 'الخصوصية والأمان', 'الشفافية والاحترافية', 'التركيز على احتياجات العملاء', 'الاستدامة والتوسع التقني'] },
+    contact: { label: '06 / تواصل معنا', title: 'لنبنِ معاً ما هو قادم.', text: 'هل لديك فكرة أو مشروع أو تحتاج إلى تطوير نظام تقني لأعمالك؟ يسعدنا التواصل معك ودراسة احتياجاتك وتقديم الحل المناسب.', phoneLabel: 'الهاتف', webLabel: 'الموقع الإلكتروني', areaLabel: 'نطاق العمل', area: 'ليبيا — بنغازي، طرابلس، سبها، ومختلف المدن الليبية', cta: 'تحدث مع فريقنا' },
+    footer: 'Technology. Engineered for Progress.'
+  },
+  en: {
+    nav: { about: 'About', services: 'Services', products: 'Products', why: 'Why HAOMA', contact: 'Contact' },
+    hero: { eyebrow: 'Software engineering & digital solutions', title: 'We turn ideas into systems that shape what’s next.', text: 'We build software, intelligent systems and integrated technology solutions that help organizations work smarter, make better decisions and move confidently into the digital future.', primary: 'Explore solutions', secondary: 'Start a conversation', stat1: 'Digital products', stat2: 'Scalable solutions', stat3: 'Cities we serve', scroll: 'Explore HAOMA' },
+    about: { label: '01 / About us', title: 'Technology is more than tools. It is an architecture for opportunity.', text1: 'HAOMA is a software engineering company focused on electronic systems and integrated digital solutions.', text2: 'We combine the power of technology, the precision of design and the intelligence of operations to help organizations grow and operate better.', quote: 'We build technical solutions and design the potential of tomorrow.' },
+    services: { label: '02 / Services', title: 'Technology shaped around the reality of your business.', intro: 'From idea to operation, we connect strategy with engineering to build practical, secure and scalable systems.', items: [['01','Software engineering','Custom systems that begin with requirements and end with a trusted, scalable experience.'],['02','Enterprise systems','ERP solutions for resources, operations, sales, inventory, people and data.'],['03','Mobile apps & platforms','Fast Android, iOS and web experiences that bring digital services closer to customers.'],['04','AI & automation','Data intelligence and automated workflows that support decisions and increase productivity.'],['05','Infrastructure & security','Databases, storage, access control, protection and backup built on solid foundations.'],['06','Consulting & digital transformation','Solution architecture, system modernization and the shift from manual to digital operations.']] },
+    products: { label: '03 / Our portfolio', title: 'Products carrying the HAOMA name into new sectors.', intro: 'Focused systems, each with a clear job and measurable impact. Every product has a transparent status.', available: 'Available', beta: 'Pilot', building: 'In development', items: [['HAOMA EDU','Education & school administration','Manage students, teachers, classes, schedules, exams and reports from one place.','Available','edu'],['HAOMA OIL','Industrial & commercial systems','An end-to-end platform for oil-change centers and parts, from POS to operations reporting.','Available','oil'],['HAOMA FINANCE','Financial solutions','Manage expenses, revenue, budgets, reporting and financial analysis.','Pilot','finance'],['HAOMA NEXUS','Digital platforms & commerce','Connected platforms for commerce, services, delivery, mobility and business operations.','In development','nexus'],['HAOMA INDUSTRIAL','Industrial solutions','Tank, inventory and industrial operations management with live performance insight.','In development','industrial'],['HAOMA MOBILITY','Smart mobility & location','Maps, navigation, location services and digital tools for field operations.','Pilot','mobility']] },
+    why: { label: '04 / Why HAOMA', title: 'Thoughtful engineering. Visible impact.', items: [['01','Engineered with intent','Maintainable, scalable architecture—not temporary fixes.'],['02','Intelligent automation','We simplify workflows, reduce manual work and improve operational efficiency.'],['03','Privacy & data security','Information protection and access control are designed in from the start.'],['04','Built around your needs','There is no one-size-fits-all answer. We build for your context.'],['05','Continuous support','We stay with you after launch through updates, improvements and technical care.']] },
+    vision: { label: '05 / Our direction', visionTitle: 'Vision', vision: 'To become a leading technology company in electronic systems and digital solutions, contributing to a smarter, more efficient future for businesses and institutions in Libya and the region.', missionTitle: 'Mission', mission: 'To deliver innovative, practical technology that brings together engineering quality, creativity and ease of use—helping our clients reach their goals through technology.', valuesTitle: 'Values', values: ['Innovation & growth','Quality & reliability','Privacy & security','Transparency & professionalism','Customer focus','Sustainable scale'] },
+    contact: { label: '06 / Contact', title: 'Let’s build what’s next.', text: 'Have an idea, a project or a business system in mind? We would be glad to understand your needs and shape the right solution.', phoneLabel: 'Phone', webLabel: 'Website', areaLabel: 'Working across', area: 'Libya — Benghazi, Tripoli, Sabha and cities across the country', cta: 'Talk to our team' },
+    footer: 'Technology. Engineered for Progress.'
+  }
+};
+
+function Arrow() { return <span className="arrow">↗</span>; }
+
+function App() {
+  const [lang, setLang] = useState('ar');
+  const [menuOpen, setMenuOpen] = useState(false);
+  const t = copy[lang];
+  const rtl = lang === 'ar';
+  useEffect(() => { document.documentElement.lang = lang; document.documentElement.dir = rtl ? 'rtl' : 'ltr'; }, [lang, rtl]);
+  const jump = (id) => { setMenuOpen(false); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); };
+
+  return <div className="site-shell">
+    <div className="topline"><span>HAOMA / هاوما</span><span>{rtl ? 'شركة هاوما للأنظمة الإلكترونية والحلول التقنية.' : 'Electronic systems & technology solutions.'}</span></div>
+    <header className="navbar">
+      <a className="brand" href="#top" onClick={(e) => { e.preventDefault(); jump('top'); }}><img src="/assets/haoma_purple_transparent.png" alt="HAOMA" /></a>
+      <nav className={menuOpen ? 'nav-links open' : 'nav-links'}>
+        <a href="#about" onClick={() => jump('about')}>{t.nav.about}</a><a href="#services" onClick={() => jump('services')}>{t.nav.services}</a><a href="#products" onClick={() => jump('products')}>{t.nav.products}</a><a href="#why" onClick={() => jump('why')}>{t.nav.why}</a><a href="#contact" onClick={() => jump('contact')}>{t.nav.contact}</a>
+      </nav>
+      <div className="nav-actions"><button className="lang-toggle" onClick={() => setLang(rtl ? 'en' : 'ar')}>{rtl ? 'EN' : 'عربي'}</button><button className="menu-btn" aria-label="Menu" onClick={() => setMenuOpen(!menuOpen)}><span></span><span></span></button></div>
+    </header>
+
+    <main id="top">
+      <section className="hero section-pad">
+        <div className="hero-grid"><div className="hero-copy reveal"><div className="eyebrow"><span className="dot"></span>{t.hero.eyebrow}</div><h1>{t.hero.title}</h1><p className="hero-text">{t.hero.text}</p><div className="hero-actions"><button className="btn btn-primary" onClick={() => jump('services')}>{t.hero.primary}<Arrow /></button><button className="text-btn" onClick={() => jump('contact')}>{t.hero.secondary} <Arrow /></button></div></div><div className="hero-mark reveal-delay"><div className="hero-orbit orbit-1"></div><div className="hero-orbit orbit-2"></div><div className="hero-orbit orbit-3"></div><img src="/assets/haoma_purple_transparent.png" alt="HAOMA mark" className="hero-logo" /><span className="hero-index">01</span><span className="hero-caption">{t.footer}</span></div></div>
+        <div className="hero-bottom"><div className="stats"><div><strong>06</strong><span>{t.hero.stat1}</span></div><div><strong>∞</strong><span>{t.hero.stat2}</span></div><div><strong>05</strong><span>{t.hero.stat3}</span></div></div><button className="scroll-cue" onClick={() => jump('about')}><span>{t.hero.scroll}</span><span className="scroll-line"></span></button></div>
+      </section>
+
+      <section id="about" className="about section-pad section-line"><div className="section-kicker">{t.about.label}</div><div className="about-grid"><h2>{t.about.title}</h2><div className="about-body"><p className="lead">{t.about.text1}</p><p>{t.about.text2}</p><div className="quote">“{t.about.quote}”</div></div></div></section>
+
+      <section id="services" className="services section-pad dark-section"><div className="section-head"><div className="section-kicker">{t.services.label}</div><div><h2>{t.services.title}</h2><p>{t.services.intro}</p></div></div><div className="service-list">{t.services.items.map(([num,title,desc]) => <article className="service-row" key={num}><span className="row-num">{num}</span><h3>{title}</h3><p>{desc}</p><span className="row-arrow"><Arrow /></span></article>)}</div></section>
+
+      <section id="products" className="products section-pad section-line"><div className="section-head"><div className="section-kicker">{t.products.label}</div><div><h2>{t.products.title}</h2><p>{t.products.intro}</p></div></div><div className="product-grid">{t.products.items.map(([name,category,desc,status,accent]) => <article className={`product-card ${accent}`} key={name}><div className="product-visual"><span className="product-number">/{String(t.products.items.findIndex(item => item[0] === name) + 1).padStart(2,'0')}</span><span className="product-glyph">{accent === 'edu' ? 'ED' : accent === 'oil' ? 'OI' : accent === 'finance' ? 'FN' : accent === 'nexus' ? 'NX' : accent === 'industrial' ? 'IN' : 'MO'}</span></div><div className="product-info"><div className="product-meta"><span>{category}</span><span className={`status ${status === t.products.available ? 'available' : status === t.products.beta ? 'beta' : 'building'}`}>{status}</span></div><h3>{name}</h3><p>{desc}</p><a href="#contact" onClick={() => jump('contact')}>{rtl ? 'اعرف المزيد' : 'Learn more'} <Arrow /></a></div></article>)}</div></section>
+
+      <section id="why" className="why section-pad"><div className="why-intro"><div className="section-kicker">{t.why.label}</div><h2>{t.why.title}</h2></div><div className="why-list">{t.why.items.map(([num,title,desc]) => <article key={num} className="why-item"><span>{num}</span><div><h3>{title}</h3><p>{desc}</p></div></article>)}</div></section>
+
+      <section className="direction section-pad"><div className="section-kicker">{t.vision.label}</div><div className="direction-grid"><div className="direction-card accent-card"><span className="card-label">01</span><h3>{t.vision.visionTitle}</h3><p>{t.vision.vision}</p></div><div className="direction-card"><span className="card-label">02</span><h3>{t.vision.missionTitle}</h3><p>{t.vision.mission}</p></div><div className="values-card"><span className="card-label">03</span><h3>{t.vision.valuesTitle}</h3><div className="value-tags">{t.vision.values.map(value => <span key={value}>{value}</span>)}</div></div></div></section>
+
+      <section id="contact" className="contact section-pad"><div className="contact-top"><div className="section-kicker">{t.contact.label}</div><h2>{t.contact.title}</h2><p>{t.contact.text}</p><a className="btn btn-light" href="tel:0922984047">{t.contact.cta}<Arrow /></a></div><div className="contact-details"><div><span>{t.contact.phoneLabel}</span><a href="tel:0922984047">092 298 4047</a></div><div><span>{t.contact.webLabel}</span><a href="https://www.haoma.ly" target="_blank" rel="noreferrer">www.haoma.ly</a></div><div><span>{t.contact.areaLabel}</span><p>{t.contact.area}</p></div></div></section>
+    </main>
+    <footer className="footer"><div><img src="/assets/haoma_white_transparent.png" alt="HAOMA" /><span>{t.footer}</span></div><span>© {new Date().getFullYear()} HAOMA</span></footer>
+  </div>
+}
+
+createRoot(document.getElementById('root')).render(<App />);
