@@ -73,7 +73,7 @@ function App() {
   return <div className="site-shell">
     <div className="topline"><span>HAOMA / هاوما</span><span>{rtl ? 'شركة هاوما للأنظمة الإلكترونية والحلول التقنية.' : 'Electronic systems & technology solutions.'}</span></div>
     <header className="navbar">
-      <a className="brand" href="#top" onClick={(e) => { e.preventDefault(); jump('top'); }}><img src="/assets/haoma_purple.svg" alt="HAOMA" width="112" height="53" /></a>
+      <a className="brand" href="#top" onClick={(e) => { e.preventDefault(); jump('top'); }}><img src="/assets/haoma_purple_transparent.png" alt="HAOMA" width="112" height="53" /></a>
       <nav className={menuOpen ? 'nav-links open' : 'nav-links'}>
         <a href="#about" onClick={() => jump('about')}>{t.nav.about}</a><a href="#services" onClick={() => jump('services')}>{t.nav.services}</a><a href="#products" onClick={() => jump('products')}>{t.nav.products}</a><a href="#why" onClick={() => jump('why')}>{t.nav.why}</a><a href="#contact" onClick={() => jump('contact')}>{t.nav.contact}</a>
       </nav>
@@ -82,7 +82,7 @@ function App() {
 
     <main id="top">
       <section className="hero section-pad">
-        <div className="hero-grid"><div className="hero-copy reveal"><div className="eyebrow"><span className="dot"></span>{t.hero.eyebrow}</div><h1>{t.hero.title}</h1><p className="hero-text">{t.hero.text}</p><div className="hero-actions"><button className="btn btn-primary" onClick={() => jump('services')}>{t.hero.primary}<Arrow /></button><button className="text-btn" onClick={() => jump('contact')}>{t.hero.secondary} <Arrow /></button></div></div><div className="hero-mark reveal-delay"><div className="hero-orbit orbit-1"></div><div className="hero-orbit orbit-2"></div><div className="hero-orbit orbit-3"></div><img src="/assets/haoma_purple.svg" alt="HAOMA mark" className="hero-logo" width="310" height="147" fetchPriority="high" decoding="async" /><span className="hero-index">01</span><span className="hero-caption">{t.footer}</span></div></div>
+        <div className="hero-grid"><div className="hero-copy reveal"><div className="eyebrow"><span className="dot"></span>{t.hero.eyebrow}</div><h1>{t.hero.title}</h1><p className="hero-text">{t.hero.text}</p><div className="hero-actions"><button className="btn btn-primary" onClick={() => jump('services')}>{t.hero.primary}<Arrow /></button><button className="text-btn" onClick={() => jump('contact')}>{t.hero.secondary} <Arrow /></button></div></div><div className="hero-mark reveal-delay"><div className="hero-orbit orbit-1"></div><div className="hero-orbit orbit-2"></div><div className="hero-orbit orbit-3"></div><img src="/assets/haoma_purple_transparent.png" alt="HAOMA mark" className="hero-logo" width="310" height="147" fetchPriority="high" decoding="async" /><span className="hero-index">01</span><span className="hero-caption">{t.footer}</span></div></div>
         <div className="hero-bottom"><div className="stats"><div><strong>06</strong><span>{t.hero.stat1}</span></div><div><strong>∞</strong><span>{t.hero.stat2}</span></div><div><strong>05</strong><span>{t.hero.stat3}</span></div></div><button className="scroll-cue" onClick={() => jump('about')}><span>{t.hero.scroll}</span><span className="scroll-line"></span></button></div>
       </section>
 
@@ -98,7 +98,7 @@ function App() {
 
       <section id="contact" className="contact section-pad"><div className="contact-top"><div className="section-kicker">{t.contact.label}</div><h2>{t.contact.title}</h2><p>{t.contact.text}</p><a className="btn btn-light" href="tel:0922984047">{t.contact.cta}<Arrow /></a></div><div className="contact-details"><div><span>{t.contact.phoneLabel}</span><a href="tel:0922984047">092 298 4047</a></div><div><span>{t.contact.webLabel}</span><a href="https://www.haoma.ly" target="_blank" rel="noreferrer">www.haoma.ly</a></div><div><span>{t.contact.areaLabel}</span><p>{t.contact.area}</p></div></div></section>
     </main>
-    <footer className="footer"><div><img src="/assets/haoma_white.svg" alt="HAOMA" width="75" height="36" loading="lazy" decoding="async" /><span>{t.footer}</span></div><span>© {new Date().getFullYear()} HAOMA</span></footer>
+    <footer className="footer"><div><img src="/assets/haoma_white_transparent.png" alt="HAOMA" width="75" height="36" loading="lazy" decoding="async" /><span>{t.footer}</span></div><span>© {new Date().getFullYear()} HAOMA</span></footer>
   </div>
 }
 
