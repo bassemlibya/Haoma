@@ -55,6 +55,19 @@ function App() {
   const t = copy[lang];
   const rtl = lang === 'ar';
   useEffect(() => { document.documentElement.lang = lang; document.documentElement.dir = rtl ? 'rtl' : 'ltr'; }, [lang, rtl]);
+  useEffect(() => {
+    const items = document.querySelectorAll('.reveal-on-scroll');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -48px' });
+    items.forEach((item) => observer.observe(item));
+    return () => observer.disconnect();
+  }, [lang]);
   const jump = (id) => { setMenuOpen(false); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); };
 
   return <div className="site-shell">
@@ -73,15 +86,15 @@ function App() {
         <div className="hero-bottom"><div className="stats"><div><strong>06</strong><span>{t.hero.stat1}</span></div><div><strong>∞</strong><span>{t.hero.stat2}</span></div><div><strong>05</strong><span>{t.hero.stat3}</span></div></div><button className="scroll-cue" onClick={() => jump('about')}><span>{t.hero.scroll}</span><span className="scroll-line"></span></button></div>
       </section>
 
-      <section id="about" className="about section-pad section-line"><div className="section-kicker">{t.about.label}</div><div className="about-grid"><h2>{t.about.title}</h2><div className="about-body"><p className="lead">{t.about.text1}</p><p>{t.about.text2}</p><div className="quote">“{t.about.quote}”</div></div></div></section>
+      <section id="about" className="about section-pad section-line reveal-on-scroll"><div className="section-kicker">{t.about.label}</div><div className="about-grid"><h2>{t.about.title}</h2><div className="about-body"><p className="lead">{t.about.text1}</p><p>{t.about.text2}</p><div className="quote">“{t.about.quote}”</div></div></div></section>
 
-      <section id="services" className="services section-pad dark-section"><div className="section-head"><div className="section-kicker">{t.services.label}</div><div><h2>{t.services.title}</h2><p>{t.services.intro}</p></div></div><div className="service-list">{t.services.items.map(([num,title,desc]) => <article className="service-row" key={num}><span className="row-num">{num}</span><h3>{title}</h3><p>{desc}</p><span className="row-arrow"><Arrow /></span></article>)}</div></section>
+      <section id="services" className="services section-pad dark-section reveal-on-scroll"><div className="section-head"><div className="section-kicker">{t.services.label}</div><div><h2>{t.services.title}</h2><p>{t.services.intro}</p></div></div><div className="service-list">{t.services.items.map(([num,title,desc]) => <article className="service-row reveal-item" key={num}><span className="row-num">{num}</span><h3>{title}</h3><p>{desc}</p><span className="row-arrow"><Arrow /></span></article>)}</div></section>
 
-      <section id="products" className="products section-pad section-line"><div className="section-head"><div className="section-kicker">{t.products.label}</div><div><h2>{t.products.title}</h2><p>{t.products.intro}</p></div></div><div className="product-grid">{t.products.items.map(([name,category,desc,status,accent]) => <article className={`product-card ${accent}`} key={name}><div className="product-visual"><span className="product-number">/{String(t.products.items.findIndex(item => item[0] === name) + 1).padStart(2,'0')}</span><span className="product-glyph">{accent === 'edu' ? 'ED' : accent === 'oil' ? 'OI' : accent === 'finance' ? 'FN' : accent === 'nexus' ? 'NX' : accent === 'industrial' ? 'IN' : 'MO'}</span></div><div className="product-info"><div className="product-meta"><span>{category}</span><span className={`status ${status === t.products.available ? 'available' : status === t.products.beta ? 'beta' : 'building'}`}>{status}</span></div><h3>{name}</h3><p>{desc}</p><a href="#contact" onClick={() => jump('contact')}>{rtl ? 'اعرف المزيد' : 'Learn more'} <Arrow /></a></div></article>)}</div></section>
+      <section id="products" className="products section-pad section-line reveal-on-scroll"><div className="section-head"><div className="section-kicker">{t.products.label}</div><div><h2>{t.products.title}</h2><p>{t.products.intro}</p></div></div><div className="product-grid">{t.products.items.map(([name,category,desc,status,accent]) => <article className={`product-card ${accent} reveal-item`} key={name}><div className="product-visual"><span className="product-number">/{String(t.products.items.findIndex(item => item[0] === name) + 1).padStart(2,'0')}</span><span className="product-glyph">{accent === 'edu' ? 'ED' : accent === 'oil' ? 'OI' : accent === 'finance' ? 'FN' : accent === 'nexus' ? 'NX' : accent === 'industrial' ? 'IN' : 'MO'}</span></div><div className="product-info"><div className="product-meta"><span>{category}</span><span className={`status ${status === t.products.available ? 'available' : status === t.products.beta ? 'beta' : 'building'}`}>{status}</span></div><h3>{name}</h3><p>{desc}</p><a href="#contact" onClick={() => jump('contact')}>{rtl ? 'اعرف المزيد' : 'Learn more'} <Arrow /></a></div></article>)}</div></section>
 
-      <section id="why" className="why section-pad"><div className="why-intro"><div className="section-kicker">{t.why.label}</div><h2>{t.why.title}</h2></div><div className="why-list">{t.why.items.map(([num,title,desc]) => <article key={num} className="why-item"><span>{num}</span><div><h3>{title}</h3><p>{desc}</p></div></article>)}</div></section>
+      <section id="why" className="why section-pad reveal-on-scroll"><div className="why-intro"><div className="section-kicker">{t.why.label}</div><h2>{t.why.title}</h2></div><div className="why-list">{t.why.items.map(([num,title,desc]) => <article key={num} className="why-item reveal-item"><span>{num}</span><div><h3>{title}</h3><p>{desc}</p></div></article>)}</div></section>
 
-      <section className="direction section-pad"><div className="section-kicker">{t.vision.label}</div><div className="direction-grid"><div className="direction-card accent-card"><span className="card-label">01</span><h3>{t.vision.visionTitle}</h3><p>{t.vision.vision}</p></div><div className="direction-card"><span className="card-label">02</span><h3>{t.vision.missionTitle}</h3><p>{t.vision.mission}</p></div><div className="values-card"><span className="card-label">03</span><h3>{t.vision.valuesTitle}</h3><div className="value-tags">{t.vision.values.map(value => <span key={value}>{value}</span>)}</div></div></div></section>
+      <section className="direction section-pad reveal-on-scroll"><div className="section-kicker">{t.vision.label}</div><div className="direction-grid"><div className="direction-card accent-card reveal-item"><span className="card-label">01</span><h3>{t.vision.visionTitle}</h3><p>{t.vision.vision}</p></div><div className="direction-card reveal-item"><span className="card-label">02</span><h3>{t.vision.missionTitle}</h3><p>{t.vision.mission}</p></div><div className="values-card reveal-item"><span className="card-label">03</span><h3>{t.vision.valuesTitle}</h3><div className="value-tags">{t.vision.values.map(value => <span key={value}>{value}</span>)}</div></div></div></section>
 
       <section id="contact" className="contact section-pad"><div className="contact-top"><div className="section-kicker">{t.contact.label}</div><h2>{t.contact.title}</h2><p>{t.contact.text}</p><a className="btn btn-light" href="tel:0922984047">{t.contact.cta}<Arrow /></a></div><div className="contact-details"><div><span>{t.contact.phoneLabel}</span><a href="tel:0922984047">092 298 4047</a></div><div><span>{t.contact.webLabel}</span><a href="https://www.haoma.ly" target="_blank" rel="noreferrer">www.haoma.ly</a></div><div><span>{t.contact.areaLabel}</span><p>{t.contact.area}</p></div></div></section>
     </main>
