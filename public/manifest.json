@@ -1,0 +1,17 @@
+{
+  "name": "HAOMA | هاوما",
+  "short_name": "HAOMA",
+  "description": "هندسة برمجيات وأنظمة رقمية ذكية وحلول تقنية عملية.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fbfafc",
+  "theme_color": "#6d4df6",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [{
+    "src": "/assets/haoma_purple_transparent.png",
+    "sizes": "512x512",
+    "type": "image/png",
+    "purpose": "any maskable"
+  }]
+}
