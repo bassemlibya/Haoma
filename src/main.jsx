@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles.css';
+import ProductPage from './product-page.jsx';
 
 const copy = {
   ar: {
@@ -98,7 +99,7 @@ function App() {
 
       <section id="services" className="services section-pad dark-section reveal-on-scroll"><div className="section-head"><div className="section-kicker">{t.services.label}</div><div><h2>{t.services.title}</h2><p>{t.services.intro}</p></div></div><div className="service-list">{t.services.items.map(([num,title,desc]) => <article className="service-row reveal-item" key={num}><span className="row-num">{num}</span><h3>{title}</h3><p>{desc}</p><span className="row-arrow"><Arrow /></span></article>)}</div></section>
 
-      <section id="products" className="products section-pad section-line reveal-on-scroll"><div className="section-head"><div className="section-kicker">{t.products.label}</div><div><h2>{t.products.title}</h2><p>{t.products.intro}</p></div></div><div className="product-grid">{t.products.items.map(([name,category,desc,status,accent]) => <article className={`product-card ${accent} reveal-item`} key={name}><div className="product-visual"><span className="product-number">/{String(t.products.items.findIndex(item => item[0] === name) + 1).padStart(2,'0')}</span><span className="product-glyph">{accent === 'one' ? '01' : accent === 'edu' ? 'ED' : accent === 'oil' ? 'OI' : accent === 'finance' ? 'FN' : accent === 'nexus' ? 'NX' : accent === 'industrial' ? 'IN' : 'MO'}</span></div><div className="product-info"><div className="product-meta"><span>{category}</span><span className={`status ${status === t.products.available ? 'available' : status === t.products.beta ? 'beta' : 'building'}`}>{status}</span></div><h3>{name}</h3><p>{desc}</p><a href={accent === 'one' ? '#haoma-one' : '#contact'} onClick={() => jump(accent === 'one' ? 'haoma-one' : 'contact')}>{rtl ? 'اعرف المزيد' : 'Learn more'} <Arrow /></a></div></article>)}</div></section>
+      <section id="products" className="products section-pad section-line reveal-on-scroll"><div className="section-head"><div className="section-kicker">{t.products.label}</div><div><h2>{t.products.title}</h2><p>{t.products.intro}</p></div></div><div className="product-grid">{t.products.items.map(([name,category,desc,status,accent]) => <article className={`product-card ${accent} reveal-item`} key={name}><div className="product-visual"><span className="product-number">/{String(t.products.items.findIndex(item => item[0] === name) + 1).padStart(2,'0')}</span><span className="product-glyph">{accent === 'one' ? '01' : accent === 'edu' ? 'ED' : accent === 'oil' ? 'OI' : accent === 'finance' ? 'FN' : accent === 'nexus' ? 'NX' : accent === 'industrial' ? 'IN' : 'MO'}</span></div><div className="product-info"><div className="product-meta"><span>{category}</span><span className={`status ${status === t.products.available ? 'available' : status === t.products.beta ? 'beta' : 'building'}`}>{status}</span></div><h3>{name}</h3><p>{desc}</p><a href={accent === 'one' ? '/products/haoma-one/' : '#contact'} onClick={accent === 'one' ? undefined : () => jump('contact')}>{rtl ? 'اعرف المزيد' : 'Learn more'} <Arrow /></a></div></article>)}</div></section>
 
       <section id="haoma-one" className="one-feature section-pad reveal-on-scroll"><div className="one-feature-copy"><div className="section-kicker">{t.one.label}</div><h2>{t.one.title}</h2><p>{t.one.text}</p><a className="btn btn-primary" href="#contact" onClick={() => jump('contact')}>{t.one.cta}<Arrow /></a></div><div className="one-feature-panel"><div className="one-panel-top"><span className="one-mark">01</span><span className="status building">{t.one.status}</span></div><div className="one-points">{t.one.points.map((point, index) => <div key={point}><span>0{index + 1}</span><p>{point}</p></div>)}</div><div className="one-panel-foot"><span>LOCAL FIRST</span><span>HAOMA / ONE</span></div></div></section>
 
@@ -117,4 +118,5 @@ function App() {
   </div>
 }
 
-createRoot(document.getElementById('root')).render(<App />);
+const isOneProductPage = window.location.pathname.replace(/\/+$/, '') === '/products/haoma-one';
+createRoot(document.getElementById('root')).render(isOneProductPage ? <ProductPage /> : <App />);
