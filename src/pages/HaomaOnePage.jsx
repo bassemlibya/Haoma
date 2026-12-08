@@ -52,12 +52,24 @@ export default function ProductPage() {
         <div><h2>{t.sectionTitle}</h2><p>{t.sectionText}</p></div>
       </section>
 
+      <section className="one-problem one-section">
+        <div className="one-section-heading"><div className="one-section-label">{t.problemLabel}</div><h2>{t.problemTitle}</h2></div>
+        <div className="one-problem-grid"><article><span>01</span><p>{t.problemText}</p></article><article><span>02</span><p>{t.solutionText}</p></article></div>
+      </section>
+
       <section className="one-capabilities one-section">
         <div className="one-section-heading"><div className="one-section-label">{t.capabilitiesLabel}</div><h2>{t.capabilitiesTitle}</h2></div>
         <div className="one-capability-grid">{t.capabilities.map(([num, title, text]) => <article className="one-capability" key={num}><span>{num}</span><div><h3>{title}</h3><p>{text}</p></div><b aria-hidden="true">↗</b></article>)}</div>
       </section>
 
+      <section className="one-technology one-section">
+        <div className="one-section-heading"><div className="one-section-label">{t.technologyLabel}</div><h2>{t.technologyTitle}</h2></div>
+        <div className="one-technology-grid">{t.technology.map(([code, title, text]) => <article key={code}><span>{code}</span><h3>{title}</h3><p>{text}</p></article>)}</div>
+      </section>
+
       <section className="one-local one-section"><div className="one-local-mark" aria-hidden="true">LOCAL<br/>FIRST<span> / PRINCIPLE</span></div><div><div className="one-section-label">{t.localLabel}</div><h2>{t.localTitle}</h2><p>{t.localText}</p></div></section>
+
+      <section className="one-status one-section"><div className="one-section-heading"><div className="one-section-label">{t.statusLabel}</div><h2>{t.statusTitle}</h2></div><div className="one-status-grid"><p>{t.statusText}</p><ul>{t.statusPoints.map(point => <li key={point}>{point}</li>)}</ul></div></section>
 
       <section className="one-faq one-section"><div className="one-section-heading"><div className="one-section-label">{t.faqLabel}</div><h2>{t.faqTitle}</h2></div><div className="one-faq-list">{t.faq.map(([question, answer], index) => <details key={question}><summary><span>0{index + 1}</span>{question}<b aria-hidden="true">+</b></summary><p>{answer}</p></details>)}</div></section>
 

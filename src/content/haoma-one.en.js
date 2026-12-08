@@ -12,7 +12,11 @@ export default {
   "sectionLabel": "01 / THE IDEA",
   "sectionTitle": "More clarity in everyday operations.",
   "sectionText": "Business information is often spread across multiple tools and records. HAOMA ONE aims to bring core operational information into a connected experience, with local businesses and variable internet connectivity in mind.",
-  "capabilitiesLabel": "02 / PLATFORM SCOPE",
+  "problemLabel": "02 / THE PROBLEM & THE APPROACH",
+  "problemTitle": "From scattered records to a workflow people can understand.",
+  "problemText": "Wholesale and distribution teams need a shared view of products, stock, sales and collections, yet information often remains split across notebooks, files and disconnected tools.",
+  "solutionText": "HAOMA ONE is being shaped as one operating point for core data, starting with a local server inside the business and leaving room for cloud sync when connectivity is available.",
+  "capabilitiesLabel": "03 / PLATFORM SCOPE",
   "capabilitiesTitle": "A connected flow for core operations.",
   "capabilities": [
     [
@@ -36,10 +40,22 @@ export default {
       "Keep business-party records available to support workflows."
     ]
   ],
-  "localLabel": "03 / OPERATING PRINCIPLE",
+  "technologyLabel": "04 / TECHNOLOGY PRINCIPLES",
+  "technologyTitle": "Technology that serves continuity before complexity.",
+  "technology": [
+    ["LOCAL", "Local first", "The intended operational source of truth is a local server inside the business—not a constant cloud connection."],
+    ["SYNC", "Deliberate sync", "Sync is a target extension when connectivity is available; conflict rules remain under testing."],
+    ["FLOW", "Connected flow", "Products, inventory, sales and business parties are shaped around one operating context."],
+    ["READY", "Room to grow", "The design leaves space for expansion and integration without presenting unfinished work as production-ready."]
+  ],
+  "localLabel": "05 / OPERATING PRINCIPLE",
   "localTitle": "Local First, not a promise of constant connectivity.",
   "localText": "The platform is being designed around a local server as the operational source of truth, with cloud sync as an extension when connectivity is available. Offline behavior and sync conflict handling remain under development and testing; they are not yet guaranteed production features.",
-  "faqLabel": "04 / FAQ",
+  "statusLabel": "06 / CURRENT STATUS",
+  "statusTitle": "We build and validate before claiming readiness.",
+  "statusText": "HAOMA ONE is in development. We are validating operational flows, the user experience, local operation and sync behavior before opening the product for commercial use.",
+  "statusPoints": ["The product is not commercially available", "Displayed capabilities are a design scope in progress", "Any future pilot will be limited and clearly announced"],
+  "faqLabel": "07 / FAQ",
   "faqTitle": "What should you know today?",
   "faq": [
     [
