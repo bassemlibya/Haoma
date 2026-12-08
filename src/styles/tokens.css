@@ -1,0 +1,20 @@
+/* Design tokens — single source of truth for the HAOMA visual identity */
+:root {
+  --ink: #17112f;
+  --muted: #6b6485;
+  --line: #e6e1f3;
+  --paper: #fbfaff;
+  --white: #fff;
+  --purple: #6d4df6;
+  --deep: #4c2fc4;
+  --lav: #efeaff;
+  --navy: #1a0f45;
+  --navy-2: #241659;
+  --soft-on-dark: #b9b0d9;
+  --radius: 18px;
+  --max: 1240px;
+  --pad-x: max(6%, calc((100% - var(--max)) / 2));
+  --font: 'IBM Plex Sans Arabic', 'Manrope', system-ui, sans-serif;
+  --font-latin: 'Manrope', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --shadow: 0 24px 60px rgba(36, 22, 89, .10);
+}
