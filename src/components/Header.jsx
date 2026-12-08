@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { Arrow } from './Icon.jsx';
 
-const LINKS = ['about', 'services', 'products', 'one', 'labs', 'technology', 'tobruk'];
-const TARGET = { about: 'about', services: 'services', products: 'products', one: 'haoma-one', labs: 'labs', technology: 'technology', tobruk: 'headquarters' };
+const LINKS = ['about', 'services', 'products', 'one', 'labs', 'technology'];
+const TARGET = { about: 'about', services: 'services', products: 'products', one: 'haoma-one', labs: 'labs', technology: 'technology' };
 
 export default function Header({ t, rtl, onToggleLang, jump }) {
   const [open, setOpen] = useState(false);

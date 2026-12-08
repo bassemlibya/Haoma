@@ -7,7 +7,6 @@ export default {
     "one": "HAOMA ONE",
     "labs": "Labs",
     "technology": "Technology",
-    "tobruk": "Tobruk",
     "contact": "Contact"
   },
   "hero": {
@@ -20,7 +19,7 @@ export default {
     "stat2": "Service areas",
     "stat3": "Headquarters",
     "scroll": "Explore HAOMA",
-    "stat3Value": "Tobruk"
+    "stat3Value": "Libya"
   },
   "about": {
     "label": "01 / About us",
@@ -30,10 +29,10 @@ export default {
     "quote": "We build technical solutions and design the potential of tomorrow."
   },
   "headquarters": {
-    "label": "OUR HEADQUARTERS / TOBRUK",
-    "title": "A Libyan technology company based in Tobruk.",
-    "text": "HAOMA is headquartered in Tobruk, Libya. From Tobruk, we develop software, electronic systems and technology solutions for businesses and institutions.",
-    "city": "Tobruk",
+    "label": "OUR COMPANY",
+    "title": "A Libyan technology company building for institutions.",
+    "text": "HAOMA develops software, electronic systems and technology solutions for businesses and institutions in Libya, with a focus on real operational needs and room to grow.",
+    "city": "HAOMA",
     "country": "Libya",
     "note": "Headquarters"
   },
@@ -249,7 +248,7 @@ export default {
     "phoneLabel": "Phone",
     "webLabel": "Website",
     "areaLabel": "Headquarters & reach",
-    "area": "Headquarters: Tobruk, Libya — working with organizations across the country",
+    "area": "Libya — working with organizations across the country",
     "cta": "Talk to our team"
   },
   "footer": "Technology. Engineered for Progress."

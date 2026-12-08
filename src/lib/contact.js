@@ -1,5 +1,5 @@
-export const PHONE = '+218944924502';
-export const PHONE_DISPLAY = '+218 94 492 4502';
+export const PHONE = '+218934754022';
+export const PHONE_DISPLAY = '0934754022';
 export const SITE_URL = 'https://haoma.ly/';
 
 export const whatsappUrl = (message) =>
