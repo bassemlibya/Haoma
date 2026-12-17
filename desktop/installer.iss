@@ -3,7 +3,7 @@ AppName=HAOMA EDU
 AppVersion=0.1.0
 AppPublisher=HAOMA
 DefaultDirName={autopf}\HAOMA EDU
-OutputDir=.
+OutputDir=..
 OutputBaseFilename=HAOMA-EDU-Setup
 Compression=lzma2
 SolidCompression=yes
@@ -11,7 +11,7 @@ ArchitecturesInstallIn64BitMode=x64
 UninstallDisplayIcon={app}\HAOMA EDU.exe
 
 [Files]
-Source: "dist\HAOMA EDU\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "..\dist\HAOMA EDU\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
 Name: "{group}\HAOMA EDU"; Filename: "{app}\HAOMA EDU.exe"
