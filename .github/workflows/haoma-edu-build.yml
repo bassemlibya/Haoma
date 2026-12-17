@@ -46,7 +46,7 @@ jobs:
 
       - name: Compile check
         shell: pwsh
-        run: python -m py_compile desktop/haoma_desktop/*.py
+        run: python -c "import glob, py_compile; [py_compile.compile(f, doraise=True) for f in glob.glob('desktop/haoma_desktop/*.py')]"
 
       - name: Run desktop storage tests
         shell: pwsh
@@ -117,8 +117,13 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Accept Android SDK licenses
+        run: |
+          SDKMANAGER=$(ls "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | tail -1)
+          if [ -n "$SDKMANAGER" ]; then
+            yes | "$SDKMANAGER" --licenses || true
+          fi
+          echo "ANDROID_HOME=$ANDROID_HOME"
 
       - name: Install npm dependencies
         working-directory: capacitor
