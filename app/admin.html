@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>HAOMA Edu — إدارة الهوية والحسابات</title>
+<style>
+@font-face{font-family:Tajawal;font-style:normal;font-weight:400;font-display:swap;src:url('fonts/tajawal-400-arabic.woff2') format('woff2')}
+@font-face{font-family:Tajawal;font-style:normal;font-weight:700;font-display:swap;src:url('fonts/tajawal-700-arabic.woff2') format('woff2')}
+@font-face{font-family:Tajawal;font-style:normal;font-weight:800;font-display:swap;src:url('fonts/tajawal-800-arabic.woff2') format('woff2')}
+:root{--p:#9b51e0;--pd:#7a2fc9;--d:#35175c;--bg:#f7f4fb;--t:#21152f;--muted:#5b4a70;--l:#dcd0ea;--soft:#f1e7fb;--err:#b3261e;--ok:#1b7a3d;--warn:#a35a00}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tajawal,Tahoma,Arial,sans-serif;background:var(--bg);color:var(--t);line-height:1.6}
+button,input,select{font:inherit;height:44px;border-radius:10px;border:1px solid #cdbfe0;background:#fff;color:var(--t);padding:0 12px;max-width:100%}
+button{cursor:pointer;font-weight:700;background:var(--p);border-color:var(--p);color:#fff}
+button.ghost{background:#fff;color:var(--d);border-color:var(--p)}
+button:disabled{opacity:.55;cursor:default}
+button.sm{height:34px;font-size:13px;padding:0 10px;border-radius:8px}
+input:focus,button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #cfa9f5;outline-offset:1px}
+a{color:var(--pd)}
+.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.box{width:min(430px,100%);background:#fff;border:1px solid var(--l);border-radius:16px;padding:26px;box-shadow:0 14px 40px rgba(53,23,92,.12)}
+.box h1{margin:0 0 6px;font-size:22px;color:var(--d)}
+.box p{margin:0 0 14px;color:var(--muted);font-size:14px}
+.box label{display:block;font-weight:700;font-size:14px;color:var(--muted);margin:10px 0 6px}
+.box input,.box button{width:100%}
+.msg{display:none;border-radius:10px;padding:9px 12px;font-size:14px;margin:10px 0}
+.msg.show{display:block}.msg.err{background:#fdecec;color:var(--err);border:1px solid #f3c1c1}.msg.ok{background:#e7f6ee;color:var(--ok);border:1px solid #b8e2cb}
+header{background:#35175c;color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header b{font-size:18px}header small{color:#d9c6f0}
+header button{height:36px;font-size:13px;background:#fff;color:var(--d);border-color:#fff}
+main{max-width:1180px;margin:0 auto;padding:18px 14px 50px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:6px 0 16px}
+.stat{background:#fff;border:1px solid var(--l);border-radius:12px;padding:12px 14px}
+.stat small{display:block;color:var(--muted);font-size:12px}
+.stat b{font-size:26px;color:var(--d)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.tabs button{background:#fff;color:var(--t);border-color:var(--l)}
+.tabs .on{background:var(--p);border-color:var(--p);color:#fff}
+.panel{background:#fff;border:1px solid var(--l);border-radius:14px;padding:14px;margin:10px 0}
+.panel .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.panel .hd h2{margin:0;font-size:18px;color:var(--d)}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:start;padding:8px 7px;border-bottom:1px solid #efe7f8;vertical-align:middle}
+th{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;border:1px solid var(--l);background:#fff;color:var(--muted);white-space:nowrap}
+.badge.ok{background:#e7f6ee;color:var(--ok);border-color:#b8e2cb}
+.badge.warn{background:#fff4dc;color:var(--warn);border-color:#f0d39a}
+.badge.err{background:#fdecec;color:var(--err);border-color:#f3c1c1}
+.acts{display:flex;gap:5px;flex-wrap:wrap}
+.empty{text-align:center;color:var(--muted);padding:18px}
+label{display:block;font-weight:700;font-size:13.5px;color:var(--muted);margin:10px 0 5px}
+textarea{font:inherit;color:var(--t);max-width:100%}
+select{max-width:100%}
+.mc-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:12px}
+@media(max-width:860px){.mc-grid{grid-template-columns:1fr}}
+.preview{background:#f4eefb;border:1px solid var(--l);border-radius:12px;padding:10px;max-height:560px;overflow:auto}
+.pframe{background:#fff;border-radius:10px;overflow:hidden;font-size:14px;line-height:1.8}
+.pframe *{max-width:100%}
+.pmeta{font-size:12.5px;color:var(--muted);margin-bottom:8px}
+.bar{height:10px;border-radius:99px;background:#efe7f8;overflow:hidden}.bar i{display:block;height:100%;background:var(--p)}
+.overlay{position:fixed;inset:0;background:rgba(53,23,92,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.dialog{background:#fff;border-radius:14px;padding:18px;max-width:520px;width:100%;box-shadow:0 18px 50px rgba(53,23,92,.3)}
+.dialog h3{margin:0 0 10px;color:var(--d);font-size:18px}.dialog p{margin:6px 0;font-size:14px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ROLE={owner:'مالك الحساب',admin:'مدير',staff:'موظف',teacher:'معلم'};
+const STATUS={active:['نشط','ok'],pending:['غير مفعّل','warn'],suspended:['موقوف','err']};
+const TYPES={register:'تسجيل حساب',register_google:'تسجيل عبر Google',login:'تسجيل دخول',login_google:'دخول عبر Google',login_failed:'محاولة دخول فاشلة',login_blocked:'دخول محجوب',logout:'تسجيل خروج',email_verified:'تأكيد البريد',resend_verify:'إعادة إرسال التفعيل',password_reset_requested:'طلب استعادة كلمة المرور',password_reset:'إعادة تعيين كلمة المرور',password_changed:'تغيير كلمة المرور',invite_accepted:'قبول دعوة',staff_invited:'دعوة موظف',staff_suspend:'إيقاف موظف',staff_activate:'تنشيط موظف',staff_role:'تغيير دور',staff_resend:'إعادة إرسال دعوة',staff_revoke:'إنهاء جلسات',session_revoked:'إنهاء جلسة',admin_login:'دخول لوحة الإدارة',admin_login_failed:'محاولة دخول إدارة فاشلة',admin_suspend:'إيقاف حساب',admin_activate:'تنشيط حساب',admin_resend_verify:'إعادة إرسال التفعيل',admin_resend_invite:'إعادة إرسال دعوة',admin_revoke:'إنهاء جلسات',email_prefs_updated:'تعديل تفضيلات الرسائل',email_test_sent:'إرسال رسالة تجريبية',email_broadcast_queued:'بدء حملة بريدية',email_broadcast_cancelled:'إلغاء حملة بريدية'};
+const MAIL={welcome:'ترحيب',verify:'تأكيد البريد',reset:'استعادة كلمة المرور',passwordChanged:'تغيير كلمة المرور',reactivation:'تنشيط حساب غير نشط',newDevice:'دخول من جهاز جديد',invite:'دعوة',subscription:'تفعيل/تمديد اشتراك',subEnding:'تذكير بانتهاء الاشتراك',subExpired:'انتهاء الاشتراك',roleChanged:'تغيير دور',announcement:'إعلان',test:'رسالة تجريبية'};
+const MC_STATE={queued:'في الانتظار',running:'قيد الإرسال',done:'اكتملت',stopped:'أُوقفت',cancelled:'أُلغيت'};
+const MC_RECIP={pending:'في الانتظار',retrying:'إعادة المحاولة',sent:'أُرسلت',failed:'فشلت',skipped:'تم تخطيها'};
+async function req(path,opts={}){
+  const init={method:opts.method||'GET',credentials:'include',headers:{}};
+  if(opts.body!==undefined){init.headers['content-type']='application/json';init.body=JSON.stringify(opts.body)}
+  try{const r=await fetch(path,init);return {status:r.status,data:await r.json().catch(()=>({}))}}catch(e){return {status:0,data:{ok:false,error:'تعذر الاتصال بالخادم'}}}
+}
+function msg(el,text,type){const m=$(el);if(!m)return;m.textContent=text||'';m.className='msg '+(type||'err')+(text?' show':'')}
+function fdate(t){if(!t)return '—';try{return new Date(t).toLocaleString('ar-LY',{dateStyle:'medium',timeStyle:'short'})}catch(e){return String(t)}}
+
+function loginView(){
+  document.title='HAOMA Edu — دخول إدارة الهوية';
+  $('app').innerHTML=`<div class="login"><div class="box">
+    <h1>إدارة الاشتراكات والعملاء</h1>
+    <p>لوحة تحكم HAOMA Edu: الاشتراكات والعملاء، المستخدمون، الجلسات، سجل الدخول ومركز الرسائل.</p>
+    <form id="f" novalidate>
+      <label for="pw">كلمة مرور الإدارة</label>
+      <input id="pw" type="password" autocomplete="current-password" required autofocus>
+      <div id="m" class="msg"></div>
+      <button id="s" type="submit" style="margin-top:12px">دخول</button>
+    </form>
+    <p style="margin:14px 0 0;font-size:13px"><a href="/login">← العودة إلى بوابة الحساب</a></p>
+  </div></div>`;
+  $('f').addEventListener('submit',async e=>{
+    e.preventDefault();msg('m','');const b=$('s');b.disabled=true;
+    const r=await req('/api/identity-admin/login',{method:'POST',body:{password:$('pw').value}});b.disabled=false;
+    if(r.data.ok){dash();return}
+    msg('m',r.data.error||'كلمة المرور غير صحيحة');
+  });
+}
+
+let USERS=[],TAB='users',Q='',ORGS=[];
+async function dash(){
+  document.title='HAOMA Edu — إدارة الاشتراكات والعملاء';
+  $('app').innerHTML=`<header><div><b>HAOMA Edu — إدارة الاشتراكات والعملاء</b><br><small>الاشتراكات والعملاء والمستخدمون ومركز الرسائل</small></div>
+    <div style="display:flex;gap:8px;align-items:center"><a href="/account" style="color:#fff;font-size:13px">بوابة الحساب</a><button id="out">تسجيل الخروج</button></div></header>
+    <main>
+      <div class="cards" id="cards"></div>
+      <div class="tabs"><button data-tab="customers">الاشتراكات والعملاء</button><button data-tab="users">المستخدمون</button><button data-tab="messages">مركز الرسائل</button><button data-tab="mail">سجل الرسائل البريدية</button><button data-tab="audit">سجل الدخول والأحداث</button><button data-tab="notifications">الإشعارات</button></div>
+      <div id="m" class="msg"></div>
+      <div class="panel" id="panel"></div>
+    </main>`;
+  $('out').onclick=async()=>{await req('/api/identity-admin/logout',{method:'POST'});loginView()};
+  document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{TAB=b.dataset.tab;renderTab()});
+  await loadStats();await loadUsers();await loadCustomers();await loadOrgs();renderTab();
+}
+async function loadStats(){
+  const r=await req('/api/identity-admin/stats');
+  if(r.status===401){loginView();return}
+  if(!r.data.ok)return;
+  const c=r.data.counts||{},m=r.data.mail||{};
+  const card=(t,v)=>`<div class="stat"><small>${esc(t)}</small><b>${esc(v)}</b></div>`;
+  $('cards').innerHTML=card('إجمالي الحسابات',c.total||0)+card('الحسابات النشطة',c.active||0)+card('غير المفعّلة',c.pending||0)+card('الموقوفة',c.suspended||0)+card('مسجلون بـ Google',c.google||0)+card('بالبريد وكلمة المرور',c.password||0)+card('الجلسات النشطة',c.sessions||0)+card('المدارس',c.orgs||0)+card('رسائل ناجحة',m.sent||0)+card('رسائل فاشلة',m.failed||0);
+}
+async function loadUsers(){
+  const r=await req('/api/identity-admin/users');
+  if(r.status===401){loginView();return}
+  USERS=(r.data&&r.data.users)||[];
+}
+async function loadOrgs(){
+  const r=await req('/api/identity-admin/orgs');
+  if(r.status===401){loginView();return}
+  ORGS=(r.data&&r.data.orgs)||[];
+}
+function renderTab(){
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===TAB));
+  if(TAB==='customers')renderCustomers();
+  else if(TAB==='users')renderUsers();
+  else if(TAB==='audit')renderLog('audit');
+  else if(TAB==='messages')renderMessagesCenter();
+  else if(TAB==='notifications')renderNotifications();
+  else renderLog('mail');
+}
+function renderUsers(){
+  const q=Q.trim().toLowerCase();
+  const list=USERS.filter(u=>!q||(u.name||'').toLowerCase().includes(q)||(u.email||'').toLowerCase().includes(q)||(u.orgName||'').toLowerCase().includes(q));
+  $('panel').innerHTML=`<div class="hd"><h2>المستخدمون (${list.length})</h2><input id="q" placeholder="بحث بالاسم أو البريد أو المدرسة" value="${esc(Q)}" style="width:min(320px,100%)"></div>
+    <div class="tbl">${list.length?`<table><thead><tr><th>الاسم</th><th>البريد</th><th>المدرسة</th><th>الدور</th><th>طريقة الدخول</th><th>الحالة</th><th>آخر دخول</th><th></th></tr></thead><tbody>${list.map(u=>{
+      const st=STATUS[u.status]||[u.status,''];
+      return `<tr><td>${esc(u.name)}</td><td dir="ltr">${esc(u.email)}</td><td>${esc(u.orgName||'—')}</td><td>${esc(ROLE[u.role]||u.role)}</td>
+        <td>${u.provider==='google'?'Google':(u.provider==='invite'?'دعوة':'بريد وكلمة مرور')}</td>
+        <td><span class="badge ${st[1]}">${esc(st[0])}</span></td><td>${esc(fdate(u.lastLoginAt))}</td>
+        <td><div class="acts">
+          ${u.status==='pending'?`<button class="sm ghost" data-a="resend_verify" data-e="${esc(u.email)}">إعادة إرسال التفعيل</button>`:''}
+          ${u.provider==='invite'&&u.status==='pending'?`<button class="sm ghost" data-a="resend_invite" data-e="${esc(u.email)}">إعادة إرسال الدعوة</button>`:''}
+          ${u.status!=='suspended'?`<button class="sm ghost" data-a="suspend" data-e="${esc(u.email)}">إيقاف</button>`:`<button class="sm ghost" data-a="activate" data-e="${esc(u.email)}">تنشيط</button>`}
+          <button class="sm ghost" data-a="revoke" data-e="${esc(u.email)}">إنهاء الجلسات</button>
+        </div></td></tr>`}).join('')}</tbody></table>`:'<div class="empty">لا توجد نتائج</div>'}</div>`;
+  $('q').oninput=e=>{Q=e.target.value;renderUsers();const i=$('q');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}};
+  $('panel').querySelectorAll('button[data-a]').forEach(b=>b.onclick=async()=>{
+    b.disabled=true;msg('m','');
+    const r=await req('/api/identity-admin/user',{method:'POST',body:{email:b.dataset.e,action:b.dataset.a}});
+    if(!r.data.ok)msg('m',r.data.error||'تعذر تنفيذ الإجراء');else msg('m','تم تنفيذ الإجراء.','ok');
+    await loadStats();await loadUsers();renderUsers();
+  });
+}
+async function renderNotifications(){
+  if(!ORGS.length) await loadOrgs();
+  const opts=ORGS.map(o=>`<option value="${esc(o.id)}">${esc(o.name)} (${esc(o.kind||'')})</option>`).join('');
+  $('panel').innerHTML=`<div class="hd"><h2>إرسال إشعار حي</h2></div>
+    <div style="display:grid;gap:10px;max-width:640px">
+      <label>فئة المستلمين
+        <select id="n-aud">
+          <option value="all">كل المدارس</option>
+          <option value="active">المشتركون النشطون فقط</option>
+          <option value="expiring">اشتراكات تنتهي خلال N يوماً</option>
+          <option value="expired">الاشتراكات المنتهية</option>
+          <option value="one">مدرسة واحدة (بحث بالبريد أو الاسم)</option>
+          <option value="list">قائمة مختارة من العناوين</option>
+        </select>
+      </label>
+      <div id="n-aud-extra" style="margin-top:2px"></div>
+      <label>المستوى
+        <select id="n-level"><option value="info">معلومات</option><option value="warning">تحذير</option><option value="urgent">عاجل</option></select>
+      </label>
+      <label>العنوان <input id="n-title" maxlength="140"></label>
+      <label>النص <textarea id="n-body" rows="4" maxlength="400" style="width:100%"></textarea></label>
+      <div class="acts"><button id="n-send" type="button">إرسال الإشعار</button><span id="n-msg" class="muted"></span></div>
+    </div>
+    <div class="hd" style="margin-top:16px"><h2>الإشعارات المرسلة (حسب المؤسسة)</h2><button class="sm ghost" id="n-refresh" type="button">تحديث</button></div>
+    <label>المؤسسة
+      <select id="n-org" style="max-width:320px">${opts||'<option value="">—</option>'}</select>
+    </label>
+    <div id="n-list" class="tbl"><div class="empty">جارٍ التحميل...</div></div>`;
+  function nAudience(){
+    const a=$('n-aud').value;
+    if(a==='expiring')return{type:'expiring',days:Number($('n-days')?.value)||14};
+    if(a==='one')return{type:'one',school:$('n-school')?.value||''};
+    if(a==='list')return{type:'list',emails:$('n-emails')?.value||''};
+    return{type:a};
+  }
+  function nAudExtra(){
+    const box=$('n-aud-extra');if(!box)return;
+    const a=$('n-aud').value;
+    if(a==='expiring')box.innerHTML=`<label for="n-days">عدد الأيام قبل الانتهاء</label><input id="n-days" type="number" min="1" max="365" value="14" style="width:130px">`;
+    else if(a==='one')box.innerHTML=`<label for="n-school">بريد المدرسة (المالك) أو اسم المدرسة</label><input id="n-school" dir="ltr" placeholder="owner@example.com" style="width:100%">`;
+    else if(a==='list')box.innerHTML=`<label for="n-emails">العناوين (عنوان في كل سطر أو مفصولة بفاصلة)</label><textarea id="n-emails" rows="3" dir="ltr" style="width:100%;border-radius:10px;border:1px solid #cdbfe0;padding:8px;font:inherit"></textarea>`;
+    else box.innerHTML='';
+    if($('n-days'))$('n-days').oninput=nSync;
+    if($('n-school'))$('n-school').oninput=nSync;
+    if($('n-emails'))$('n-emails').oninput=nSync;
+  }
+  function nSync(){ if($('n-days')){} }
+  const loadList=async()=>{
+    const orgId=$('n-org').value;
+    if(!orgId){$('n-list').innerHTML='<div class="empty">اختر مؤسسة</div>';return}
+    const r=await req('/api/identity-admin/notifications?orgId='+encodeURIComponent(orgId));
+    const items=(r.data&&r.data.items)||[];
+    $('n-list').innerHTML=items.length?`<table><thead><tr><th>الوقت</th><th>المستوى</th><th>العنوان</th><th>النص</th><th>من</th></tr></thead><tbody>${items.map(x=>`<tr><td>${esc(fdate(x.at))}</td><td>${esc(x.level)}</td><td>${esc(x.title)}</td><td>${esc(x.body||'')}</td><td>${esc(x.from||'')}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">لا توجد إشعارات</div>';
+  };
+  $('n-aud').onchange=nAudExtra;
+  $('n-org').onchange=loadList;
+  $('n-refresh').onclick=loadList;
+  nAudExtra();
+  $('n-send').onclick=async()=>{
+    const b=$('n-send');b.disabled=true;msg('n-msg','');
+    const title=$('n-title').value.trim();
+    const body=$('n-body').value.trim();
+    if(!title){msg('n-msg','العنوان مطلوب');b.disabled=false;return}
+    const aud=nAudience();
+    // preview count
+    const pr=await req('/api/identity-admin/notifications/audience',{method:'POST',body:{audience:aud}});
+    if(!pr.data.ok){msg('n-msg',pr.data.error||'تعذر حساب المستلمين');b.disabled=false;return}
+    if(!pr.data.count){msg('n-msg','لا يوجد مستلمون مطابقون لهذه الفئة.');b.disabled=false;return}
+    if(!confirm('إرسال الإشعار إلى '+pr.data.count+' مدرسة؟')){b.disabled=false;return}
+    const r=await req('/api/identity-admin/notifications',{method:'POST',body:{level:$('n-level').value,title,body,audience:aud}});
+    b.disabled=false;
+    if(!r.data.ok)msg('n-msg',r.data.error||'تعذر الإرسال');else{msg('n-msg','تم الإرسال إلى '+ (r.data.count||pr.data.count) +' مؤسسة.','ok');$('n-title').value='';$('n-body').value='';loadList()}
+  };
+  await loadList();
+}
+
+async function renderLog(kind){
+  $('panel').innerHTML='<div class="empty">جارٍ التحميل...</div>';
+  const r=await req('/api/identity-admin/'+kind+'?limit=100');
+  if(r.status===401){loginView();return}
+  const rows=(r.data&&r.data.rows)||[];
+  if(kind==='audit'){
+    $('panel').innerHTML=`<div class="hd"><h2>سجل الدخول والأحداث (آخر ${rows.length})</h2></div><div class="tbl">${rows.length?`<table><thead><tr><th>الوقت</th><th>الحدث</th><th>البريد</th><th>الجهاز</th><th>الموقع</th><th>تفاصيل</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(fdate(x.ts))}</td><td>${esc(TYPES[x.type]||x.type)}</td><td dir="ltr">${esc(x.email||'')}</td><td>${esc(x.ua||'')}</td><td>${esc([x.city,x.country].filter(Boolean).join('، ')||'—')}</td><td>${esc(x.detail||'')}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">لا توجد أحداث مسجلة</div>'}</div>`;
+  }else{
+    $('panel').innerHTML=`<div class="hd"><h2>سجل الرسائل البريدية (آخر ${rows.length})</h2></div><div class="tbl">${rows.length?`<table><thead><tr><th>الوقت</th><th>إلى</th><th>القالب</th><th>الحالة</th><th>تفاصيل</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(fdate(x.ts))}</td><td dir="ltr">${esc(x.to||'')}</td><td>${esc(MAIL[x.type]||x.type||'')}</td><td><span class="badge ${x.status==='sent'?'ok':'err'}">${x.status==='sent'?'أُرسلت':'فشلت'}</span></td><td>${esc(x.error||x.messageId||'')}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">لا توجد رسائل مسجلة</div>'}</div>`;
+  }
+}
+// ---------- الاشتراكات والعملاء ----------
+const DAY=86400000;
+const CSTATUS={active:['نشط','ok'],expiring:['ينتهي خلال 14 يوماً','warn'],expired:['منتهي','err'],pending:['قيد المراجعة','warn'],suspended:['موقوف','err'],cancelled:['ملغى','']};
+const planDays=k=>{const p=CPLAN.find(x=>x.key===k);return p?p.days:365};
+const dayInput=ts=>{const d=new Date(ts);const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())};
+const planName=(k,l)=>l||((CPLAN.find(x=>x.key===k)||{}).label)||k||'—';
+function custStatus(c){if(c.status==='active'&&c.ends&&c.ends-Date.now()<=14*DAY)return 'expiring';return c.status}
+async function loadCustomers(){
+  const r=await req('/api/admin/customers');
+  if(r.status===401){loginView();return}
+  if(!r.data||!r.data.ok)return;
+  CUST=r.data.customers||[];CSTATS=r.data.stats||{};CPLAN=r.data.plans||[];CPROV=r.data.mailProvider||'';
+}
+function custDaysLeft(ends){if(!ends)return null;return Math.max(0,Math.ceil((ends-Date.now())/DAY))}
+function renderCustomers(){
+  const q=CQ.trim().toLowerCase();
+  const list=CUST.filter(c=>{
+    const st=custStatus(c);
+    if(CST!=='all'&&st!==CST)return false;
+    if(!q)return true;
+    return [c.name,c.ownerEmail,c.ownerName,c.phone,c.planLabel].some(v=>String(v||'').toLowerCase().includes(q));
+  });
+  const s=CSTATS;
+  const stat=(t,v,cls)=>`<div class="stat"><small>${esc(t)}</small><b style="${cls?('color:'+cls):''}">${esc(v==null?0:v)}</b></div>`;
+  $('panel').innerHTML=`
+    <div class="cards">${stat('إجمالي العملاء',s.total||0)}${stat('اشتراكات نشطة',s.active||0,'var(--ok)')}${stat('تنتهي خلال 14 يوماً',s.expiring||0,'var(--warn)')}${stat('منتهية',s.expired||0,'var(--err)')}${stat('قيد المراجعة',s.pending||0,'var(--warn)')}${stat('موقوفة',s.suspended||0,'var(--err)')}${stat('ملغاة',s.cancelled||0)}${stat('جدد هذا الشهر',s.newThisMonth||0)}</div>
+    <div class="hd"><h2>العملاء والاشتراكات (${list.length})</h2><span class="badge ${CPROV==='resend'?'ok':''}">${CPROV==='resend'?'الإرسال عبر Resend':(CPROV==='cloudflare'?'الإرسال عبر Cloudflare':'البريد غير مفعّل')}</span></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+      <input id="c-q" placeholder="بحث باسم المدرسة أو المالك أو البريد" value="${esc(CQ)}" style="width:min(320px,100%)">
+      <select id="c-st" style="width:auto">
+        <option value="all">كل الحالات</option><option value="active">نشط</option><option value="expiring">ينتهي خلال 14 يوماً</option><option value="expired">منتهي</option><option value="pending">قيد المراجعة</option><option value="suspended">موقوف</option><option value="cancelled">ملغى</option>
+      </select>
+      <button class="sm ghost" id="c-refresh" type="button">تحديث</button>
+    </div>
+    <div class="tbl">${list.length?`<table><thead><tr><th>المدرسة</th><th>المالك</th><th>الخطة</th><th>الحالة</th><th>الانتهاء</th><th>المتبقي</th><th>الأعضاء</th><th>إجراءات</th></tr></thead><tbody>${list.map((c,idx)=>{
+      const st=custStatus(c),sb=CSTATUS[st]||[st,''];
+      const dl=custDaysLeft(c.ends);
+      const key=esc(c.key);
+      return `<tr>
+        <td><b>${esc(c.name)}</b>${c.note?`<br><small style="color:var(--muted)">${esc(c.note.slice(0,60))}</small>`:''}${c.phone?`<br><small dir="ltr" style="color:var(--muted)">${esc(c.phone)}</small>`:''}</td>
+        <td>${esc(c.ownerName||'—')}<br><small dir="ltr" style="color:var(--muted)">${esc(c.ownerEmail||'—')}</small></td>
+        <td>${esc(planName(c.plan,c.planLabel))}${c.kind==='trial'?'<br><span class="badge">تجربة</span>':''}</td>
+        <td><span class="badge ${sb[1]}">${esc(sb[0])}</span></td>
+        <td dir="ltr">${c.ends?esc(dayInput(c.ends)):'—'}</td>
+        <td>${dl==null?'—':(st==='active'||st==='expiring'?dl+' يوم':'—')}</td>
+        <td>${c.members||0}</td>
+        <td><div class="acts">
+          ${st==='pending'?`<button class="sm" data-ca="activate" data-i="${idx}" type="button">تفعيل</button>`:''}
+          ${['active','expiring','expired','suspended','cancelled'].includes(st)?`<button class="sm" data-ca="renew" data-i="${idx}" type="button">${st==='expired'||st==='cancelled'?'تجديد':'تمديد'}</button>`:''}
+          ${st==='suspended'||st==='cancelled'?`<button class="sm ghost" data-ca="resume" data-i="${idx}" type="button">استعادة</button>`:''}
+          ${st!=='suspended'&&st!=='cancelled'?`<button class="sm ghost" data-ca="suspend" data-i="${idx}" type="button">إيقاف</button>`:''}
+          <button class="sm ghost" data-ca="edit" data-i="${idx}" type="button">تعديل</button>
+          <button class="sm ghost" data-ca="detail" data-i="${idx}" type="button">تفاصيل</button>
+          <button class="sm ghost" data-ca="mail" data-i="${idx}" type="button">مراسلة</button>
+        </div></td></tr>`}).join('')}</tbody></table>`:'<div class="empty">لا يوجد عملاء بعد</div>'}</div>`;
+  $('c-st').value=CST;
+  $('c-q').oninput=e=>{CQ=e.target.value;renderCustomers();const i=$('c-q');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}};
+  $('c-st').onchange=e=>{CST=e.target.value;renderCustomers()};
+  $('c-refresh').onclick=async()=>{await loadCustomers();renderCustomers()};
+  $('panel').querySelectorAll('button[data-ca]').forEach(b=>b.onclick=()=>{
+    const c=list[Number(b.dataset.i)];if(!c)return;
+    const a=b.dataset.ca;
+    if(a==='activate'||a==='renew')return custRenew(c,a==='activate');
+    if(a==='resume')return custSimple(c,'resume','استعادة الاشتراك');
+    if(a==='suspend')return custSimple(c,'suspend','إيقاف الاشتراك');
+    if(a==='edit')return custEdit(c);
+    if(a==='detail')return custDetail(c);
+    if(a==='mail'){MC.aud='one';MC.school=c.ownerEmail||c.name;TAB='messages';renderTab();}
+  });
+}
+async function custDo(c,action,payload,btn){
+  if(btn)btn.disabled=true;
+  const r=await req('/api/admin/customers/action',{method:'POST',body:{key:c.key,action,...payload}});
+  if(btn)btn.disabled=false;
+  if(r.status===401){loginView();return null}
+  if(!r.data.ok){msg('m',r.data.error||'تعذر تنفيذ الإجراء');return null}
+  let text='تم تنفيذ الإجراء.';
+  if(action==='activate'||action==='renew'||action==='extend')text='تم تحديث الاشتراك'+(r.data.endsDay?' حتى '+r.data.endsDay:'')+'.';
+  if(r.data.notify&&!r.data.notify.ok&&!r.data.notify.skipped)text+=' لكن تعذر إرسال إشعار البريد: '+(r.data.notify.error||'');
+  else if(r.data.notified)text+=' وأُرسل إشعار بالبريد إلى المالك.';
+  else if(r.data.notify&&r.data.notify.skipped)text+=' '+(r.data.notify.error||'');
+  msg('m',text,'ok');
+  await loadCustomers();await loadStats();renderCustomers();
+  return r.data;
+}
+function custSimple(c,action,title){
+  mcModal(`<h3>${esc(title)}</h3><p>المدرسة: <b>${esc(c.name)}</b></p><p>المالك: ${esc(c.ownerName||'')} <span dir="ltr">${esc(c.ownerEmail||'')}</span></p>
+    <p>${action==='suspend'?'سيُوقف وصول المدرسة إلى المنصة ولن تُرسل لها تذكيرات الاشتراك.':'ستُستعاد حالة الاشتراك. إن كان تاريخ الانتهاء قد مضى فاستخدم «تجديد» لتمديد المدة.'}</p>
+    <div class="acts" style="justify-content:flex-end;margin-top:12px"><button class="sm ghost" id="ca-no" type="button">إلغاء</button><button class="sm" id="ca-yes" type="button">تأكيد</button></div>`);
+  $('ca-no').onclick=mcCloseModal;
+  $('ca-yes').onclick=async()=>{const b=$('ca-yes');const d=await custDo(c,action,{},b);if(d)mcCloseModal()};
+}
+function custRenew(c,isActivate){
+  const defPlan=c.plan&&CPLAN.some(p=>p.key===c.plan)?c.plan:'y';
+  const opts=CPLAN.map(p=>`<option value="${esc(p.key)}" ${p.key===defPlan?'selected':''}>${esc(p.label)} — ${esc(p.days)} يوم — ${esc(p.price)}</option>`).join('');
+  mcModal(`<h3>${isActivate?'تفعيل الاشتراك':'تجديد / تمديد الاشتراك'}</h3>
+    <p>المدرسة: <b>${esc(c.name)}</b> — المالك: <span dir="ltr">${esc(c.ownerEmail||'—')}</span></p>
+    <p>الوضع الحالي: ${esc(planName(c.plan,c.planLabel))} ${c.ends?'— ينتهي '+esc(dayInput(c.ends)):''}</p>
+    <label for="cr-plan">الخطة</label><select id="cr-plan" style="width:100%">${opts}</select>
+    <label for="cr-days">المدة بالأيام (تُضاف إلى تاريخ الانتهاء الحالي عند التمديد)</label><input id="cr-days" type="number" min="1" max="3650" value="${planDays(defPlan)}" style="width:140px">
+    <label for="cr-end">أو تاريخ انتهاء محدد (اختياري)</label><input id="cr-end" type="date" dir="ltr" value="" style="width:180px">
+    <label for="cr-note">ملاحظة (اختياري)</label><input id="cr-note" style="width:100%" placeholder="مثال: إيصال رقم 123" value="${esc(c.note||'')}">
+    <label style="display:flex;align-items:center;gap:8px;font-weight:400"><input id="cr-notify" type="checkbox" checked style="width:18px;height:18px"> إرسال إشعار تفعيل الاشتراك إلى بريد المالك</label>
+    <div class="acts" style="justify-content:flex-end;margin-top:12px"><button class="sm ghost" id="cr-no" type="button">إلغاء</button><button class="sm" id="cr-yes" type="button">${isActivate?'تفعيل':'تمديد'}</button></div>`);
+  $('cr-plan').onchange=()=>{$('cr-days').value=planDays($('cr-plan').value)};
+  $('cr-no').onclick=mcCloseModal;
+  $('cr-yes').onclick=async()=>{
+    const plan=$('cr-plan').value;const days=Number($('cr-days').value)||planDays(plan);const ends=$('cr-end').value;
+    const payload={plan,days,note:$('cr-note').value,notify:$('cr-notify').checked};
+    if(ends)payload.ends=ends;
+    const action=isActivate?'activate':(c.status==='expired'||c.status==='cancelled'?'activate':'extend');
+    const d=await custDo(c,action,payload,$('cr-yes'));if(d)mcCloseModal();
+  };
+}
+function custEdit(c){
+  const opts=CPLAN.map(p=>`<option value="${esc(p.key)}" ${p.key===c.plan?'selected':''}>${esc(p.label)}</option>`).join('');
+  mcModal(`<h3>تعديل بيانات الاشتراك</h3>
+    <p>المدرسة: <b>${esc(c.name)}</b></p>
+    <label for="ce-plan">الخطة</label><select id="ce-plan" style="width:100%">${opts}</select>
+    <label for="ce-end">تاريخ الانتهاء</label><input id="ce-end" type="date" dir="ltr" value="${c.ends?esc(dayInput(c.ends)):''}" style="width:180px">
+    <label for="ce-note">ملاحظة داخلية</label><input id="ce-note" style="width:100%" value="${esc(c.note||'')}">
+    <label style="display:flex;align-items:center;gap:8px;font-weight:400"><input id="ce-notify" type="checkbox" checked style="width:18px;height:18px"> إرسال إشعار بالبريد إلى المالك</label>
+    <p style="color:var(--muted);font-size:12.5px">سيصبح الاشتراك نشطاً بالتاريخ المحدد. للإيقاف أو الإلغاء استخدم الأزرار في الجدول.</p>
+    <div class="acts" style="justify-content:flex-end;margin-top:12px"><button class="sm ghost" id="ce-no" type="button">إلغاء</button><button class="sm" id="ce-yes" type="button">حفظ</button></div>`);
+  $('ce-no').onclick=mcCloseModal;
+  $('ce-yes').onclick=async()=>{
+    const ends=$('ce-end').value;
+    if(!ends)return msg('m','حدّد تاريخ الانتهاء.');
+    const d=await custDo(c,'set_end',{plan:$('ce-plan').value,ends,note:$('ce-note').value,notify:$('ce-notify').checked},$('ce-yes'));
+    if(d)mcCloseModal();
+  };
+}
+function custDetail(c){
+  const st=custStatus(c),sb=CSTATUS[st]||[st,''];
+  const hist=(c.history||[]).slice().reverse().map(h=>`<tr><td>${esc(fdate(h.at))}</td><td>${esc(h.action||'')}</td><td>${esc(h.plan||'')}</td><td>${esc(h.days||'')}</td><td>${esc(h.note||'')}</td></tr>`).join('');
+  mcModal(`<h3>تفاصيل العميل: ${esc(c.name)}</h3>
+    <p>المالك: ${esc(c.ownerName||'—')} — <span dir="ltr">${esc(c.ownerEmail||'—')}</span>${c.phone?' — <span dir="ltr">'+esc(c.phone)+'</span>':''}</p>
+    <p>الخطة: <b>${esc(planName(c.plan,c.planLabel))}</b> — الحالة: <span class="badge ${sb[1]}">${esc(sb[0])}</span></p>
+    <p>الانتهاء: <span dir="ltr">${c.ends?esc(dayInput(c.ends)):'—'}</span> — تاريخ الإنشاء: ${esc(fdate(c.created))}</p>
+    ${c.receipt?`<p>مستند الدفع: <span dir="ltr">${esc(c.receipt)}</span></p>`:''}
+    ${c.members?`<p>الأعضاء في الحساب: ${c.members}</p>`:''}
+    <label for="cd-note">ملاحظة داخلية</label><textarea id="cd-note" rows="2" style="width:100%;border-radius:10px;border:1px solid #cdbfe0;padding:8px">${esc(c.note||'')}</textarea>
+    <div class="acts" style="margin-top:10px"><button class="sm ghost" id="cd-save" type="button">حفظ الملاحظة</button><button class="sm ghost" id="cd-notify" type="button">إعادة إرسال إشعار الاشتراك</button><button class="sm ghost" id="cd-close" type="button">إغلاق</button></div>
+    ${hist?`<div class="tbl" style="max-height:180px;overflow:auto;margin-top:10px"><table><thead><tr><th>الوقت</th><th>الإجراء</th><th>الخطة</th><th>الأيام</th><th>ملاحظة</th></tr></thead><tbody>${hist}</tbody></table></div>`:''}`);
+  $('cd-close').onclick=mcCloseModal;
+  $('cd-save').onclick=async()=>{const d=await custDo(c,'note',{note:$('cd-note').value},$('cd-save'));if(d)mcCloseModal()};
+  $('cd-notify').onclick=async()=>{const b=$('cd-notify');b.disabled=true;const d=await custDo(c,'notify',{},b);if(d)mcCloseModal()};
+}
+// ---------- مركز الرسائل ----------
+let MC={subject:'',body:'',aud:'all',days:14,school:'',emails:'',timer:null,poll:null,batch:null};
+function mcSync(){
+  MC.subject=$('mc-subj').value;MC.body=$('mc-body').value;MC.aud=$('mc-aud').value;
+  if($('mc-days'))MC.days=$('mc-days').value;if($('mc-school'))MC.school=$('mc-school').value;if($('mc-emails'))MC.emails=$('mc-emails').value;
+  const c=$('mc-count');if(c)c.textContent=(MC.subject.length||0)+'/70';
+}
+function mcAudience(){
+  const a=$('mc-aud').value;
+  if(a==='expiring')return{type:'expiring',days:Number($('mc-days')?.value)||14};
+  if(a==='one')return{type:'one',school:$('mc-school')?.value||''};
+  if(a==='list')return{type:'list',emails:$('mc-emails')?.value||''};
+  return{type:a};
+}
+function mcAudExtra(){
+  const box=$('mc-aud-extra');if(!box)return;
+  const a=$('mc-aud').value;
+  if(a==='expiring')box.innerHTML=`<label for="mc-days">عدد الأيام قبل الانتهاء</label><input id="mc-days" type="number" min="1" max="365" value="${Number(MC.days)||14}" style="width:130px">`;
+  else if(a==='one')box.innerHTML=`<label for="mc-school">بريد المدرسة (المالك) أو اسم المدرسة</label><input id="mc-school" dir="ltr" placeholder="owner@example.com" value="${esc(MC.school)}" style="width:100%">`;
+  else if(a==='list')box.innerHTML=`<label for="mc-emails">العناوين (عنوان في كل سطر أو مفصولة بفاصلة)</label><textarea id="mc-emails" rows="3" dir="ltr" style="width:100%;border-radius:10px;border:1px solid #cdbfe0;padding:8px;font:inherit">${esc(MC.emails)}</textarea>`;
+  else box.innerHTML='';
+  if($('mc-days'))$('mc-days').oninput=mcSync;
+  if($('mc-school'))$('mc-school').oninput=mcSync;
+  if($('mc-emails'))$('mc-emails').oninput=mcSync;
+}
+function mcSchedulePreview(){clearTimeout(MC.timer);MC.timer=setTimeout(mcPreview,450)}
+async function mcPreview(){
+  const box=$('mc-preview');if(!box)return;
+  const subject=$('mc-subj').value,body=$('mc-body').value;
+  if(!subject.trim()&&!body.trim()){box.innerHTML='<div class="empty">اكتب الموضوع والنص لرؤية المعاينة.</div>';return}
+  const r=await req('/api/admin/email/preview',{method:'POST',body:{subject,body,lang:'ar'}});
+  if(r.status===401){loginView();return}
+  if(!r.data.ok){box.innerHTML=`<div class="msg err show">${esc(r.data.error||'تعذر إنشاء المعاينة')}</div>`;return}
+  box.innerHTML=`<div class="pmeta">الموضوع: <b>${esc(r.data.subject)}</b> — ${r.data.subject.length}/70 حرفاً</div><div class="pframe" dir="rtl">${r.data.fragment}</div>`;
+}
+function mcModal(html){let ov=$('mc-modal');if(!ov){ov=document.createElement('div');ov.id='mc-modal';ov.className='overlay';document.body.appendChild(ov)}ov.innerHTML=`<div class="dialog">${html}</div>`;ov.hidden=false;return ov}
+function mcCloseModal(){const ov=$('mc-modal');if(ov)ov.hidden=true}
+async function renderMessagesCenter(){
+  clearInterval(MC.poll);MC.batch=null;
+  $('panel').innerHTML=`<div class="panel" style="margin:0 0 12px"><div class="hd"><h2>مركز الرسائل</h2><span id="mc-quota" style="color:var(--warn);font-weight:700;font-size:13px"></span></div><div id="mc-quotabar"><div class="empty" style="padding:6px">جارٍ التحميل...</div></div></div>
+    <div class="mc-grid">
+      <div class="panel" style="margin:0">
+        <div class="hd"><h2>إنشاء رسالة</h2></div>
+        <label for="mc-subj">موضوع الرسالة (حتى 70 حرفاً) <small id="mc-count" style="font-weight:400"></small></label>
+        <input id="mc-subj" maxlength="70" style="width:100%" placeholder="مثال: تحديثات منصة HAOMA Edu لفصل الربيع">
+        <label for="mc-body">نص الرسالة</label>
+        <textarea id="mc-body" rows="9" style="width:100%;border-radius:10px;border:1px solid #cdbfe0;padding:10px;line-height:1.8" placeholder="اكتب فقرات الرسالة...&#10;&#10;**نص عريض**&#10;[رابط](https://example.com)&#10;[button: زر الإجراء](https://example.com)"></textarea>
+        <p style="font-size:12px;color:var(--muted);margin:6px 0 10px">التنسيق: سطر فارغ = فقرة جديدة، **نص** = عريض، [نص](رابط) = رابط، [button: نص](رابط) = زر.</p>
+        <label for="mc-aud">فئة المستلمين</label>
+        <select id="mc-aud" style="width:100%"><option value="all">كل المدارس</option><option value="active">المشتركون النشطون فقط</option><option value="expiring">اشتراكات تنتهي خلال N يوماً</option><option value="expired">الاشتراكات المنتهية</option><option value="one">مدرسة واحدة (بحث بالبريد)</option><option value="list">قائمة مختارة من العناوين</option></select>
+        <div id="mc-aud-extra" style="margin-top:2px"></div>
+        <div class="acts" style="margin-top:12px"><button class="sm ghost" id="mc-test" type="button">إرسال اختبار إلى نفسي</button><button class="sm" id="mc-send" type="button">إرسال إلى المستلمين</button></div>
+        <div id="mc-msg" class="msg"></div>
+      </div>
+      <div class="panel" style="margin:0"><div class="hd"><h2>معاينة الرسالة</h2></div><div id="mc-preview" class="preview"><div class="empty">اكتب الموضوع والنص لرؤية المعاينة.</div></div></div>
+    </div>
+    <div class="panel" id="mc-progress" hidden></div>
+    <div class="panel"><div class="hd"><h2>الحملات الأخيرة</h2></div><div id="mc-batches" class="tbl"><div class="empty">جارٍ التحميل...</div></div></div>
+    <div class="panel"><div class="hd"><h2>سجل الرسائل</h2><div class="acts"><button class="sm ghost" id="mc-export" type="button">تصدير CSV</button><button class="sm ghost" id="mc-refresh" type="button">تحديث</button></div></div><div id="mc-log" class="tbl"><div class="empty">جارٍ التحميل...</div></div></div>`;
+  $('mc-subj').value=MC.subject;$('mc-body').value=MC.body;$('mc-aud').value=MC.aud;
+  mcAudExtra();$('mc-count').textContent=(MC.subject.length||0)+'/70';
+  $('mc-subj').oninput=()=>{mcSync();mcSchedulePreview()};
+  $('mc-body').oninput=()=>{mcSync();mcSchedulePreview()};
+  $('mc-aud').onchange=()=>{mcSync();mcAudExtra()};
+  $('mc-test').onclick=async()=>{
+    mcSync();msg('mc-msg','');
+    if(!MC.subject.trim()||!MC.body.trim())return msg('mc-msg','اكتب الموضوع والنص أولاً.');
+    const b=$('mc-test');b.disabled=true;
+    const r=await req('/api/admin/email/test',{method:'POST',body:{subject:MC.subject,body:MC.body,lang:'ar'}});b.disabled=false;
+    if(r.data.ok)msg('mc-msg',`أُرسلت الرسالة التجريبية إلى ${r.data.to||'بريدك'}.`,'ok');
+    else msg('mc-msg',r.data.error||'تعذر إرسال الرسالة التجريبية');
+  };
+  $('mc-send').onclick=mcStartSend;
+  $('mc-export').onclick=()=>{location.href='/api/admin/email/log?format=csv&limit=1000'};
+  $('mc-refresh').onclick=()=>{loadBatches();loadLog()};
+  if(MC.subject.trim()||MC.body.trim())mcPreview();
+  loadBatches();loadLog();
+}
+async function mcStartSend(){
+  mcSync();msg('mc-msg','');
+  if(!MC.subject.trim()||!MC.body.trim())return msg('mc-msg','اكتب الموضوع والنص أولاً.');
+  if(MC.subject.length>70)return msg('mc-msg','موضوع الرسالة يجب ألا يتجاوز 70 حرفاً.');
+  const aud=mcAudience();
+  const r=await req('/api/admin/email/audience',{method:'POST',body:{audience:aud}});
+  if(r.status===401){loginView();return}
+  if(!r.data.ok)return msg('mc-msg',r.data.error||'تعذر حساب المستلمين');
+  const d=r.data;
+  if(!d.count)return msg('mc-msg','لا يوجد مستلمون مطابقون لهذه الفئة.');
+  const audLabel=$('mc-aud').selectedOptions[0].textContent;
+  const q=d.quota||{};const after=(q.used||0)+d.count;
+  const pctAfter=Math.round(after/(q.included||3000)*1000)/10;
+  mcModal(`<h3>تأكيد الإرسال — الخطوة 1 من 2</h3>
+    <p>الموضوع: <b>${esc(MC.subject)}</b></p><p>الفئة: ${esc(audLabel)}</p>
+    <p>عدد المستلمين: <b>${d.count}</b></p>
+    <p>الحصة الشهرية: ${q.used||0} من ${q.included||3000} (${q.percent||0}%) — المتوقع بعد الإرسال: <b>${after}</b> (${pctAfter}%) ${q.warning||pctAfter>=80?'<span class="badge warn">تنبيه: 80% أو أكثر</span>':''}</p>
+    <p>الحد اليومي المتبقي: ${d.daily.remaining} من ${d.daily.cap}</p>
+    ${d.activeBatch?'<div class="msg err show">توجد حملة قيد الإرسال حالياً. انتظر انتهاءها أو ألغِها أولاً.</div>':''}
+    <div class="acts" style="justify-content:flex-end;margin-top:12px"><button class="sm ghost" id="mc-cancel1" type="button">إلغاء</button><button class="sm" id="mc-next" type="button" ${d.activeBatch?'disabled':''}>متابعة</button></div>`);
+  $('mc-cancel1').onclick=mcCloseModal;
+  $('mc-next').onclick=()=>mcSecondConfirm(aud,d);
+}
+function mcSecondConfirm(aud,d){
+  mcModal(`<h3>تأكيد الإرسال — الخطوة 2 من 2</h3>
+    <p>سيتم إرسال الرسالة الإعلانية إلى <b>${d.count}</b> مدرسة.</p>
+    <p>سيحتوي كل بريد على رابط إلغاء الاشتراك، ولن تُرسل إلى المعلمين أو العناوين غير المسجلة.</p>
+    <p>هل أنت متأكد من الإرسال الآن؟</p>
+    <div class="acts" style="justify-content:flex-end;margin-top:12px"><button class="sm ghost" id="mc-cancel2" type="button">إلغاء</button><button class="sm" id="mc-go" type="button">تأكيد الإرسال النهائي</button></div>`);
+  $('mc-cancel2').onclick=mcCloseModal;
+  $('mc-go').onclick=async()=>{
+    const btn=$('mc-go');btn.disabled=true;
+    const r=await req('/api/admin/email/send',{method:'POST',body:{subject:MC.subject,body:MC.body,lang:'ar',audience:aud,confirm:true}});
+    mcCloseModal();
+    if(!r.data.ok){msg('mc-msg',r.data.error||'تعذر بدء الإرسال');return}
+    msg('mc-msg','بدأت الحملة. تابع التقدم أدناه.','ok');
+    watchBatch(r.data.batch.id);loadBatches();
+  };
+}
+function renderProgress(b,recipients){
+  const box=$('mc-progress');if(!box)return;
+  box.hidden=false;
+  box.innerHTML=`<div class="hd"><h2>تقدّم الحملة: ${esc(b.subject||'')}</h2><span class="badge ${b.state==='done'?'ok':(b.state==='stopped'||b.state==='cancelled')?'err':'warn'}">${esc(MC_STATE[b.state]||b.state)}</span></div>
+    <div class="cards"><div class="stat"><small>في الانتظار</small><b>${b.queued||0}</b></div><div class="stat"><small>أُرسلت</small><b>${b.sent||0}</b></div><div class="stat"><small>فشلت</small><b>${b.failed||0}</b></div><div class="stat"><small>تم تخطيها</small><b>${b.skipped||0}</b></div><div class="stat"><small>الإجمالي</small><b>${b.total||0}</b></div></div>
+    ${b.lastError?`<div class="msg err show">${esc(b.lastError)}${b.stoppedReason?` <bdi dir="ltr">(${esc(b.stoppedReason)})</bdi>`:''}</div>`:''}
+    <div id="mc-recip"></div>
+    <div class="acts" style="margin-top:10px">${['queued','running'].includes(b.state)?'<button class="sm ghost" id="mc-cancelbatch" type="button">إلغاء الحملة</button>':''}<button class="sm ghost" id="mc-closebatch" type="button">إخفاء</button></div>`;
+  $('mc-closebatch').onclick=()=>{clearInterval(MC.poll);MC.batch=null;box.hidden=true};
+  const cb=$('mc-cancelbatch');
+  if(cb)cb.onclick=async()=>{cb.disabled=true;const r=await req('/api/admin/email/batches/'+b.id+'/cancel',{method:'POST',body:{}});if(r.data.ok)watchBatch(b.id);else msg('mc-msg',r.data.error||'تعذر إلغاء الحملة')};
+  const rbox=$('mc-recip');
+  if(rbox&&recipients.length){rbox.innerHTML=`<div class="tbl" style="max-height:220px;overflow:auto;margin-top:8px"><table><thead><tr><th>البريد</th><th>المدرسة</th><th>الحالة</th><th>الخطأ</th></tr></thead><tbody>${recipients.map(x=>`<tr><td dir="ltr">${esc(x.to)}</td><td>${esc(x.school||'')}</td><td><span class="badge ${x.status==='sent'?'ok':x.status==='failed'?'err':x.status==='skipped'?'warn':''}">${esc(MC_RECIP[x.status]||x.status)}</span></td><td dir="ltr" style="max-width:240px;word-break:break-word">${esc(x.code||'')} ${esc((x.error||'').slice(0,80))}</td></tr>`).join('')}</tbody></table></div>`}
+  else if(rbox)rbox.innerHTML='';
+}
+async function watchBatch(id){
+  clearInterval(MC.poll);
+  const poll=async()=>{
+    const r=await req('/api/admin/email/batches/'+id);
+    if(r.status===401){clearInterval(MC.poll);loginView();return}
+    if(!r.data.ok)return;
+    MC.batch=r.data.batch;
+    const running=['queued','running'].includes(r.data.batch.state);
+    if(!running)clearInterval(MC.poll);
+    renderProgress(r.data.batch,r.data.recipients||[]);
+    if(!running){loadBatches();loadLog()}
+  };
+  await poll();
+  if(MC.batch&&['queued','running'].includes(MC.batch.state))MC.poll=setInterval(poll,1500);
+}
+async function loadBatches(){
+  const box=$('mc-batches');if(!box)return;
+  const r=await req('/api/admin/email/batches');
+  if(r.status===401){loginView();return}
+  const list=(r.data&&r.data.batches)||[];
+  box.innerHTML=list.length?`<table><thead><tr><th>التاريخ</th><th>الموضوع</th><th>الفئة</th><th>الإجمالي</th><th>أُرسلت</th><th>فشلت</th><th>الحالة</th><th></th></tr></thead><tbody>${list.map(b=>`<tr><td>${esc(fdate(b.created))}</td><td>${esc(b.subject)}</td><td>${esc(b.audience)}</td><td>${b.total}</td><td>${b.sent}</td><td>${b.failed}</td><td><span class="badge ${b.state==='done'?'ok':(b.state==='stopped'||b.state==='cancelled')?'err':'warn'}">${esc(MC_STATE[b.state]||b.state)}</span></td><td><button class="sm ghost" data-view="${esc(b.id)}" type="button">تفاصيل</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">لا توجد حملات بعد</div>';
+  box.querySelectorAll('button[data-view]').forEach(btn=>btn.onclick=()=>watchBatch(btn.dataset.view));
+}
+async function loadLog(){
+  const box=$('mc-log');if(!box)return;
+  const r=await req('/api/admin/email/log?limit=100');
+  if(r.status===401){loginView();return}
+  if(!r.data.ok)return;
+  const rows=r.data.rows||[];const q=r.data.quota||{used:0,included:3000,percent:0,warning:false};
+  const qb=$('mc-quotabar');
+  if(qb){qb.innerHTML=`<div style="font-size:13px;color:var(--muted);margin-bottom:6px">استخدام الحصة الشهرية (${esc(q.month||'')}): <b>${q.used}</b> من ${q.included} رسالة (${q.percent}%) ${q.warning?'<span class="badge warn">تنبيه: تجاوزت 80%</span>':''}</div><div class="bar"><i style="width:${Math.min(100,q.percent)}%"></i></div>`}
+  const qs=$('mc-quota');if(qs)qs.textContent=q.warning?'⚠️ اقتربت من الحصة الشهرية':'';
+  box.innerHTML=rows.length?`<table><thead><tr><th>التاريخ</th><th>إلى</th><th>الحملة</th><th>الموضوع</th><th>النوع</th><th>الحالة</th><th>الخطأ</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(fdate(x.ts))}</td><td dir="ltr">${esc(x.to_addr||'')}</td><td dir="ltr">${esc(x.batch_id||'')}</td><td>${esc(x.subject||'')}</td><td>${esc(x.kind==='announcement'?'إعلان':'معاملة')}</td><td><span class="badge ${x.status==='sent'?'ok':(x.status==='failed'||x.status==='restricted')?'err':x.status==='skipped'?'warn':''}">${esc(x.status==='sent'?'أُرسلت':'فشلت')}</span></td><td dir="ltr" style="max-width:260px;word-break:break-word">${esc((x.error||'').slice(0,120))}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">لا توجد رسائل مسجلة</div>';
+}
+(async function(){const r=await req('/api/identity-admin/stats');if(r.data&&r.data.ok)dash();else loginView()})();
+</script>
+</body>
+</html>

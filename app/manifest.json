@@ -1,0 +1,17 @@
+{
+  "name": "HAOMA EDU",
+  "short_name": "HAOMA EDU",
+  "description": "نظام الجدول الدراسي والخطة الدراسية للمدارس الليبية.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3f6fa",
+  "theme_color": "#17365d",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

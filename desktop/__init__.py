@@ -1,0 +1,1 @@
+"""HAOMA Desktop package root."""

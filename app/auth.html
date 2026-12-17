@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HAOMA EDU — الحساب</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<meta name="theme-color" content="#9b51e0">
+<style>
+:root {
+  --brand: #8a3fd1; --brand-light: #9a4fe0; --brand-link: #7b2fc4;
+  --ink: #2f1458; --dark: #35195a; --muted: #6a5a85; --placeholder: #8d7aa8;
+  --line: #e3d9f3; --bg: #faf8ff; --surface: #ffffff; --success: #1f7a45;
+  --error: #c62839; --focus-ring: rgba(138, 63, 209, .18);
+  --font: 'Cairo', 'Segoe UI', Tahoma, system-ui, sans-serif;
+  --font-latin: 'Space Grotesk', 'Cairo', system-ui, sans-serif;
+  --fs-h1: clamp(28px, 3.2vw, 36px); --fs-body: 16px; --fs-small: 13px;
+  --radius: 12px; --radius-lg: 20px; --control-h: 52px; --gap: 16px;
+}
+
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:500 var(--fs-body)/1.7 var(--font); -webkit-font-smoothing:antialiased; }
+img { max-width:100%; display:block; }
+a { color:var(--brand-link); font-weight:700; text-decoration:none; }
+a:hover { text-decoration:underline; }
+h1,h2,p { margin:0; }
+:focus-visible { outline:3px solid var(--focus-ring); outline-offset:2px; }
+.icon { width:20px; height:20px; flex:none; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.auth { display:grid; grid-template-columns: minmax(0,1fr) 560px; min-height:100vh; min-height:100dvh; }
+.auth-form-side { display:flex; flex-direction:column; min-width:0; }
+.auth-main { flex:1; display:flex; align-items:center; justify-content:center; padding:48px 32px; }
+.auth-card { width:100%; max-width:440px; }
+.auth-card.wide { max-width:560px; }
+.brand { display:block; margin-bottom:12px; font-weight:800; color:var(--ink); }
+.brand img { height:48px; width:auto; }
+.auth-card h1 { margin-top:12px; font-size:var(--fs-h1); font-weight:800; line-height:1.2; }
+.lead { margin:8px 0 28px; color:var(--muted); }
+.auth-foot { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 24px; padding:20px 32px; font-size:var(--fs-small); color:var(--muted); }
+.auth-visual { position:relative; overflow:hidden; color:#fff; background:var(--dark); display:flex; flex-direction:column; padding:56px; }
+.visual-title { font-size:40px; font-weight:800; line-height:1.25; }
+.visual-title span { color:#dcb8ff; }
+.m-banner { display:none; }
+.auth-card > h1:first-of-type { }
+@media (max-width:900px) {
+  .auth { grid-template-columns:1fr; }
+  .auth-visual { display:none; }
+  .m-banner { display:block; padding:28px 24px 64px; color:#fff; background:var(--dark); }
+  .auth-main { align-items:flex-start; padding:0; }
+  .auth-card { position:relative; margin-top:-32px; max-width:none; padding:28px 24px 8px; background:var(--bg); border-radius:28px 28px 0 0; }
+}
+.field { display:grid; gap:7px; min-width:0; margin-bottom:12px; }
+.field label { font-size:14px; font-weight:700; }
+.control { position:relative; display:flex; align-items:center; }
+.control > .icon { position:absolute; inset-inline-start:16px; color:var(--placeholder); pointer-events:none; }
+.control input { width:100%; height:var(--control-h); padding-inline:46px 16px; border:1.5px solid var(--line); border-radius:var(--radius); background:var(--surface); color:var(--ink); font:500 16px var(--font); }
+.control input:focus { outline:0; border-color:var(--brand); box-shadow:0 0 0 4px var(--focus-ring); }
+input[type=email], input[type=password], input[type=text], input[type=tel] { width:100%; height:var(--control-h); padding:0 16px; border:1.5px solid var(--line); border-radius:var(--radius); background:var(--surface); color:var(--ink); font:500 16px var(--font); margin-top:4px; }
+input[type=email]:focus, input[type=password]:focus, input[type=text]:focus, input[type=tel]:focus { outline:0; border-color:var(--brand); box-shadow:0 0 0 4px var(--focus-ring); }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; width:100%; height:54px; border:0; border-radius:var(--radius); font:800 17px var(--font); cursor:pointer; text-decoration:none; background:var(--brand); color:#fff; box-shadow:0 10px 24px rgba(138,63,209,.35); }
+.btn:hover { background:#7a34bd; }
+.btn[disabled] { opacity:.7; cursor:progress; }
+.btn.light { background:transparent; border:1.5px solid var(--line); color:var(--brand-link); box-shadow:none; }
+.btn.light:hover { background:#f5eefc; }
+.form-alert, .msg { padding:12px 14px; border-radius:var(--radius); font-size:14px; font-weight:700; }
+.msg.err { background:#fdecee; color:#9c1c2b; }
+.msg.ok { background:#e7f6ed; color:var(--success); }
+.msg.info { background:#f5eefc; color:var(--ink); }
+.msg.show { display:block; }
+.links { margin-top:12px; text-align:center; font-size:14px; }
+.note { color:var(--muted); font-size:13px; line-height:1.7; margin-top:12px; }
+.sep { display:flex; align-items:center; gap:10px; color:var(--muted); font-size:13px; margin:16px 0; }
+.sep:before,.sep:after { content:''; flex:1; height:1px; background:var(--line); }
+.kinds { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:6px; }
+.kind { display:block; background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 14px; text-decoration:none !important; color:var(--ink); }
+.kind:hover { border-color:var(--brand); box-shadow:0 8px 22px rgba(155,81,224,.16); transform:translateY(-1px); }
+.kind h2 { font-size:16px; margin:0 0 6px; color:var(--ink); }
+.kind p { color:var(--muted); font-size:13px; line-height:1.8; margin:0 0 12px; }
+.typepill { background:#f5eefc; color:var(--ink); border-radius:99px; padding:2px 10px; font-size:12px; font-weight:700; }
+.back { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:13px; }
+.row { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:10px; font-size:14px; }
+.row label { margin:0; font-weight:400; display:flex; align-items:center; gap:6px; cursor:pointer; }
+
+</style>
+</head>
+<body>
+<body>
+<div class="auth">
+  <div class="auth-form-side">
+    <div class="m-banner"><img src="/icon-192.png" alt="HAOMA EDU" width="44" height="44"><h1>HAOMA EDU</h1></div>
+    <main class="auth-main">
+      <div class="auth-card" id="authCard">
+        <a class="brand" href="/" aria-label="HAOMA EDU">HAOMA EDU</a>
+        <div id="view"></div>
+      </div>
+    </main>
+    <footer class="auth-foot"><span dir="ltr">edu.haoma.ly</span><span>© 2026 HAOMA Technologies</span><a href="#">الشروط وسياسة الخصوصية</a></footer>
+  </div>
+  <aside class="auth-visual" aria-label="مزايا HAOMA EDU">
+    <div class="visual-kicker">SMART SCHOOL MANAGEMENT</div>
+    <p class="visual-title">كل ما تحتاجه مدرستك<br><span>في مكان واحد</span></p>
+    <ul class="visual-points">
+      <li><span class="tick">✓</span><div><strong>توليد تلقائي للجداول</strong><span>يوزّع الحصص على المعلمين ويمنع التعارض بينهم</span></div></li>
+      <li><span class="tick">✓</span><div><strong>طباعة وامتحانات باحتراف</strong><span>A3 وA4 وPDF بمعاينة قبل الطباعة</span></div></li>
+      <li><span class="tick">✓</span><div><strong>الخطة الدراسية جاهزة</strong><span>نصاب 2026-2027 لكل الصفوف وقابل للتعديل</span></div></li>
+    </ul>
+  </aside>
+</div>
+<script>
+(function(){
+'use strict';
+const $ = id => document.getElementById(id);
+const view = $('view');
+const params = new URLSearchParams(location.search);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const roleAr = { owner: 'مالك الحساب', admin: 'مدير', staff: 'موظف', teacher: 'معلم' };
+const fmtDT = t => { try { return new Date(t).toLocaleString('ar-LY-u-nu-latn', { dateStyle: 'medium', timeStyle: 'short' }); } catch (e) { return ''; } };
+
+async function api(path, opts){
+  opts = opts || {};
+  const init = { method: opts.method || 'GET', credentials: 'include', headers: {} };
+  if (opts.body !== undefined) { init.headers['content-type'] = 'application/json'; init.body = JSON.stringify(opts.body); }
+  try {
+    const r = await fetch(path, init);
+    let d = {};
+    try { d = await r.json(); } catch (e) {}
+    return { ok: r.ok && d.ok !== false, status: r.status, data: d };
+  } catch (e) {
+    return { ok: false, status: 0, data: { error: 'تعذر الاتصال بالخادم. تحقق من الاتصال ثم أعد المحاولة.' } };
+  }
+}
+function nextUrl(kind){
+  const n = params.get('next') || '';
+  if (n && n.charAt(0) === '/' && n.charAt(1) !== '/' && !/^\/api\//.test(n) && !/^\/(login|register|logout|verify|forgot|reset)(\/|$)/.test(n)) return n;
+  return '/home';
+}
+const KINDS = ['school', 'higher_ed'];
+const KIND_INFO = {
+  school: {
+    label: 'المدارس',
+    title: 'نظام المدارس',
+    sub: 'أنشئ حساب مدرستك للدخول إلى منظومة HAOMA لإدارة المدارس.',
+    desc: 'للمدارس ورياض الأطفال والمراكز التعليمية المدرسية. يدخل حسابك إلى منظومة إدارة المدارس الحالية.',
+    orgLabel: 'اسم المدرسة',
+    orgPlaceholder: 'مثال: مدرسة النور',
+    btn: 'إنشاء حساب المدرسة'
+  },
+  higher_ed: {
+    label: 'الجامعات والتعليم العالي',
+    title: 'الجامعات ومؤسسات التعليم العالي',
+    sub: 'أنشئ حساب جامعتك أو مؤسستك للدخول إلى بوابة التعليم العالي المستقلة.',
+    desc: 'للجامعات والكليات والمعاهد العليا. يدخل حسابك إلى بوابة التعليم العالي المستقلة، بمنأى عن أدوات المدارس.',
+    orgLabel: 'اسم الجامعة أو المؤسسة',
+    orgPlaceholder: 'مثال: جامعة المدينة',
+    btn: 'إنشاء حساب المؤسسة'
+  }
+};
+const KIND_ICONS = {
+  school: '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10l7-4 7 4v11M9 21v-5h6v5M9 11h.01M15 11h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  higher_ed: '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-4 10 4-10 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 11.5V16c1.8 1.6 3.8 2.3 6 2.3s4.2-.7 6-2.3v-4.5M22 9v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
+};
+function msg(text, type){
+  const el = $('msg'); if (!el) { alert(text); return; }
+  el.className = 'msg show ' + (type || 'info');
+  el.textContent = text;
+}
+function clearMsg(){ const el = $('msg'); if (el) { el.className = 'msg'; el.textContent = ''; } }
+function busy(btn, on, label){
+  if (!btn) return;
+  btn.disabled = !!on;
+  if (on) { btn.dataset.label = btn.textContent; btn.textContent = label || 'جاري...'; }
+  else if (btn.dataset.label) { btn.textContent = btn.dataset.label; }
+}
+function card(html){ view.innerHTML = html; }
+
+async function setupGoogle(cfg, onOk){
+  const el = $('gbtn');
+  if (!el || !cfg || !cfg.googleClientId) return;
+  try {
+    await new Promise((res, rej) => {
+      if (window.google && google.accounts) return res();
+      const s = document.createElement('script');
+      s.src = 'https://accounts.google.com/gsi/client'; s.async = true; s.onload = res; s.onerror = rej;
+      document.head.appendChild(s);
+    });
+    el.hidden = false;
+    google.accounts.id.initialize({ client_id: cfg.googleClientId, callback: async resp => {
+      const r = await api('/api/auth/google', { method: 'POST', body: { credential: resp.credential, mode: 'login', lang: 'ar', next: params.get('next') || '' } });
+      if (r.ok) { onOk(r.data); } else msg(r.data.error || 'تعذر تسجيل الدخول عبر Google.', 'err');
+    }});
+    google.accounts.id.renderButton(el, { theme: 'outline', size: 'large', width: 300, text: 'signin_with', locale: 'ar' });
+  } catch (e) { el.hidden = true; }
+}
+
+async function setupGoogleRegister(cfg, kind){
+  const el = $('gbtn');
+  const sep = $('gsep');
+  if (!el || !cfg || !cfg.googleClientId) return;
+  try {
+    await new Promise((res, rej) => {
+      if (window.google && google.accounts) return res();
+      const s = document.createElement('script');
+      s.src = 'https://accounts.google.com/gsi/client'; s.async = true; s.onload = res; s.onerror = rej;
+      document.head.appendChild(s);
+    });
+    if (sep) sep.hidden = false;
+    el.hidden = false;
+    google.accounts.id.initialize({ client_id: cfg.googleClientId, callback: async resp => {
+      clearMsg();
+      const name = ($('name') && $('name').value.trim()) || '';
+      const org = ($('org') && $('org').value.trim()) || '';
+      const r = await api('/api/auth/google', { method: 'POST', body: { credential: resp.credential, mode: 'register', kind, org, name, lang: 'ar' } });
+      if (r.ok) { location.href = nextUrl((r.data && r.data.org && r.data.org.kind) || kind); return; }
+      msg((r.data && r.data.error) || 'تعذر التسجيل عبر Google.', 'err');
+    }});
+    google.accounts.id.renderButton(el, { theme: 'outline', size: 'large', width: 300, text: 'signup_with', locale: 'ar' });
+  } catch (e) { if (sep) sep.hidden = true; el.hidden = true; }
+}
+
+/* ---------- Login ---------- */
+function renderLogin(){
+  document.title = 'تسجيل الدخول — HAOMA EDU';
+  card(
+    '<h1>مرحباً بعودتك</h1>' +
+    '<p class="sub">أدخل بريدك الإلكتروني وكلمة المرور للدخول إلى حسابك.</p>' +
+    '<div id="msg" class="msg" role="alert"></div>' +
+    '<form id="f" novalidate>' +
+      '<label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="email" required>' +
+      '<label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" required>' +
+      '<div class="row"><label><input id="remember" type="checkbox"> تذكرني على هذا الجهاز</label><a href="/forgot">نسيت كلمة المرور؟</a></div>' +
+      '<button class="btn" id="go" type="submit">دخول</button>' +
+    '</form>' +
+    '<div class="sep" id="gsep" hidden>أو</div><div id="gbtn" hidden></div>' +
+    '<div class="links">ليس لديك حساب؟ <a href="/register' + (params.get('next') ? '?next=' + encodeURIComponent(params.get('next')) : '') + '">إنشاء حساب جديد</a></div>'
+  );
+  $('f').addEventListener('submit', async e => {
+    e.preventDefault(); clearMsg();
+    const email = $('email').value.trim(), password = $('password').value;
+    if (!email) return msg('أدخل البريد الإلكتروني.', 'err');
+    const lk = await api('/api/auth/lookup', { method: 'POST', body: { email } });
+    if (lk.ok && lk.data && lk.data.exists === false) {
+      msg('لا يوجد حساب بهذا البريد. يمكنك إنشاء حساب جديد.', 'info');
+      const a = document.createElement('a'); a.href = '/register' + (params.get('next') ? '?next=' + encodeURIComponent(params.get('next')) : ''); a.textContent = 'إنشاء حساب جديد'; a.style.display='block'; a.style.marginTop='8px';
+      const box = $('msg'); if (box) box.appendChild(a);
+      return;
+    }
+    if (!password) return msg('أدخل كلمة المرور.', 'err');
+    const btn = $('go'); busy(btn, true, 'جاري الدخول...');
+    const r = await api('/api/auth/login', { method: 'POST', body: { email, password, remember: $('remember').checked, lang: 'ar', next: params.get('next') || '' } });
+    busy(btn, false);
+    if (r.ok) { location.href = '/home'; return; }
+    if (r.data && r.data.code === 'unverified') {
+      msg((r.data.error || 'يرجى تأكيد بريدك الإلكتروني أولاً.') + '', 'info');
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'btn light'; b.textContent = 'إعادة إرسال رابط التفعيل';
+      b.onclick = async () => { b.disabled = true; const rr = await api('/api/auth/resend-verification', { method: 'POST', body: { email, lang: 'ar' } }); b.disabled = false; b.textContent = rr.ok ? 'تم إرسال الرابط (تحقق من بريدك)' : 'تعذر الإرسال، حاول لاحقاً'; };
+      const box = $('msg'); if (box) box.appendChild(document.createElement('br')), box.appendChild(b);
+      return;
+    }
+    msg((r.data && r.data.error) || 'تعذر تسجيل الدخول.', 'err');
+  });
+  api('/api/auth/config').then(r => {
+    if (!r.ok || !r.data || !r.data.googleClientId) return;
+    const sep = $('gsep'); if (sep) sep.hidden = false;
+    setupGoogle(r.data, d => { location.href = '/home'; });
+  });
+}
+
+/* ---------- Register ---------- */
+function renderKindChoice(){
+  document.title = 'اختر نوع المؤسسة — HAOMA EDU';
+  const nxt = params.get('next') || '';
+  const q = nxt && nxt.charAt(0) === '/' && nxt.charAt(1) !== '/' ? '&next=' + encodeURIComponent(nxt) : '';
+  card(
+    '<h1>اختر نوع المؤسسة</h1>' +
+    '<p class="sub">حدّد نوع مؤسستك لفتح نموذج التسجيل المناسب. لا يمكن تغيير نوع المؤسسة بعد إنشائها.</p>' +
+    '<div id="msg" class="msg" role="alert"></div>' +
+    '<div class="kinds">' +
+      KINDS.map(k =>
+        '<a class="kind" href="/register?kind=' + k + q + '" data-kind="' + k + '">' +
+          '<div class="kic">' + KIND_ICONS[k] + '</div>' +
+          '<h2>' + KIND_INFO[k].label + '</h2>' +
+          '<p>' + KIND_INFO[k].desc + '</p>' +
+          '<span class="kgo">اختيار هذا النوع ←</span>' +
+        '</a>'
+      ).join('') +
+    '</div>' +
+    '<div class="sec"><h2>أو التسجيل/الدخول عبر Google</h2><p class="sub">اختر نوع المؤسسة أولاً، ثم استخدم Google لإنشاء حساب أو الدخول.</p>' +
+      KINDS.map(k => '<a class="btn light" style="margin-top:8px" href="/register?kind=' + k + q + '&google=1">التسجيل عبر Google — ' + KIND_INFO[k].label + '</a>').join('') +
+    '</div>' +
+    '<div class="links">لديك حساب بالفعل؟ <a href="/login">تسجيل الدخول</a></div>'
+  );
+}
+function renderRegister(){
+  const kind = params.get('kind') || '';
+  if (!KINDS.includes(kind)) { renderKindChoice(); return; }
+  const info = KIND_INFO[kind];
+  try { sessionStorage.setItem('haomaRegKind', kind); } catch (e) {}
+  document.title = 'إنشاء حساب ' + info.label + ' — HAOMA EDU';
+  card(
+    '<div class="back"><a href="/register">→ تغيير نوع المؤسسة</a><span class="typepill">' + info.label + '</span></div>' +
+    '<h1>' + info.title + '</h1>' +
+    '<p class="sub">' + info.sub + '</p>' +
+    '<div id="msg" class="msg" role="alert"></div>' +
+    '<form id="f" novalidate>' +
+      '<label for="name">الاسم الكامل</label><input id="name" type="text" autocomplete="name" required>' +
+      '<label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="email" required>' +
+      '<label for="org">' + info.orgLabel + '</label><input id="org" type="text" autocomplete="organization" placeholder="' + info.orgPlaceholder + '" required>' +
+      '<label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="new-password" required>' +
+      '<label for="password2">تأكيد كلمة المرور</label><input id="password2" type="password" autocomplete="new-password" required>' +
+      '<div class="row"><label><input id="agree" type="checkbox"> أوافق على الشروط وسياسة الخصوصية</label></div>' +
+      '<button class="btn" id="go" type="submit">' + info.btn + '</button>' +
+    '</form>' +
+    '<div class="sep" id="gsep" hidden>أو</div><div id="gbtn" hidden></div>' +
+    '<p class="note">نوع المؤسسة المختار: <b>' + info.label + '</b> — يُثبَّت تلقائياً بعد إنشاء الحساب ولا يمكن تغييره لاحقاً. للتسجيل عبر Google، أدخل اسم المؤسسة أولاً.</p>' +
+    '<div class="links">لديك حساب بالفعل؟ <a href="/login">تسجيل الدخول</a></div>'
+  );
+  try { const pe = sessionStorage.getItem('haomaRegEmail'); if (pe && $('email')) $('email').value = pe; } catch (e) {}
+  $('f').addEventListener('submit', async e => {
+    e.preventDefault(); clearMsg();
+    const name = $('name').value.trim(), email = $('email').value.trim(), org = $('org').value.trim();
+    const password = $('password').value, password2 = $('password2').value;
+    if (!KINDS.includes(kind)) return msg('اختر نوع المؤسسة أولاً.', 'err');
+    if (name.length < 2) return msg('أدخل الاسم الكامل.', 'err');
+    if (!email) return msg('أدخل البريد الإلكتروني.', 'err');
+    if (org.length < 2) return msg(kind === 'higher_ed' ? 'أدخل اسم الجامعة أو المؤسسة.' : 'أدخل اسم المدرسة.', 'err');
+    if (password.length < 8) return msg('كلمة المرور 8 أحرف على الأقل.', 'err');
+    if (password !== password2) return msg('كلمتا المرور غير متطابقتين.', 'err');
+    if (!$('agree').checked) return msg('يجب الموافقة على الشروط وسياسة الخصوصية.', 'err');
+    const btn = $('go'); busy(btn, true, 'جاري إنشاء الحساب...');
+    const r = await api('/api/auth/register', { method: 'POST', body: { name, email, org, kind, password, agree: true, lang: 'ar' } });
+    busy(btn, false);
+    if (!r.ok) return msg((r.data && r.data.error) || 'تعذر إنشاء الحساب.', 'err');
+    card(
+      '<div class="back"><span class="typepill">' + info.label + '</span></div>' +
+      '<h1>تم إنشاء الحساب</h1>' +
+      '<div id="msg" class="msg show ok">أرسلنا رابط تأكيد إلى بريدك <bdi dir="ltr">' + esc(email) + '</bdi>. افتح الرابط لتفعيل الحساب ثم سجّل الدخول.</div>' +
+      '<p class="note">نوع المؤسسة: <b>' + info.label + '</b>. بعد التفعيل سيتم توجيهك إلى ' + (kind === 'higher_ed' ? 'بوابة التعليم العالي' : 'منظومة المدارس') + '.</p>' +
+      '<button class="btn light" id="resend" type="button">إعادة إرسال رابط التفعيل</button>' +
+      '<a class="btn" href="/login">الذهاب إلى تسجيل الدخول</a>' +
+      '<p class="note">لم تجد الرسالة؟ تحقق من مجلد الرسائل غير المرغوب فيها.</p>'
+    );
+    $('resend').addEventListener('click', async () => {
+      const b = $('resend'); b.disabled = true;
+      const rr = await api('/api/auth/resend-verification', { method: 'POST', body: { email, lang: 'ar' } });
+      b.disabled = false; b.textContent = rr.ok ? 'تم إرسال الرابط مرة أخرى' : 'تعذر الإرسال، حاول لاحقاً';
+        });
+  });
+  api('/api/auth/config').then(r => {
+    if (!r.ok || !r.data || !r.data.googleClientId) return;
+    setupGoogleRegister(r.data, kind);
+  });
+}
+
+
+/* ---------- Verify ---------- */
+function renderVerify(){
+  document.title = 'تأكيد البريد — HAOMA EDU';
+  const token = params.get('token') || '';
+  card(
+    '<h1>تأكيد البريد الإلكتروني</h1>' +
+    '<div id="msg" class="msg show info">جاري التحقق من رابط التفعيل...</div>' +
+    '<div id="extra"></div>' +
+    '<div class="links"><a href="/login">تسجيل الدخول</a></div>'
+  );
+  if (!token) { msg('رابط التفعيل غير مكتمل. اطلب رابطاً جديداً.', 'err'); showResend(); return; }
+  api('/api/auth/verify', { method: 'POST', body: { token } }).then(r => {
+    if (r.ok) {
+      const k = r.data && r.data.org && r.data.org.kind;
+      msg('تم تأكيد بريدك الإلكتروني بنجاح. جاري فتح ' + (k === 'higher_ed' ? 'بوابة التعليم العالي' : 'المنظومة') + '...', 'ok');
+      setTimeout(() => {
+        try { sessionStorage.removeItem('haomaRegKind'); } catch (e) {}
+        location.href = '/home';
+      }, 900);
+    } else {
+      msg((r.data && r.data.error) || 'رابط التفعيل غير صالح أو منتهي الصلاحية.', 'err');
+      showResend();
+    }
+  });
+  function showResend(){
+    const ex = $('extra'); if (!ex) return;
+    ex.innerHTML = '<label for="remail">إعادة إرسال رابط التفعيل إلى بريدك</label><input id="remail" type="email" placeholder="name@example.com"><button class="btn light" id="rbtn" type="button">إعادة إرسال الرابط</button>';
+    $('rbtn').addEventListener('click', async () => {
+      const email = $('remail').value.trim(); if (!email) return msg('أدخل بريدك الإلكتروني.', 'err');
+      const b = $('rbtn'); b.disabled = true;
+      const rr = await api('/api/auth/resend-verification', { method: 'POST', body: { email, lang: 'ar' } });
+      b.disabled = false;
+      msg(rr.ok ? 'إذا كان الحساب بانتظار التفعيل فسنرسل رابطاً جديداً إلى بريدك.' : 'تعذر الإرسال، حاول لاحقاً.', rr.ok ? 'ok' : 'err');
+    });
+  }
+}
+
+/* ---------- Forgot ---------- */
+function renderForgot(){
+  document.title = 'استعادة كلمة المرور — HAOMA EDU';
+  card(
+    '<h1>استعادة كلمة المرور</h1>' +
+    '<p class="sub">أدخل بريدك الإلكتروني وسنرسل لك رابطاً لتعيين كلمة مرور جديدة.</p>' +
+    '<div id="msg" class="msg" role="alert"></div>' +
+    '<form id="f" novalidate>' +
+      '<label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="email" required>' +
+      '<button class="btn" id="go" type="submit">إرسال رابط الاستعادة</button>' +
+    '</form>' +
+    '<div class="links"><a href="/login">العودة إلى تسجيل الدخول</a></div>'
+  );
+  $('f').addEventListener('submit', async e => {
+    e.preventDefault(); clearMsg();
+    const email = $('email').value.trim(); if (!email) return msg('أدخل البريد الإلكتروني.', 'err');
+    const btn = $('go'); busy(btn, true, 'جاري الإرسال...');
+    const r = await api('/api/auth/forgot', { method: 'POST', body: { email, lang: 'ar' } });
+    busy(btn, false);
+    if (r.ok) msg('إذا كان البريد مسجلاً لدينا فسنرسل إليه رابط استعادة كلمة المرور خلال دقائق.', 'ok');
+    else msg((r.data && r.data.error) || 'تعذر إرسال الطلب. حاول لاحقاً.', 'err');
+  });
+}
+
+/* ---------- Reset / invite ---------- */
+function renderReset(){
+  document.title = 'تعيين كلمة المرور — HAOMA EDU';
+  const token = params.get('token') || '', invite = params.get('invite') === '1';
+  card(
+    '<h1>' + (invite ? 'قبول الدعوة' : 'تعيين كلمة مرور جديدة') + '</h1>' +
+    '<p class="sub">' + (invite ? 'اختر كلمة مرور لتفعيل حسابك.' : 'أدخل كلمة المرور الجديدة لحسابك.') + '</p>' +
+    '<div id="msg" class="msg" role="alert"></div>' +
+    '<form id="f" novalidate>' +
+      '<label for="password">كلمة المرور الجديدة</label><input id="password" type="password" autocomplete="new-password" required>' +
+      '<label for="password2">تأكيد كلمة المرور</label><input id="password2" type="password" autocomplete="new-password" required>' +
+      '<button class="btn" id="go" type="submit">حفظ كلمة المرور</button>' +
+    '</form>' +
+    '<div class="links"><a href="/login">العودة إلى تسجيل الدخول</a></div>'
+  );
+  if (!token) { msg('رابط الاستعادة غير مكتمل. اطلب رابطاً جديداً من صفحة نسيت كلمة المرور.', 'err'); return; }
+  $('f').addEventListener('submit', async e => {
+    e.preventDefault(); clearMsg();
+    const password = $('password').value, password2 = $('password2').value;
+    if (password.length < 8) return msg('كلمة المرور 8 أحرف على الأقل.', 'err');
+    if (password !== password2) return msg('كلمتا المرور غير متطابقتين.', 'err');
+    const btn = $('go'); busy(btn, true, 'جاري الحفظ...');
+    const r = await api('/api/auth/reset', { method: 'POST', body: { token, password } });
+    busy(btn, false);
+    if (!r.ok) return msg((r.data && r.data.error) || 'تعذر تعيين كلمة المرور.', 'err');
+    card(
+      '<h1>تم تعيين كلمة المرور</h1>' +
+      '<div class="msg show ok">' + (invite ? 'تم تفعيل حسابك بنجاح. يمكنك تسجيل الدخول الآن.' : 'تم تغيير كلمة المرور بنجاح. يمكنك تسجيل الدخول الآن.') + '</div>' +
+      '<a class="btn" href="/login">تسجيل الدخول</a>'
+    );
+  });
+}
+
+/* ---------- Account ---------- */
+async function renderAccount(){
+  document.title = 'إدارة الحساب — HAOMA EDU';
+  card('<p class="sub">جاري تحميل بيانات الحساب...</p>');
+  const r = await api('/api/auth/me');
+  if (!r.ok) { location.href = '/login?next=' + encodeURIComponent('/account'); return; }
+  const u = r.data.user || {}, org = r.data.org || {};
+  const orgKind = org.kind === 'higher_ed' ? 'higher_ed' : 'school';
+  const kindAr = orgKind === 'higher_ed' ? 'التعليم العالي (جامعة / مؤسسة)' : 'المدارس';
+  const homeHref = orgKind === 'higher_ed' ? '/higher-ed' : '/';
+  const homeLabel = orgKind === 'higher_ed' ? 'فتح بوابة التعليم العالي' : 'فتح المنظومة';
+  card(
+    '<h1>إدارة الحساب</h1>' +
+    '<div id="msg" class="msg" role="alert"></div>' +
+    '<div class="kv">' +
+      '<div><span>الاسم:</span> ' + esc(u.name || '—') + '</div>' +
+      '<div><span>البريد الإلكتروني:</span> <bdi dir="ltr">' + esc(u.email || '—') + '</bdi></div>' +
+      '<div><span>المؤسسة:</span> ' + esc(org.name || u.orgName || '—') + '</div>' +
+      '<div><span>نوع المؤسسة:</span> ' + kindAr + '</div>' +
+      '<div><span>الدور:</span> ' + esc(roleAr[u.role] || u.role || '—') + '</div>' +
+    '</div>' +
+    '<a class="btn" href="' + homeHref + '">' + homeLabel + '</a>' +
+    '<div class="sec" id="prefsec" hidden>' +
+      '<h2>رسائل الإعلانات</h2>' +
+      '<div class="row"><label><input id="pref" type="checkbox"> استقبال رسائل الإعلانات والتحديثات</label><span id="prefmsg" class="note" style="margin:0"></span></div>' +
+    '</div>' +
+    '<div class="sec">' +
+      '<h2>تغيير كلمة المرور</h2>' +
+      '<label for="cur">كلمة المرور الحالية</label><input id="cur" type="password" autocomplete="current-password">' +
+      '<label for="np">كلمة المرور الجديدة</label><input id="np" type="password" autocomplete="new-password">' +
+      '<label for="np2">تأكيد كلمة المرور الجديدة</label><input id="np2" type="password" autocomplete="new-password">' +
+      '<button class="btn light" id="chpw" type="button">تغيير كلمة المرور</button>' +
+    '</div>' +
+    '<div class="sec">' +
+      '<h2>الجلسات النشطة</h2>' +
+      '<div id="sessions"><small>جاري التحميل...</small></div>' +
+    '</div>' +
+    '<button class="btn light" id="logout" type="button">تسجيل الخروج</button>'
+  );
+  $('chpw').addEventListener('click', async () => {
+    clearMsg();
+    const cur = $('cur').value, np = $('np').value, np2 = $('np2').value;
+    if (np.length < 8) return msg('كلمة المرور الجديدة 8 أحرف على الأقل.', 'err');
+    if (np !== np2) return msg('كلمتا المرور الجديدتان غير متطابقتين.', 'err');
+    const b = $('chpw'); busy(b, true, 'جاري التغيير...');
+    const rr = await api('/api/auth/change-password', { method: 'POST', body: { current: cur, password: np } });
+    busy(b, false);
+    if (!rr.ok) return msg((rr.data && rr.data.error) || 'تعذر تغيير كلمة المرور.', 'err');
+    $('cur').value = $('np').value = $('np2').value = '';
+    msg('تم تغيير كلمة المرور بنجاح. سيتم إنهاء الجلسات الأخرى.', 'ok');
+    loadSessions();
+  });
+  $('logout').addEventListener('click', async () => {
+    await api('/api/auth/logout', { method: 'POST', body: {} });
+    location.href = '/login';
+  });
+  if (u.role === 'owner') {
+    const sec = $('prefsec'); sec.hidden = false;
+    const pr = await api('/api/email/prefs');
+    if (pr.ok) {
+      $('pref').checked = !!pr.data.announcements;
+      $('pref').addEventListener('change', async () => {
+        const b = $('pref'); b.disabled = true; $('prefmsg').textContent = 'جاري الحفظ...';
+        const rr = await api('/api/email/prefs', { method: 'POST', body: { announcements: b.checked } });
+        b.disabled = false; $('prefmsg').textContent = rr.ok ? 'تم الحفظ' : 'تعذر الحفظ';
+      });
+    } else sec.hidden = true;
+  }
+  loadSessions();
+  async function loadSessions(){
+    const box = $('sessions'); if (!box) return;
+    const sr = await api('/api/auth/sessions');
+    if (!sr.ok) { box.textContent = 'تعذر تحميل الجلسات.'; return; }
+    const list = sr.data.sessions || [];
+    if (!list.length) { box.textContent = 'لا توجد جلسات.'; return; }
+    box.innerHTML = list.map(s =>
+      '<div class="sess"><div><bdi dir="ltr">' + esc(s.ua || 'جهاز') + '</bdi>' + (s.ip ? ' — <bdi dir="ltr">' + esc(s.ip) + '</bdi>' : '') +
+      '<br><small>آخر نشاط: ' + esc(fmtDT(s.seen)) + '</small> ' + (s.current ? '<span class="badge">الجلسة الحالية</span>' : '') + '</div>' +
+      (s.current ? '' : '<button class="btn light" style="width:auto;margin:0;padding:6px 10px" type="button" data-sid="' + esc(s.sid) + '">إنهاء</button>') + '</div>'
+    ).join('');
+    box.querySelectorAll('button[data-sid]').forEach(b => b.addEventListener('click', async () => {
+      b.disabled = true;
+      const rr = await api('/api/auth/sessions/revoke', { method: 'POST', body: { sid: b.dataset.sid } });
+      if (!rr.ok) msg((rr.data && rr.data.error) || 'تعذر إنهاء الجلسة.', 'err');
+      loadSessions();
+    }));
+  }
+}
+
+const path = location.pathname.replace(/\/+$/, '') || '/';
+if (path === '/register') renderRegister();
+else if (path === '/verify') renderVerify();
+else if (path === '/forgot') renderForgot();
+else if (path === '/reset') renderReset();
+else if (path === '/account') renderAccount();
+else renderLogin();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1555 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HAOMA EDU</title>
+<style>
+/* Tajawal self-hosted (woff2, 400/700/800) */
+@font-face{font-family:Tajawal;font-style:normal;font-weight:400;font-display:swap;src:url('fonts/tajawal-400-arabic.woff2') format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+@font-face{font-family:Tajawal;font-style:normal;font-weight:400;font-display:swap;src:url('fonts/tajawal-400-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:Tajawal;font-style:normal;font-weight:700;font-display:swap;src:url('fonts/tajawal-700-arabic.woff2') format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+@font-face{font-family:Tajawal;font-style:normal;font-weight:700;font-display:swap;src:url('fonts/tajawal-700-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:Tajawal;font-style:normal;font-weight:800;font-display:swap;src:url('fonts/tajawal-800-arabic.woff2') format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1}
+@font-face{font-family:Tajawal;font-style:normal;font-weight:800;font-display:swap;src:url('fonts/tajawal-800-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+</style>
+<style>
+:root{--p:#9b51e0;--d:#35175c;--bg:#fff;color-scheme:light;--c:#fff;--t:#21152f;--l:#dcd0ea;--muted:#5b4a70;--tint:#f1e7fb;--err:#b3261e}
+*{box-sizing:border-box}body{margin:0;font-family:Tajawal,Tahoma,sans-serif;background:var(--bg);color:var(--t)}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 14px;background:var(--c);border-bottom:4px solid var(--p)}
+.logo{height:44px;background:#fff;border-radius:6px}
+nav{display:flex;overflow-x:auto;background:#fff;border-bottom:1px solid var(--l)}nav button{background:none;color:var(--d);border:0;border-radius:0;white-space:nowrap}nav .on{background:var(--p);color:#fff}
+main{max-width:1000px;margin:auto;padding:14px}
+input,select,textarea,button{font:inherit;padding:8px 10px;border:1px solid var(--l);border-radius:8px;background:var(--c);color:var(--t);max-width:100%}
+button{background:var(--p);color:#fff;cursor:pointer}textarea{width:100%}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.scroll{overflow-x:auto;direction:rtl;max-width:100%}table{width:100%;border-collapse:collapse;background:var(--c);margin:8px 0}td,th{border:1px solid var(--l);padding:6px;text-align:center}th{background:var(--p);color:#fff}
+small{opacity:.75}dialog{background:var(--c);color:var(--t);border:2px solid var(--p);border-radius:12px;width:min(94vw,520px)}.k{width:100%;min-width:74px;min-height:48px;background:none;color:var(--t)}
+#print{display:none}
+#print.show{display:block;position:fixed;inset:0;overflow:auto;background:#777;color:#000;z-index:9}
+.pbar{position:sticky;top:0;background:#35175c;color:#fff;padding:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pg{background:#fff;margin:12px auto;padding:8mm}.pg table{background:#fff;color:#000}.ph{display:flex;justify-content:space-between;align-items:center}.ph img{height:46px}
+@media print{.app{display:none}#print,#print.show{display:block;position:static;overflow:visible;background:#fff;color:#000}.pbar{display:none}body{background:#fff}
+.pg{break-after:page;margin:0;padding:0}.pg:last-child{break-after:auto}.pg table{background:#fff;font-size:11px}.pg td,.pg th{border-color:#555;padding:4px}th{-webkit-print-color-adjust:exact;print-color-adjust:exact}h3{margin:4px 0}}
+
+.app{display:flex;min-height:100vh;background:#f7f4fb}.sb{width:220px;background:var(--d);padding:20px 14px;display:flex;flex-direction:column;gap:6px;flex-shrink:0}
+.sb img{width:140px;background:#fff;border-radius:8px;padding:6px;margin:0 auto 18px}#nav{display:flex;flex-direction:column;gap:6px}
+#nav button{background:none;border:0;color:#e6d8f5;text-align:start;padding:10px 14px;font-size:16px}#nav .on{background:var(--p);color:#fff;font-weight:700}
+.mn{flex:1;min-width:0;display:flex;flex-direction:column}.tp{background:#fff;border-bottom:1px solid var(--l);padding:12px 28px;display:flex;justify-content:space-between;align-items:center;gap:8px}.tp b{font-size:18px;overflow-wrap:anywhere}.tp small{opacity:.8}
+.bd{background:#f1e7fb;color:var(--d);padding:6px 12px;border-radius:20px;font-size:14px;font-weight:700}
+.mn main{max-width:none;margin:0;padding:20px 28px;flex:1}
+.cd{background:#fff;border:1px solid var(--l);border-radius:12px;padding:16px;margin:8px 0}h1{margin:0 0 6px;font-size:24px}h3{margin:0 0 10px;font-size:17px}.mt{opacity:.75;font-size:14px}.n{font-size:34px;font-weight:800;color:var(--d)}
+.g4,.g2{display:flex;flex-wrap:wrap;gap:14px;margin:8px 0}.g4>*{flex:1;min-width:150px;margin:0}.g2>*{flex:1;min-width:300px;margin:0}.hd{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.o{background:#fff;color:var(--d);border:1px solid var(--p)}button,select{height:42px;border-radius:10px;font-weight:700}input{height:42px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.tabs button{background:#fff;color:var(--t);border:1px solid var(--l);font-weight:400}.tabs .on{background:var(--d);color:#fff}
+.bar{height:8px;background:#ece3f6;border-radius:4px}.bar i{display:block;height:8px;background:var(--p);border-radius:4px}.ok{color:#1b7a3d;font-weight:700}.wn{color:#a35a00;font-weight:700}
+.pop{position:fixed;z-index:30;background:#fff;border:1px solid var(--l);border-radius:12px;box-shadow:0 10px 30px rgba(53,23,92,.18);padding:8px;width:260px;max-width:calc(100vw - 16px)}
+.pop .mi{display:flex;width:100%;align-items:center;justify-content:flex-start;gap:8px;background:#fff;color:var(--t);border:0;border-radius:10px;font-weight:700;margin:2px 0;height:42px;padding:0 12px;text-align:start}
+.pop .mi:hover{background:var(--tint)}
+.pop .mi.hi{background:var(--p);color:#fff}
+.pop .mi:disabled{opacity:.45;cursor:not-allowed;background:#fff}
+.pop .ttl{font-size:13px;color:var(--muted);padding:4px 8px 6px;font-weight:700}
+.pop label{display:block;font-size:13px;color:var(--muted);margin:8px 0 4px}
+.pop label.chk{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--t);margin:10px 0 0}.pop label.chk input{width:auto;height:auto}
+.pop select,.pop input{width:100%}
+.pop .acts{display:flex;gap:8px;margin-top:10px}.pop .acts button{flex:1}
+.ex td:first-child{font-weight:700;white-space:nowrap;background:#fbf8fe}
+.exc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.3}
+.exc .exs{font-weight:700}
+.exc small{opacity:.7;font-size:12px}
+.exc.on{background:var(--tint);border-color:var(--p)}
+.exc .plus{font-size:18px;color:var(--muted)}
+.g3{display:flex;flex-wrap:wrap;gap:14px;margin:8px 0}.g3>*{flex:1;min-width:220px;margin:0}
+.pl .pr{font-size:30px;font-weight:800;color:var(--d);line-height:1.2}.pl .pr small{font-size:15px;opacity:.75}.pl .pd{font-weight:700;margin-top:4px}
+.cd label{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+.empty{text-align:center;padding:26px 16px;color:var(--muted)}
+.empty b{display:block;color:var(--t);font-size:17px;margin-bottom:6px}
+.empty button{margin-top:12px}
+:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+td .k:focus-visible,.pop .mi:focus-visible{outline-offset:-3px}
+button:focus:not(:focus-visible){outline:none}
+@media(max-width:800px){.tp{padding:10px 14px;flex-wrap:wrap}.hd{flex-direction:column;align-items:stretch}.hd .row{margin:4px 0}.g2>*{min-width:100%}.g4>*{min-width:calc(50% - 7px)}.cd{padding:12px}h1{font-size:21px}.tabs{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}.tabs button{white-space:nowrap}table{font-size:14px}td,th{padding:5px}.k{min-width:64px;min-height:52px;font-size:13px}}
+@media screen{
+#print.show{background:#8b8398}
+#print .pbar{background:#fff;color:var(--t);border-bottom:1px solid var(--l);padding:12px 20px;justify-content:space-between;box-shadow:0 2px 12px rgba(53,23,92,.10);z-index:2}
+#print .pbar .pgp{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#print .pbar button{background:var(--p);color:#fff;border:1px solid var(--p);height:42px;padding:0 14px}
+#print .pbar button.o{background:#fff;color:var(--d);border:1px solid var(--p)}
+#print .pbar .pi{background:var(--tint);color:var(--d);border-radius:20px;padding:6px 12px;font-weight:700;font-size:14px}
+#print .pg{margin:20px auto 28px;border-radius:12px;box-shadow:0 12px 34px rgba(0,0,0,.28);border:1px solid #e6deef}
+}
+body.authmode .sb,body.authmode .tp{display:none}
+body.authmode .app{display:block}
+body.authmode .mn main{padding:0}
+.auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:#f7f4fb}
+.acard{display:flex;flex-direction:row-reverse;width:min(920px,100%);background:#fff;border:1px solid var(--l);border-radius:16px;overflow:hidden;box-shadow:0 14px 40px rgba(53,23,92,.12)}
+.aside{flex:0 0 40%;background:linear-gradient(160deg,#35175c,#5b2a8f);color:#fff;padding:34px 26px;display:flex;flex-direction:column;gap:12px}
+.aside img{width:140px;background:#fff;border-radius:10px;padding:6px;align-self:flex-start}
+.aside h2{margin:6px 0 0;font-size:24px}
+.aside p{margin:0;line-height:1.7;opacity:.95}
+.aside ul{margin:4px 0 0;padding-inline-start:18px;line-height:2;font-weight:700}
+.aside .note2{margin-top:auto;opacity:.85;font-weight:700}
+.aform{flex:1;padding:34px 30px;display:flex;flex-direction:column;gap:6px;justify-content:center}
+.aform h1{margin:0 0 4px;font-size:26px}
+.aform p.mt{margin:0 0 12px}
+.aform label{display:block;font-size:14px;color:var(--muted);margin:10px 0 4px;font-weight:700}
+.aform input{width:100%;height:48px;border-radius:10px;border:1px solid #cdbfe0}
+.aform .abtn{height:52px;border-radius:10px;font-size:17px;margin-top:16px;width:100%}
+.aform .lnk{background:none;border:0;color:var(--d);font-weight:700;text-decoration:underline;height:auto;padding:8px 0;margin-top:8px;align-self:flex-start}
+.aform .note{font-size:13px;color:var(--muted);margin-top:12px}
+.aform input[type=file]{height:auto;padding:8px;border-style:dashed}
+@media(max-width:800px){.acard{flex-direction:column}.aside{flex:none;padding:22px 18px}.aside ul{display:none}.aform{padding:24px 18px}}
+@media(max-width:800px){.pop.sheet{inset-inline:0!important;bottom:0;top:auto!important;inset-block-end:0;width:auto;max-width:none;border-radius:16px 16px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom))}}
+@media(max-width:800px){.app{flex-direction:column}.sb{width:auto;flex-direction:row;align-items:center;padding:8px;overflow-x:auto}.sb img{width:80px;margin:0}#nav{flex-direction:row}#nav button{white-space:nowrap}.mn main{padding:14px}}
+bdi{unicode-bidi:isolate}
+.ltr,input[dir="ltr"]{direction:ltr;text-align:end}
+#import{display:none}
+/* ===== HAOMA EDU print system (preview = print, scaled by zoom only) ===== */
+#print.show{display:block;position:fixed;inset:0;overflow:auto;background:#8b8398;color:#000;z-index:9}
+.ptop{position:sticky;top:0;z-index:3;background:#fff;border-bottom:1px solid var(--l);box-shadow:0 2px 12px rgba(53,23,92,.10)}
+#print .pbar{position:static;background:#fff;color:var(--t);border:0;padding:10px 16px;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;box-shadow:none}
+#print .pbar .pgp{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#print .pbar button{background:var(--p);color:#fff;border:1px solid var(--p);height:40px;padding:0 14px;border-radius:10px;font-weight:700}
+#print .pbar button.o{background:#fff;color:var(--d);border:1px solid var(--p)}
+#print .pbar .pi{background:var(--tint);color:var(--d);border-radius:20px;padding:6px 12px;font-weight:700;font-size:14px}
+.popt{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:10px 16px 12px;border-top:1px dashed var(--l);background:#fbf8fe;font-size:14px;color:var(--t)}
+.popt[hidden]{display:none}
+.popt label{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.popt select{height:36px;font-weight:400}
+.popt input[type=checkbox]{width:18px;height:18px;accent-color:var(--p)}
+.po-notes{display:flex;flex-direction:column;gap:6px;width:100%}
+.po-notes textarea{width:100%;min-height:54px;height:auto;padding:8px 10px;font-weight:400;font-size:14px}
+.po-chips{display:flex;flex-wrap:wrap;gap:8px}
+.po-chips button{height:34px;padding:0 12px;font-weight:700;font-size:13px}
+.pwrap{padding:16px 0 40px;overflow-x:auto;direction:rtl}
+#print .pg{width:var(--pw);height:var(--ph);box-sizing:border-box;padding:8mm;margin:0 auto 24px;background:#fff;color:#000;display:flex;flex-direction:column;overflow:hidden;position:relative;font-family:Tajawal,Tahoma,sans-serif;font-size:9pt;line-height:1.3;zoom:var(--pz);border:0;border-radius:0;box-shadow:0 12px 34px rgba(0,0,0,.28);break-after:page;break-inside:avoid}
+#print .pg[data-paper="A3"]{font-size:10pt}
+#print .pg *,#print .pg *::before,#print .pg *::after{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+/* header */
+#print .ph{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:3mm;padding-bottom:2mm;border-bottom:1.2pt solid #35175c;margin-bottom:2.5mm;flex:none}
+#print .ph-logo{height:13mm;width:auto;display:block}
+#print .ph-mid{text-align:center;min-width:0}
+#print .ph-school{font-weight:800;font-size:15pt;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+#print .pg[data-paper="A4"] .ph-school{font-size:13pt}
+#print .ph-title{font-weight:700;font-size:11pt;margin-top:.4mm}
+#print .ph-term{font-size:9pt;color:#222}
+#print .pg[data-paper="A3"] .ph-term{font-size:10pt}
+#print .ph-box{border:1pt solid #35175c;border-radius:2mm;padding:1.2mm 2.5mm;min-width:26mm;max-width:62mm;text-align:center;font-weight:800;font-size:14pt;line-height:1.15;background:#fff}
+#print .pg[data-paper="A4"] .ph-box{font-size:12pt}
+#print .ph-box bdi{white-space:nowrap}
+#print .ph-grp{font-size:11pt;line-height:1.3}
+#print .ph-grp bdi{white-space:nowrap}
+#print .ph-cls.exam{font-size:13pt}
+/* body */
+#print .pbody{flex:1;min-height:0;display:flex;flex-direction:column;gap:2mm}
+/* timetable / exam tables */
+#print .pt{width:100%;border-collapse:collapse;table-layout:fixed;margin:0;background:#fff;color:#000;flex:none;break-inside:avoid;page-break-inside:avoid}
+#print .pt col.cdcol{width:16mm}
+#print .pt col.cbr{width:7mm}
+#print .pt.expt col.cdcol{width:34mm}
+#print .pt th,#print .pt td{border:0.6pt solid #222;padding:0.8mm 0.6mm;text-align:center;vertical-align:middle;font-family:inherit;background:#fff;color:#000}
+#print .pt thead th{background:#f1e7fb;color:#21152f;font-weight:800;font-size:9pt;line-height:1.2;padding:1mm 0.6mm}
+#print .pg[data-paper="A3"] .pt thead th{font-size:10pt}
+#print .pt thead th .ptime{display:block;font-weight:400;font-size:9pt;white-space:nowrap}
+#print .pg[data-paper="A3"] .pt thead th .ptime{font-size:10pt}
+#print .pt tbody th.pday{font-weight:800;font-size:10pt;background:#fff;white-space:nowrap}
+#print .pt tbody td.ples{height:14mm}
+#print .pg[data-paper="A3"] .pt tbody td.ples{height:9mm}
+#print .pt.expt tbody td.ples{height:14mm}
+#print .pt .psub{font-weight:700;font-size:12pt;line-height:1.15;overflow-wrap:anywhere;word-break:break-word;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#print .pt .ptch{font-size:9pt;line-height:1.15;overflow-wrap:anywhere;margin-top:.4mm}
+#print .pg[data-paper="A3"] .pt .ptch{font-size:10pt}
+#print .pt td.brk,#print .pt th.brk{background:#efefef;padding:0}
+#print .pt th.brk span{display:inline-block;writing-mode:vertical-rl;transform:rotate(180deg);font-size:10pt;font-weight:700;letter-spacing:.3px;white-space:nowrap;line-height:1}
+#print .pt tbody th.pdate{font-weight:700;font-size:9pt;padding:0.8mm}
+#print .pg[data-paper="A3"] .pt tbody th.pdate{font-size:10pt}
+/* grouped A3: 3 classes per page, each about one third */
+#print .agrp{flex:1;min-height:0;display:grid;grid-template-rows:repeat(var(--rows,3),minmax(0,1fr));gap:1.5mm}
+#print .pblk{display:flex;flex-direction:column;min-height:0;overflow:hidden;break-inside:avoid}
+#print .pblkh{font-weight:800;font-size:11pt;margin-bottom:.8mm;flex:none}
+#print .pblkh bdi{white-space:nowrap}
+#print .pblkt{flex:1;min-height:0}
+#print .pblkt>.pt{height:100%}
+/* notes / exam instructions */
+#print .notesbox{border:0.8pt solid #222;border-radius:1.5mm;padding:1.2mm 2mm;flex:none;background:#fff;break-inside:avoid}
+#print .nlab{font-weight:800;font-size:9pt;margin-bottom:.4mm}
+#print .pg[data-paper="A3"] .nlab{font-size:10pt}
+#print .notes{font-size:9pt;line-height:1.45;min-height:2.9em;max-height:5.8em;overflow:hidden;white-space:pre-wrap;outline:none;overflow-wrap:anywhere;cursor:text}
+#print .pg[data-paper="A3"] .notes{font-size:10pt}
+/* legend (A4 class page) */
+#print .legend{flex:none;break-inside:avoid}
+#print .lgt-h{font-weight:800;font-size:9pt;margin-bottom:.5mm}
+#print .lgt-wrap{display:flex;gap:2mm;align-items:flex-start}
+#print .lgt{flex:1;width:auto;margin:0;border-collapse:collapse;table-layout:fixed;font-size:9pt}
+#print .lgt th,#print .lgt td{border:0.5pt solid #444;padding:.3mm 1mm;text-align:center;line-height:1.25;background:#fff;color:#000}
+#print .lgt th{background:#f6f6f6;font-weight:700}
+#print .lgt td.lgs{text-align:start;font-weight:700;overflow-wrap:anywhere}
+/* footer */
+#print .pfoot{flex:none;margin-top:2mm}
+#print .sigs{display:grid;grid-template-columns:repeat(3,1fr);gap:8mm;padding:1.5mm 0 .5mm}
+#print .sig{text-align:center;font-weight:700;font-size:9pt}
+#print .pg[data-paper="A3"] .sig{font-size:10pt}
+#print .sig i{display:block;border-bottom:0.8pt solid #222;height:9mm;margin-top:1mm}
+#print .pmeta{display:flex;justify-content:space-between;align-items:center;gap:2mm;border-top:0.5pt solid #999;padding-top:1mm;font-size:9pt}
+#print .pg[data-paper="A3"] .pmeta{font-size:10pt}
+#print .pmeta .mark{font-weight:800;letter-spacing:.4px;direction:ltr;unicode-bidi:isolate}
+#print .empty-p{padding:8mm;text-align:center;font-weight:700}
+/* black-and-white mode: remove all fills, keep borders and bold */
+#print.bw .pg,#print.bw .pg *{background:#fff!important;background-color:#fff!important;color:#000!important;border-color:#000!important;box-shadow:none!important}
+#print.bw .ph-logo{filter:grayscale(1)}
+#print .pg[data-paper="A3"] .ph{padding-bottom:1.5mm;margin-bottom:2mm}
+#print .pg[data-paper="A3"] .ph-logo{height:11mm}
+#print .pg[data-paper="A3"] .ph-school{font-size:14pt}
+#print .pg[data-paper="A3"] .ph-title{font-size:10.5pt}
+#print .pg[data-paper="A3"] .pblkh{font-size:10pt;margin-bottom:.4mm}
+#print .pg[data-paper="A3"] .agrp{gap:1mm}
+#print .pg[data-paper="A3"] .pt th,#print .pg[data-paper="A3"] .pt td{padding:.5mm .45mm}
+#print .pg[data-paper="A3"] .pt thead th{padding:.6mm .45mm;line-height:1.12}
+#print .pg[data-paper="A3"] .pt thead th .ptime{line-height:1.15}
+#print .pg[data-paper="A3"] .pt .psub{line-height:1.06}
+#print .pg[data-paper="A3"] .pt .ptch{margin-top:.2mm;line-height:1.06}
+#print .pg[data-paper="A3"] .sigs{padding:1mm 0 .3mm}
+#print .pg[data-paper="A3"] .sig i{height:6.5mm;margin-top:.5mm}
+#print .pg[data-paper="A3"] .pfoot{margin-top:1.5mm}
+#print .pg[data-paper="A3"] .notesbox{padding:.8mm 1.5mm}
+#print .pg[data-paper="A3"] .nlab{margin-bottom:.2mm}
+#print .pg[data-paper="A3"] .notes{line-height:1.35;min-height:2.7em}
+@media screen{
+ #print .pg{cursor:default}
+}
+@media print{
+ html,body{background:#fff!important;margin:0!important}
+ body{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+ .app,.ptop,.popt,.pop,.noprint{display:none!important}
+ dialog{display:none!important}
+ #print,#print.show{display:block!important;position:static!important;inset:auto!important;overflow:visible!important;background:#fff!important;color:#000!important;height:auto!important;width:auto!important}
+ .pwrap{padding:0!important;margin:0!important;overflow:visible!important;direction:rtl}
+ #print .pg{width:auto!important;height:calc(var(--ph) - 16mm)!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;zoom:1!important;overflow:hidden!important;break-after:page;break-inside:avoid}
+ #print .pg:last-child{break-after:auto}
+ #print .notes{cursor:default}
+}
+
+
+/* Teacher tools */
+dialog.wide{width:min(96vw,880px)}
+.tadd{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:linear-gradient(135deg,#fbf8fe,#fff);border-color:#d9c8ef}.tadd h3{margin:0 0 2px}.tadd p{margin:0}.tadd button{white-space:nowrap}
+.tbadge{background:var(--tint);color:var(--d);border-radius:20px;padding:5px 12px;font-weight:700;font-size:14px}
+.ttbl td{vertical-align:top;text-align:start}.ttbl th{white-space:nowrap}.ttbl .tname{min-width:150px}.ttbl .tname b{display:block;font-size:15px;color:var(--d)}.ttbl .tnote{display:block;margin-top:4px;color:var(--muted);font-size:12px;line-height:1.4;white-space:pre-wrap}
+.tchip{display:inline-flex;align-items:center;gap:4px;background:var(--tint);color:var(--d);border:1px solid #e3d5f5;border-radius:20px;padding:3px 9px;font-size:12px;font-weight:700;margin:2px}.tchip.sub{background:#f4f0fb}.tmore{color:var(--muted);font-size:12px}
+.tload{min-width:130px}.tload .bar{height:7px}.tload small{display:block;margin-top:4px;white-space:nowrap;font-size:12px}.bar i.over{background:var(--err)}
+.tactions{white-space:normal;min-width:160px}.tactions button{display:inline-block}.tactions button{height:34px;padding:0 10px;border-radius:8px;font-size:12px;margin:2px 1px}button.danger{color:var(--err);border-color:#e2b4b0}
+.tform .thead,.tview .thead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px}.tform h3,.tview h3{margin:0 0 4px}
+.tgrid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px}.tcol{display:flex;flex-direction:column;gap:6px;min-width:0}
+.tcol>label{display:block;font-weight:700;font-size:14px;color:var(--d);margin-top:6px}.req{color:var(--err)}
+.tunit{display:flex;align-items:center;gap:8px}.tunit input{width:110px}.tunit span{color:var(--muted);font-size:13px}.tform textarea{font-weight:400;resize:vertical}
+.tpick{border:1px solid var(--l);border-radius:10px;overflow:hidden;background:#fff}.tpick-bar{display:flex;align-items:center;gap:8px;padding:8px;border-bottom:1px solid var(--l);background:#fbf8fe}.tpick-bar input{flex:1;height:36px}.tcount{font-size:12px;color:var(--muted);white-space:nowrap;font-weight:700}
+.tlist{max-height:210px;overflow:auto;padding:4px}.tchk{display:flex!important;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;cursor:pointer;font-weight:400!important;font-size:14px!important;margin:0!important;color:var(--t)!important}.tchk:hover{background:var(--tint)}.tchk input{width:auto!important;height:auto!important;accent-color:var(--p)}.tchk[hidden]{display:none}.tempty{padding:14px;color:var(--muted);font-size:13px;text-align:center}
+.tpick-foot{display:flex;gap:8px;padding:8px;border-top:1px solid var(--l)}.tpick-foot button{height:34px;padding:0 10px;font-size:12px;flex:1}
+.tacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;padding-top:12px;border-top:1px solid var(--l)}
+.tstat{display:flex;gap:8px;flex-wrap:wrap}.tstat span{background:var(--tint);color:var(--d);border-radius:20px;padding:6px 12px;font-size:13px;font-weight:700}.tstat b{font-size:15px}
+.tscroll{overflow:auto}.tvt{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}.tvt th,.tvt td{border:1px solid var(--l);padding:6px;text-align:center;vertical-align:middle}.tvt thead th{background:var(--tint);color:var(--d);font-weight:800}.tvt thead small{display:block;font-weight:400;opacity:.7}.tvt td b{display:block;color:var(--d)}.tvt td small{display:block;opacity:.8;font-size:11px;margin-top:2px}.tvt td.brk{background:#f6f3fa;color:var(--muted);font-size:11px}
+.tview h4{margin:12px 0 4px;color:var(--d)}.tct{margin:6px 0;font-size:13px}.tct td,.tct th{text-align:center;border-bottom:1px solid var(--l);padding:6px}
+@media(max-width:760px){.tgrid2{grid-template-columns:1fr}.ttbl{min-width:760px}}
+#print .psum{display:flex;flex-wrap:wrap;gap:1.5mm;flex:none}#print .psum>div{flex:1 1 38mm;border:0.6pt solid #222;border-radius:1.5mm;padding:1mm 1.8mm;background:#fff;min-width:0}#print .psum span{display:block;font-size:7.5pt;color:#444}#print .psum b{display:block;font-size:10pt;font-weight:800}#print .pg[data-paper="A3"] .psum b{font-size:11pt}
+#print .pt.tpt tbody td.ples{height:12mm}#print .pg[data-paper="A3"] .pt.tpt tbody td.ples{height:9.5mm}
+#print .tclasses{flex:none;break-inside:avoid}#print .pt.tct{font-size:8.5pt}#print .pt.tct th,#print .pt.tct td{padding:.7mm 1mm;text-align:center}#print .pt.tct td:first-child{font-weight:700}#print .pt.tct thead th{font-size:8.5pt;background:#f1e7fb}
+/* ===== HAOMA Smart Access ===== */
+.bd.ok{background:#e3f7ef;color:#0c6b58}.bd.no{background:#fde8e8;color:#9c1c1c}.bd.wait{background:#fff3d6;color:#8a5a00}
+.g3 .cd.pl{border:1px solid var(--l);border-radius:12px;padding:14px;background:#fff}.g3 .cd.pl h3{margin:0 0 6px;font-size:15px;color:var(--d)}.g3 .cd.pl .pr{font-size:26px;font-weight:800;color:var(--p)}.g3 .cd.pl .pr small{font-size:12px;font-weight:600;color:var(--muted)}.g3 .cd.pl .pd{font-size:13px;color:var(--t);font-weight:700;margin-top:2px}
+.subnow{border:1px solid #d9c8ef}.subnow .trow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}.subnow h3{margin:0 0 4px}.subnow .tacts{margin-top:10px}
+.subbadge{display:inline-block;background:#f1e7fb;color:#5b2b8f;border-radius:99px;padding:4px 12px;font-size:12px;font-weight:800;white-space:nowrap}
+.subbadge.ok{background:#e3f7ef;color:#0c6b58}.subbadge.wait{background:#fff3d6;color:#8a5a00}.subbadge.no{background:#fde8e8;color:#9c1c1c}.subbadge.paid{background:#f1e7fb;color:#5b2b8f}
+.subm{position:relative;padding:4px 2px 2px;color:var(--t)}.subm button{height:auto;min-height:36px;line-height:1.5;white-space:normal}.subm .sclose{height:34px!important;min-height:34px;width:34px;padding:0}.subplan{display:flex;flex-direction:column;align-items:center;justify-content:center;height:auto!important;min-height:92px}
+.subm .sclose{position:absolute;top:-4px;inset-inline-start:0;width:34px;height:34px;border-radius:50%;border:1px solid var(--l);background:#fff;color:var(--t);font-size:20px;line-height:1;padding:0;cursor:pointer}
+.subm .sclose:hover{background:var(--tint)}
+.subhero{padding:2px 44px 8px 0;border-bottom:1px solid var(--l);margin-bottom:12px}
+.subm h2{font-size:22px;margin:8px 0 6px;color:var(--d)}
+.subm h4{margin:14px 0 8px;font-size:15px;color:var(--d)}
+.subm p{margin:0 0 8px;color:var(--muted);font-size:14px;line-height:1.7}
+.subpoints{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:6px 12px}
+.subpoints li{font-size:13px;font-weight:700;color:var(--d);background:#fbf8fe;border:1px solid var(--l);border-radius:8px;padding:6px 10px}
+.subpoints li:before{content:'✓';color:var(--p);margin-inline-end:6px;font-weight:800}
+.subplans{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.subplan{border:2px solid var(--l);border-radius:12px;padding:12px;background:#fff;cursor:pointer;text-align:center;transition:border-color .15s,background .15s}
+.subplan:hover{border-color:#c9a8ec}.subplan.on{border-color:var(--p);background:var(--tint);box-shadow:0 0 0 3px #9b51e01a}
+.subplan b{display:block;font-size:16px;color:var(--d)}.subplan .pr{display:block;font-size:22px;font-weight:800;color:var(--p);margin:4px 0 2px}.subplan .pr small{font-size:11px;color:var(--muted);font-weight:600}.subplan small{color:var(--muted);font-size:12px}
+.submethods{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sbtn{border:1px solid var(--p);background:var(--p);color:#fff;border-radius:11px;padding:11px 14px;font-weight:800;font-size:14px;cursor:pointer;text-align:center;line-height:1.5}
+.sbtn small{display:block;font-weight:400;font-size:12px;opacity:.9}
+.sbtn:hover{filter:brightness(.96)}.sbtn:disabled{opacity:.55;cursor:not-allowed}
+.sbtn.wa{background:#1faa53;border-color:#1faa53}.sbtn.bank{background:var(--d);border-color:var(--d)}
+.sbtn.ghost{background:#fff;color:var(--d);border-color:var(--l)}.sbtn.light{background:#fff;color:var(--d);border-color:var(--l)}.sbtn.danger{background:#fff;color:#9c1c1c;border-color:#f0c4c4}
+.subrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--l);border-radius:9px;margin:6px 0;background:#fff;font-size:13px}
+.subrow span{color:var(--muted)}.subrow b,.subrow bdi{color:var(--d);font-weight:800}
+.subbank{background:#fbf8fe;border:1px solid #e3d7f3;border-radius:12px;padding:12px;margin:8px 0}
+.subnote{background:#fbf8fe;border:1px solid #e3d7f3;border-radius:10px;padding:10px 12px;margin:8px 0;font-size:13px;color:var(--d);line-height:1.7}
+.subnote.warn{background:#fff8e6;border-color:#f0c36d;color:#7a5200}.subnote.err{background:#fde8e8;border-color:#f0c4c4;color:#9c1c1c}
+.suberr{background:#fde8e8;border:1px solid #f0c4c4;color:#9c1c1c;border-radius:9px;padding:8px 10px;margin:8px 0;font-size:13px;font-weight:700}
+.subok{background:#e3f7ef;border:1px solid #bfe6d8;color:#0c6b58;border-radius:9px;padding:8px 10px;margin:8px 0;font-size:13px;font-weight:700}
+.subfoot{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:14px;padding-top:10px;border-top:1px solid var(--l)}
+.subhint{font-size:12px;color:var(--muted)}
+.subfile{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1px solid var(--l);border-radius:9px;padding:7px 10px;margin:6px 0;font-size:13px;font-weight:700}
+.subfile button{background:#fff;color:#9c1c1c;border:1px solid #f0c4c4;border-radius:7px;padding:2px 8px;font-size:12px;cursor:pointer}
+.substeps{list-style:none;padding:0;margin:10px 0}
+.substeps li{position:relative;padding:0 26px 12px 0;margin:0;color:var(--muted);font-size:13px}
+.substeps li:before{content:'';position:absolute;top:4px;inset-inline-start:0;width:13px;height:13px;border-radius:50%;border:2px solid #d9d0e6;background:#fff;box-sizing:border-box}
+.substeps li:after{content:'';position:absolute;top:18px;bottom:0;inset-inline-start:6px;width:2px;background:#eee6f5}
+.substeps li:last-child:after{display:none}
+.substeps li.done:before{background:var(--p);border-color:var(--p)}
+.substeps li.done b{color:var(--d)}.substeps li.cur:before{border-color:var(--p);box-shadow:0 0 0 3px #9b51e022}
+.substeps li b{display:block;font-size:14px;color:var(--t);margin-bottom:2px}.substeps li small{font-size:12px;line-height:1.6}
+.substeps li.bad:before{border-color:#c62828;background:#fde8e8}
+.lk{font-size:11px;filter:grayscale(.2)}#m .feat-locked{opacity:.9}
+.subwait{display:flex;align-items:center;justify-content:center;gap:8px;padding:18px;color:var(--muted);font-size:13px;font-weight:700}
+@media(max-width:640px){.subplans,.submethods{grid-template-columns:1fr}.subm h2{font-size:19px}}
+.subtime{border:1px solid #d9c8ef}.subtime.ok{border-color:#b8e6d0}.subtime.warn{border-color:#f0c36d}.subtime.urgent{border-color:#f0c4c4}.subtime.expired{border-color:#f0c4c4;background:#fde8e8}
+.subtime-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.subtime-head h3{margin:0 0 4px}.subtime-head p{margin:0}
+.subtime-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.subtime-item{display:flex;flex-direction:column;align-items:center;padding:8px 4px;border:1px solid var(--l);border-radius:9px;background:#fff;font-size:12px}
+.subtime-item span{color:var(--muted);margin-bottom:4px}.subtime-item b{color:var(--d);font-size:15px;font-weight:800}
+.subprogress{height:10px;background:#eee6f5;border-radius:99px;overflow:hidden;margin:8px 0}
+.subprogress-bar{height:100%;background:linear-gradient(90deg,#9b51e0,#c084fc);border-radius:99px;transition:width .3s}
+.subprogress-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:8px}
+.subinfo{border:1px solid #d9c8ef}.subinfo h3{margin:0 0 10px}
+.subinfo-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.subinfo-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border:1px solid var(--l);border-radius:9px;background:#fff;font-size:13px}
+.subinfo-row span{color:var(--muted)}.subinfo-row b{color:var(--d);font-weight:800}
+.subfeat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.subfeat-card{display:flex;flex-direction:column;gap:6px;padding:10px;border:1px solid var(--l);border-radius:10px;background:#fff}
+.subfeat-info b{display:block;font-size:14px;color:var(--d);margin-bottom:2px}.subfeat-info small{font-size:12px;color:var(--muted);line-height:1.5}
+.subfeat-status{margin-top:auto}
+@media(max-width:640px){.subtime-grid{grid-template-columns:repeat(2,1fr)}.subinfo-grid{grid-template-columns:1fr}.subfeat-grid{grid-template-columns:1fr}}
+
+
+/* ===== HAOMA EDU Notifications ===== */
+#nbell{position:relative;display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;padding:0;border-radius:12px;background:#fff;color:var(--d);border:1px solid var(--l);font-size:18px;line-height:1}
+#nbell:hover{background:var(--tint)}
+#nbadge{position:absolute;top:-5px;inset-inline-end:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:#b3261e;color:#fff;font-size:11px;font-weight:800;display:none;align-items:center;justify-content:center;line-height:1}
+#nbadge.on{display:inline-flex}
+#ntoasts{position:fixed;z-index:80;bottom:16px;inset-inline-end:16px;display:flex;flex-direction:column;gap:8px;width:min(360px,calc(100vw - 24px));pointer-events:none}
+.ntoast{pointer-events:auto;display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--l);border-inline-start:5px solid var(--p);border-radius:12px;padding:10px 12px;box-shadow:0 12px 30px rgba(53,23,92,.22);cursor:pointer;animation:ntIn .22s ease-out}
+.ntoast.info{border-inline-start-color:#2f6fb3}.ntoast.warning{border-inline-start-color:#c77700}.ntoast.urgent{border-inline-start-color:#b3261e}
+.ntoast .ni{font-size:18px;line-height:1.2}.ntoast .nb{font-weight:700;font-size:14px;color:var(--t)}.ntoast .nm{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:2px}
+.ntoast .nx{margin-inline-start:auto;background:none;border:0;color:var(--muted);width:26px;height:26px;padding:0;font-size:16px;flex:none}
+@keyframes ntIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ncenter{position:fixed;z-index:75;top:0;bottom:0;inset-inline-end:0;width:min(390px,100vw);background:#fbf8fe;border-inline-start:1px solid var(--l);box-shadow:-12px 0 34px rgba(53,23,92,.18);display:flex;flex-direction:column}
+.ncenter[hidden]{display:none}
+.ncenter .nc-h{display:flex;align-items:center;gap:8px;padding:14px 16px;background:#fff;border-bottom:1px solid var(--l)}
+.ncenter .nc-h h3{margin:0;font-size:18px;flex:1}.ncenter .nc-h button{height:38px;padding:0 12px}
+.ncenter .nc-t{display:flex;gap:6px;padding:10px 16px 0;background:#fff;border-bottom:1px solid var(--l)}
+.ncenter .nc-t button{background:#fff;color:var(--t);border:1px solid var(--l);height:36px;font-weight:700;border-radius:9px 9px 0 0;border-bottom:0}
+.ncenter .nc-t button.on{background:var(--p);color:#fff;border-color:var(--p)}
+.ncenter .nc-a{display:flex;gap:8px;padding:10px 16px;flex-wrap:wrap;background:#fff;border-bottom:1px solid var(--l)}
+.ncenter .nc-a button{height:34px;font-size:12.5px;padding:0 10px}
+.ncenter .nc-l{flex:1;overflow-y:auto;padding:10px 12px 24px}
+.nitem{display:flex;gap:10px;background:#fff;border:1px solid var(--l);border-radius:11px;padding:10px 12px;margin-bottom:8px;cursor:pointer;position:relative}
+.nitem.unread{background:#f6effd;border-color:#d9c8ef}
+.nitem.unread:after{content:'';position:absolute;top:10px;inset-inline-end:10px;width:8px;height:8px;border-radius:50%;background:var(--p)}
+.nitem .nic{font-size:18px;flex:none;line-height:1.3}
+.nitem.warning .nic{color:#c77700}.nitem.urgent .nic{color:#b3261e}.nitem.info .nic{color:#2f6fb3}
+.nitem .ntt{font-weight:700;font-size:13.5px;color:var(--t);padding-inline-end:14px}
+.nitem .nbd{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:2px;overflow-wrap:anywhere}
+.nitem .ntm{font-size:11px;color:var(--muted);margin-top:4px}
+.ncenter .nc-e{padding:34px 16px;text-align:center;color:var(--muted)}
+.ncenter .nc-f{padding:10px 16px;border-top:1px solid var(--l);background:#fff;display:flex;gap:8px;flex-wrap:wrap}
+.ncenter .nc-f button{height:36px;font-size:12.5px;flex:1}
+.nscrim{position:fixed;inset:0;z-index:70;background:rgba(30,16,52,.35)}
+.nscrim[hidden]{display:none}
+.nsettings{display:flex;flex-direction:column;gap:10px}
+.nsettings label.nchk{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--t);margin:0}
+.nsettings label.nchk input{width:18px;height:18px;accent-color:var(--p)}
+.nsettings select{max-width:260px}
+.ndesc{font-size:12.5px;color:var(--muted);margin:0;line-height:1.6}
+</style></head><body>
+<div class="app"><aside class="sb"><img id="hl" src="data:image/png;base64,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" alt="HAOMA"><div id="nav"></div></aside><div class="mn"><div class="tp"><div><b id="sn"></b><br><small id="tm"></small></div><div style="display:flex;align-items:center;gap:8px"><button id="nbell" type="button" aria-label="الإشعارات" title="مركز الإشعارات" onclick="notifOpenCenter()">🔔<span id="nbadge">0</span></button><button type="button" class="o" onclick="unifiedLogout()" title="تسجيل الخروج" style="padding:4px 10px">خروج</button><span class="bd" id="bd">نسخة تجريبية</span></div></div><main id="m"></main></div></div><div id="print"></div><dialog id="dlg"></dialog><div id="ntoasts" aria-live="polite"></div><div id="nscrim" class="nscrim" hidden onclick="notifCloseCenter()"></div><aside id="ncenter" class="ncenter" hidden aria-label="مركز الإشعارات"></aside><style id="pgs"></style>
+<script>
+const DAYS=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس'],ST={ب:'ابتدائي',ع:'إعدادي',ث:'ثانوي'},ORD=['','الأول','الثاني','الثالث','الرابع','الخامس','السادس'];
+let D={school:'اسم المدرسة',user:'',logo:'',fmt:'s',per:7,teachers:[],classes:[],loads:[],tt:{},ex:{}};
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+let KEY,SALT,Q=Promise.resolve();
+const b64=u=>{let t='';new Uint8Array(u).forEach(c=>t+=String.fromCharCode(c));return btoa(t)},ub=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+async function derive(pw,salt){const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+const save=()=>{if(ME){const on=ME.orgName||(ME.org&&ME.org.name);if(on)D.school=on;}const t=JSON.stringify(D);Q=Q.then(async()=>{const iv=crypto.getRandomValues(new Uint8Array(12)),d=await crypto.subtle.encrypt({name:'AES-GCM',iv},KEY,new TextEncoder().encode(t)),cur=vaultGet();try{const day=new Date().toISOString().slice(0,10),a=JSON.parse(snapGet()||'[]');if(cur&&a[0]?.day!=day)snapSet(JSON.stringify([{day,d:cur},...a].slice(0,3)))}catch(e){}vaultSet(JSON.stringify({s:b64(SALT),iv:b64(iv),d:b64(d),orgId:(ME&&ME.org&&ME.org.id)||'',orgName:(ME&&ME.orgName)||'',ownerEmail:(ME&&ME.user&&ME.user.email)||''}));try{localStorage.removeItem('haomaEdu')}catch(e){}}).catch(()=>alert('تعذر الحفظ على الجهاز. نزّل نسخة احتياطية.'))};
+let AUTH={view:'login',u:'',p:'',p2:''},ME=null;
+const normName=s=>String(s||'').replace(/\s+/g,' ').trim().toLowerCase();
+function vaultScope(){return ME&&ME.org&&ME.org.id?'org:'+ME.org.id:(ME&&ME.user&&ME.user.email?'user:'+ME.user.email:'local')}
+function autoVaultKey(){return ME&&ME.user&&ME.user.email?('haoma:auto:'+ME.user.email+':'+((ME.org&&ME.org.id)||'')):''}
+function vaultKey(){const sc=vaultScope();return sc==='local'?'haomaEnc':'haomaEnc:'+sc}
+function snapKey(){const sc=vaultScope();return sc==='local'?'haomaSnap':'haomaSnap:'+sc}
+function vaultGet(){try{return localStorage.getItem(vaultKey())||''}catch(e){return ''}}
+function vaultSet(v){try{localStorage.setItem(vaultKey(),v)}catch(e){}}
+function snapGet(){try{return localStorage.getItem(snapKey())||'[]'}catch(e){return '[]'}}
+function snapSet(v){try{localStorage.setItem(snapKey(),v)}catch(e){}}
+/* ===== HAOMA EDU Notifications (sound + toast + desktop + center + settings) ===== */
+const NOTIF_ICON={info:'ℹ️',warning:'⚠️',urgent:'🚨'};
+const NOTIF_LABEL={info:'معلوماتي',warning:'تحذيري',urgent:'عاجل'};
+const NOTIF_DEF={sound:true,toast:true,desktop:true,dnd:false,sndLevel:'all'};
+const NOTIF_DENY={director:[],hr:['contract','payroll','subscription','schedule','exam'],accountant:['teacher','leave','attendance','schedule','exam']};
+const NOTIF_COOLDOWN={info:300000,warning:600000,urgent:180000};
+let N_AUDIO=null,N_SOUND_AT=0,N_MEM={},N_TAB='all',N_SW_TRIED=false,N_REG=null,N_SCAN_AT=0;
+function notifIdentity(){if(ME&&ME.user&&ME.user.email)return 'u:'+ME.user.email;if(ME&&ME.user&&ME.user.id)return 'u:'+ME.user.id;return 'l:'+String(D.user||'local')}
+function notifStoreKey(){return 'haomaNotif:'+notifIdentity()}
+function notifSetKey(){return 'haomaNotifSet:'+notifIdentity()}
+function notifServerKey(){return 'haomaNotifSrv:'+notifIdentity()}
+async function notifPollServer(){
+ if(document.body.classList.contains('authmode'))return;
+ if(!ME)return;
+ try{
+  const since=Number(localStorage.getItem(notifServerKey())||0);
+  const r=await fetch('/api/notifications?since='+since,{credentials:'include'});
+  if(!r.ok)return;
+  const d=await r.json();
+  if(!d||!d.ok||!Array.isArray(d.items))return;
+  let maxSince=since;
+  for(const it of d.items){
+   const ok=notifEmit({key:'srv:'+it.id,level:it.level,title:it.title,body:it.body,cat:'server'});
+   if(ok&&it.id)try{fetch('/api/notifications/read',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({id:it.id})})}catch(e){}
+   if(it.at>maxSince)maxSince=it.at;
+  }
+  if(maxSince>since)localStorage.setItem(notifServerKey(),String(maxSince));
+ }catch(e){}
+}
+function notifItems(){try{const a=JSON.parse(localStorage.getItem(notifStoreKey())||'[]');return Array.isArray(a)?a.filter(x=>x&&x.id&&x.title):[]}catch(e){return[]}}
+function notifSaveItems(a){try{localStorage.setItem(notifStoreKey(),JSON.stringify(a.slice(0,100)))}catch(e){}}
+function notifSettings(){try{return Object.assign({},NOTIF_DEF,JSON.parse(localStorage.getItem(notifSetKey())||'{}'))}catch(e){return Object.assign({},NOTIF_DEF)}}
+function notifSetField(f,v){const s=notifSettings();s[f]=v;try{localStorage.setItem(notifSetKey(),JSON.stringify(s))}catch(e){}if(f==='sound'&&v)notifUnlockAudio();if(f==='desktop'&&v)notifAskPerm(false);notifRenderBell()}
+function notifSupported(){return typeof Notification!=='undefined'}
+function notifPerm(){return notifSupported()?Notification.permission:'unsupported'}
+async function notifAskPerm(showMsg){
+ if(!notifSupported()){if(showMsg!==false)notifToast('info','إشعارات الجهاز','المتصفح لا يدعم إشعارات سطح المكتب على هذا الجهاز.','');return false}
+ if(Notification.permission==='granted'){if(showMsg===true)notifToast('info','إشعارات الجهاز','إشعارات الجهاز مفعّلة بالفعل.','');return true}
+ if(Notification.permission==='denied'){if(showMsg!==false)notifToast('warning','إشعارات الجهاز','الإذن محظور من إعدادات المتصفح. اسمح بالإشعارات لهذا الموقع ثم أعد المحاولة.','');return false}
+ let ok=false;try{ok=(await Notification.requestPermission())==='granted'}catch(e){}
+ if(showMsg===true)notifToast(ok?'info':'warning','إشعارات الجهاز',ok?'تم تفعيل إشعارات سطح المكتب والهاتف.':'لم يُسمح بإشعارات الجهاز. يمكنك السماح بها من إعدادات المتصفح.','');
+ if(tab==='الإعدادات'&&!document.body.classList.contains('authmode'))go('الإعدادات');
+ return ok;
+}
+function notifRegSW(){if(N_REG)return N_REG;if(typeof navigator==='undefined'||!('serviceWorker' in navigator))return Promise.resolve(null);N_REG=navigator.serviceWorker.register('/sw.js').catch(()=>null).then(()=>navigator.serviceWorker.ready.catch(()=>null)).catch(()=>null);return N_REG}
+function notifSwOnce(){if(N_SW_TRIED)return;N_SW_TRIED=true;notifRegSW()}
+function notifUnlockAudio(){try{if(!N_AUDIO){const AC=window.AudioContext||window.webkitAudioContext;if(AC)N_AUDIO=new AC()}if(N_AUDIO&&N_AUDIO.state==='suspended')N_AUDIO.resume().catch(()=>{})}catch(e){}}
+document.addEventListener('pointerdown',notifUnlockAudio,{passive:true});
+document.addEventListener('keydown',notifUnlockAudio,{passive:true});
+function notifPlaySound(level){
+ const s=notifSettings();if(!s.sound||s.dnd)return;
+ if(s.sndLevel==='urgent'&&level!=='urgent')return;
+ if(s.sndLevel==='warning'&&level==='info')return;
+ const now=Date.now();if(now-N_SOUND_AT<350)return;N_SOUND_AT=now;
+ notifUnlockAudio();if(!N_AUDIO)return;
+ const seq=level==='urgent'?[[880,0,0.11],[880,0.14,0.11],[660,0.28,0.16]]:level==='warning'?[[587,0,0.12],[440,0.16,0.16]]:[[659,0,0.14]];
+ const t0=N_AUDIO.currentTime+0.02;
+ try{for(const[f,at,d]of seq){const o=N_AUDIO.createOscillator(),g=N_AUDIO.createGain();o.type=level==='urgent'?'square':level==='warning'?'triangle':'sine';o.frequency.value=f;g.gain.setValueAtTime(0.0001,t0+at);g.gain.exponentialRampToValueAtTime(level==='urgent'?0.16:0.12,t0+at+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+at+d);o.connect(g);g.connect(N_AUDIO.destination);o.start(t0+at);o.stop(t0+at+d+0.02)}}catch(e){}
+}
+function notifToast(level,title,body,id){
+ const s=notifSettings();if(s.dnd||s.toast===false)return;
+ if(document.body.classList.contains('authmode'))return;
+ const box=document.getElementById('ntoasts');if(!box)return;
+ const el=document.createElement('div');el.className='ntoast '+level;el.setAttribute('role','status');
+ el.innerHTML='<span class="ni">'+(NOTIF_ICON[level]||NOTIF_ICON.info)+'</span><div style="flex:1;min-width:0"><div class="nb">'+esc(title)+'</div>'+(body?'<div class="nm">'+esc(body)+'</div>':'')+'</div><button class="nx" type="button" aria-label="إغلاق">×</button>';
+ const close=()=>{clearTimeout(tm);el.remove()};
+ const tm=setTimeout(close,level==='urgent'?9000:5000);
+ el.addEventListener('click',e=>{if(!e.target.closest('.nx')){notifOpenCenter();if(id)notifMarkRead(id);close()}});
+ el.querySelector('.nx').addEventListener('click',e=>{e.stopPropagation();close()});
+ box.appendChild(el);while(box.children.length>4)box.firstChild.remove();
+}
+function notifClearToasts(){const b=document.getElementById('ntoasts');if(b)b.innerHTML=''}
+async function notifDesktop(level,title,body,key){
+ const s=notifSettings();if(s.desktop===false||s.dnd)return;
+ if(!notifSupported()||Notification.permission!=='granted')return;
+ const opts={body:body||'',tag:key||('haoma-'+Date.now()),icon:'/icon-192.png',badge:'/icon-192.png',dir:'rtl',lang:'ar',silent:true,data:{url:'/'}};
+ try{const reg=await notifRegSW();if(reg&&reg.showNotification){await reg.showNotification((level==='urgent'?'🚨 ':level==='warning'?'⚠️ ':'ℹ️ ')+title,opts);return}new Notification(title,opts)}catch(e){}
+}
+function notifCanReceive(cat){if(!cat)return true;const deny=NOTIF_DENY[D.role||'director'];return!deny||!deny.includes(cat)}
+function notifEmit(o){
+ if(document.body.classList.contains('authmode'))return false;
+ const level=['info','warning','urgent'].includes(o.level)?o.level:'info';
+ const title=String(o.title||'').slice(0,140),body=String(o.body||'').slice(0,400);
+ if(!title)return false;
+ if(!notifCanReceive(o.cat))return false;
+ const key=String(o.key||(level+'|'+title+'|'+body));
+ const items=notifItems(),now=Date.now(),last=items.find(x=>x.key===key),cd=NOTIF_COOLDOWN[level]||300000;
+ if(last&&(last.read===false||now-last.at<cd))return false;
+ if(N_MEM[key]&&now-N_MEM[key]<cd)return false;
+ N_MEM[key]=now;
+ const item={id:'n'+now.toString(36)+Math.random().toString(36).slice(2,6),key,level,title,body,cat:o.cat||'',at:now,read:false};
+ items.unshift(item);notifSaveItems(items);
+ notifRenderBell();
+ if(o.toast!==false)notifToast(level,title,body,item.id);
+ if(o.sound!==false)notifPlaySound(level);
+ if(o.desktop!==false)notifDesktop(level,title,body,key);
+ const nc=document.getElementById('ncenter');if(nc&&!nc.hidden)notifRenderCenter();
+ return true;
+}
+function notifWhen(t){const d=new Date(t),n=new Date(),same=d.toDateString()===n.toDateString(),tm=d.toLocaleTimeString('ar-LY-u-nu-latn',{hour:'2-digit',minute:'2-digit'});return same?('اليوم '+tm):d.toLocaleDateString('ar-LY-u-nu-latn',{day:'numeric',month:'short'})+' '+tm}
+function notifRenderBell(){const b=document.getElementById('nbadge');if(!b)return;const n=notifItems().filter(x=>!x.read).length;b.textContent=n>99?'99+':String(n);b.classList.toggle('on',n>0)}
+function notifOpenCenter(){const c=document.getElementById('ncenter'),sc=document.getElementById('nscrim');if(!c)return;N_TAB='all';c.hidden=false;if(sc)sc.hidden=false;notifRenderCenter()}
+function notifCloseCenter(){const c=document.getElementById('ncenter'),sc=document.getElementById('nscrim');if(c)c.hidden=true;if(sc)sc.hidden=true}
+function notifRenderCenter(){
+ const c=document.getElementById('ncenter');if(!c||c.hidden)return;
+ const all=notifItems(),unread=all.filter(x=>!x.read).length,list=N_TAB==='unread'?all.filter(x=>!x.read):all;
+ const rows=list.length?list.map(x=>'<div class="nitem '+x.level+(x.read?'':' unread')+'" role="button" tabindex="0" onclick="notifMarkRead(\''+x.id+'\')"><span class="nic">'+(NOTIF_ICON[x.level]||NOTIF_ICON.info)+'</span><div style="flex:1;min-width:0"><div class="ntt">'+esc(x.title)+'</div>'+(x.body?'<div class="nbd">'+esc(x.body)+'</div>':'')+'<div class="ntm">'+esc(NOTIF_LABEL[x.level]||'')+' • '+esc(notifWhen(x.at))+'</div></div></div>').join(''):'<div class="nc-e"><b>لا توجد إشعارات</b><br>ستظهر هنا التنبيهات السابقة وغير المقروءة.</div>';
+ c.innerHTML='<div class="nc-h"><h3>مركز الإشعارات</h3><button class="o" type="button" onclick="notifCloseCenter()" aria-label="إغلاق">×</button></div><div class="nc-t"><button class="'+(N_TAB==='all'?'on':'')+'" type="button" onclick="N_TAB=\'all\';notifRenderCenter()">الكل ('+all.length+')</button><button class="'+(N_TAB==='unread'?'on':'')+'" type="button" onclick="N_TAB=\'unread\';notifRenderCenter()">غير المقروءة ('+unread+')</button></div><div class="nc-a"><button class="o" type="button" onclick="notifMarkAll()">تعليم الكل كمقروء</button><button class="o" type="button" onclick="notifClearAll()">حذف الكل</button><button class="o" type="button" onclick="notifCloseCenter();go(\'الإعدادات\')">الإعدادات</button></div><div class="nc-l">'+rows+'</div><div class="nc-f"><button class="o" type="button" onclick="notifSendServer()">إرسال إشعار</button><button class="o" type="button" onclick="notifTest(\'info\')">تجربة</button></div>';
+}
+function notifMarkRead(id){const a=notifItems();let ch=false;a.forEach(x=>{if(x.id===id&&!x.read){x.read=true;ch=true}});if(ch){notifSaveItems(a);notifRenderBell();notifRenderCenter()}}
+function notifMarkAll(){const a=notifItems();a.forEach(x=>x.read=true);notifSaveItems(a);notifRenderBell();notifRenderCenter()}
+function notifClearAll(){if(!confirm('حذف كل الإشعارات من المركز؟'))return;notifSaveItems([]);N_MEM={};notifRenderBell();notifRenderCenter()}
+function notifTest(level){const lv=['info','warning','urgent'].includes(level)?level:'info';notifEmit({key:'test:'+Date.now(),level:lv,cat:'test',title:'إشعار تجريبي — '+NOTIF_LABEL[lv],body:'اختبار التنبيهات الصوتية والمنبثقة وإشعارات الجهاز في HAOMA EDU.'})}
+async function notifSendServer(){const title=prompt('عنوان الإشعار:');if(!title)return;const body=prompt('نص الإشعار (اختياري):')||'';const level=prompt('المستوى: info / warning / urgent','info')||'info';const lv=['info','warning','urgent'].includes(level)?level:'info';try{const r=await fetch('/api/notifications',{method:'POST',credentials:'include',headers:{'content-type':'application/json'},body:JSON.stringify({title,body,level:lv})});const d=await r.json();if(d&&d.ok){notifEmit({key:'srv:'+d.id,level:lv,title,body,cat:'server'});alert('تم إرسال الإشعار.')}else alert('تعذر إرسال الإشعار: '+(d&&d.error||''))}catch(e){alert('تعذر إرسال الإشعار.')}}
+function notifSettingsHtml(){
+ const s=notifSettings(),pm=notifPerm(),pmTxt=pm==='granted'?'مسموح':pm==='denied'?'محظور من المتصفح':pm==='unsupported'?'غير مدعوم':'غير مسموح بعد';
+ return '<div class="cd"><h3>الإشعارات</h3><div class="nsettings"><label class="nchk"><input type="checkbox" '+(s.sound?'checked':'')+' onchange="notifSetField(\'sound\',this.checked)"> التنبيهات الصوتية</label><label class="nchk"><input type="checkbox" '+(s.toast?'checked':'')+' onchange="notifSetField(\'toast\',this.checked)"> الإشعارات المنبثقة داخل النظام</label><label class="nchk"><input type="checkbox" '+(s.desktop?'checked':'')+' onchange="notifSetField(\'desktop\',this.checked)"> إشعارات سطح المكتب والهاتف</label><label class="nchk"><input type="checkbox" '+(s.dnd?'checked':'')+' onchange="notifSetField(\'dnd\',this.checked)"> وضع عدم الإزعاج (كتم الصوت والمنبثقات وإشعارات الجهاز)</label><label style="display:flex;align-items:center;gap:10px;font-weight:700">مستوى الصوت <select onchange="notifSetField(\'sndLevel\',this.value)">'+[['all','جميع الإشعارات'],['warning','التحذيري والعاجل فقط'],['urgent','العاجل فقط']].map(o=>'<option value="'+o[0]+'" '+(s.sndLevel===o[0]?'selected':'')+'>'+o[1]+'</option>').join('')+'</select></label><p class="ndesc">إشعارات الجهاز: <b>'+pmTxt+'</b>. تُحفظ كل الإشعارات في مركز الإشعارات (زر الجرس أعلى الصفحة) حتى في وضع عدم الإزعاج.</p><div class="row" style="margin:0"><button type="button" class="o" onclick="notifAskPerm(true)">السماح بإشعارات الجهاز</button><button type="button" class="o" onclick="notifTest(\'info\')">اختبار معلوماتي</button><button type="button" class="o" onclick="notifTest(\'warning\')">اختبار تحذيري</button><button type="button" class="o" onclick="notifTest(\'urgent\')">اختبار عاجل</button><button type="button" class="o" onclick="notifOpenCenter()">فتح مركز الإشعارات</button></div></div></div>';
+}
+function notifWelcome(){notifEmit({key:'welcome:'+notifIdentity()+':'+new Date().toISOString().slice(0,10),level:'info',cat:'session',title:'مرحباً بعودتك',body:'تم فتح المنظومة بنجاح.'})}
+function notifSubAlerts(){
+ if(!SSTATE.loaded)return;
+ const now=Date.now(),isoDay=x=>new Date(x).toISOString().slice(0,10);
+ if(paidNow()){
+  const until=SSTATE.until?+SSTATE.until:0;
+  if(until){const days=Math.ceil((until-now)/86400000);
+   if(days<=0)notifEmit({key:'sub:end:'+isoDay(until),level:'urgent',cat:'subscription',title:'اشتراك المدرسة ينتهي اليوم',body:'جدّد الاشتراك لتجنب انقطاع الخدمة.'});
+   else if(days<=7)notifEmit({key:'sub:soon:'+isoDay(until)+':'+days+':'+new Date().toISOString().slice(0,10),level:'warning',cat:'subscription',title:'قرب انتهاء الاشتراك',body:'ينتهي الاشتراك خلال '+days+' يوم.'});
+  }
+ }else{
+  const st=SSTATE.state,req=SSTATE.request||{},rid=req.id||req.ref||'';
+  if(st==='pending')notifEmit({key:'sub:pending:'+rid,level:'info',cat:'subscription',title:'طلب الاشتراك قيد المراجعة',body:'سيتم تفعيل الاشتراك بعد اعتماد الإدارة.'});
+  else if(st==='awaiting_document')notifEmit({key:'sub:awaiting:'+rid,level:'info',cat:'subscription',title:'طلب الاشتراك بانتظار المستند',body:'ارفع إيصال التحويل لإكمال الطلب.'});
+  else if(st==='rejected')notifEmit({key:'sub:rejected:'+rid,level:'urgent',cat:'subscription',title:'تم رفض طلب الاشتراك',body:req.reason?('السبب: '+req.reason):'يمكنك إعادة رفع مستند دفع جديد.'});
+  else if(st==='expired'||st==='suspended'||st==='cancelled')notifEmit({key:'sub:'+st+':'+new Date().toISOString().slice(0,10),level:'urgent',cat:'subscription',title:st==='expired'?'انتهى اشتراك المدرسة':st==='suspended'?'اشتراك المدرسة موقوف':'تم إلغاء اشتراك المدرسة',body:'بياناتك محفوظة. جدّد الاشتراك لاستعادة المزايا.'});
+ }
+}
+function notifScan(force){
+ if(document.body.classList.contains('authmode'))return;
+ const now=Date.now();if(!force&&now-N_SCAN_AT<1200)return;N_SCAN_AT=now;
+ const miss=Array.isArray(D.miss)?D.miss:[];
+ if(miss.length)notifEmit({key:'miss:'+miss.slice(0,8).join('|'),level:miss.length>=3?'urgent':'warning',cat:'schedule',title:'تنبيهات الجدول الدراسي',body:miss.length+' تنبيه: '+miss.slice(0,2).join(' — ')});
+ const today=new Date();today.setHours(0,0,0,0);
+ const todayIso=new Date().toISOString().slice(0,10);
+ const soon=new Date(today.getTime()+30*86400000);
+ for(const t of (D.teachers||[])){
+  if(!t.contractEnd)continue;
+  const d=new Date(t.contractEnd+'T12:00');
+  if(d<today)notifEmit({key:'contract-expired:'+t.name+':'+t.contractEnd,level:'urgent',cat:'contract',title:'عقد منتهٍ: '+t.name,body:'انتهى العقد في '+t.contractEnd+'.'});
+  else if(d<=soon)notifEmit({key:'contract:'+t.name+':'+t.contractEnd,level:d<=new Date(today.getTime()+7*86400000)?'urgent':'warning',cat:'contract',title:'عقد المعلم '+t.name,body:'ينتهي العقد في '+t.contractEnd+'.'});
+ }
+ const pending=(D.teachers||[]).flatMap(t=>(t.leaves||[])).filter(l=>l.status==='pending');
+ if(pending.length)notifEmit({key:'leaves:'+pending.length,level:'warning',cat:'leave',title:'طلبات إجازة بانتظار الاعتماد',body:pending.length+' طلب إجازة بانتظار الاعتماد.'});
+ const over=(D.teachers||[]).filter(t=>teacherInfo(t.name).weekly>t.max);
+ if(over.length)notifEmit({key:'overload:'+over.map(t=>t.name).join('|'),level:'warning',cat:'teacher',title:'تجاوز النصاب',body:over.length+' معلم تجاوز النصاب المحدد.'});
+ const absent=(D.teachers||[]).flatMap(t=>(t.attendance||[]).filter(a=>a.date===todayIso&&a.status==='absent')).length;
+ if(absent)notifEmit({key:'absent:'+todayIso+':'+absent,level:'info',cat:'attendance',title:'غياب اليوم',body:absent+' غياب مسجّل اليوم.'});
+ notifSubAlerts();
+ try{notifPollServer();}catch(e){}
+}
+async function unifiedLogout(){try{await fetch('/api/auth/logout',{method:'POST',credentials:'include'})}catch(e){}try{sessionStorage.removeItem('haomaPw')}catch(e){}try{localStorage.removeItem('haomaPw')}catch(e){}location.href='https://edu.haoma.ly/login'}
+async function autoCreateVault(){
+ const schoolName=(ME.orgName||(ME.org&&ME.org.name))||'';
+ const user=(ME.user&&(ME.user.name||ME.user.email))||'';
+ D={school:schoolName,user,logo:'',fmt:'s',per:7,teachers:[],classes:[],loads:[],tt:{},ex:{}};
+ const pw=autoVaultKey(); if(!pw) return;
+ SALT=crypto.getRandomValues(new Uint8Array(16)); KEY=await derive(pw,SALT);
+ try{sessionStorage.setItem('haomaPw',pw)}catch(e){} try{localStorage.setItem('haomaPwAuto:'+vaultScope(),pw)}catch(e){}
+ document.body.classList.remove('authmode'); save(); go(); notifWelcome();
+}
+async function tryUnlock(pw){
+ try{
+  const raw=vaultGet(); if(!raw) return false;
+  const o=JSON.parse(raw);
+  const salt=ub(o.s); const key=await derive(pw,salt);
+  const dec=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(o.iv)},key,ub(o.d))));
+  if(ME&&o.orgId&&ME.org&&ME.org.id&&o.orgId!==ME.org.id) return false;
+  if(ME){const names=[ME.orgName,ME.org&&ME.org.name].filter(Boolean).map(normName); if(names.length&&!names.includes(normName(dec.school))) return false;}
+  SALT=salt; KEY=key; Object.assign(D,dec);
+  const ak=autoVaultKey();
+  if(ME && ak && pw!==ak){ SALT=crypto.getRandomValues(new Uint8Array(16)); KEY=await derive(ak,SALT); save(); }
+  try{sessionStorage.setItem('haomaPw',ak||pw)}catch(e){} try{localStorage.setItem('haomaPwAuto:'+vaultScope(),ak||pw)}catch(e){}
+  document.body.classList.remove('authmode');
+  return true;
+ }catch(e){ return false; }
+}
+async function lock(view){
+ const me=ME&&ME.user,raw=vaultGet(),legacyRaw=me&&!raw?(localStorage.getItem('haomaEnc')||''):'';
+ const has=!!raw;notifCloseCenter();notifClearToasts();document.body.classList.add('authmode');$('nav').innerHTML='';
+ let v=view||(has?'login':(me?'setup':'register'));if(has&&v!=='login')v='login';
+ if(me&&!has&&legacyRaw&&view!=='new')v='legacy';
+ // Automatic unlock/create when the logged-in email owns this school/university data
+ if(me&&!has&&(v==='setup'||!view)){ await autoCreateVault(); return; }
+ if(me&&has){ const ak=autoVaultKey(); if(ak){ if(await tryUnlock(ak)){ go(); notifWelcome(); return; } const st=sessionStorage.getItem('haomaPw')||localStorage.getItem('haomaPwAuto:'+vaultScope())||''; if(st&&st!==ak&&await tryUnlock(st)){ go(); notifWelcome(); return; } } }
+ AUTH.view=v;const logo=$('hl').src;
+ const aside=`<aside class="aside"><img src="${logo}" alt="HAOMA"><h2 lang="en">HAOMA EDU</h2><p>منظومة الجداول والامتحانات للمدارس الليبية.</p><ul><li>الخطة الدراسية الرسمية 2026-2027</li><li>توليد الجدول ومنع التعارضات</li><li>جداول الامتحانات والطباعة A3 وA4</li><li>بيانات مشفرة على جهازك</li></ul><p class="note2" lang="en">Haoma.ly</p></aside>`;
+ let form='';
+ if(me){
+  const email=`<p class="note">الحساب الموحد: <bdi dir="ltr">${esc(me.email)}</bdi> — <a href="https://edu.haoma.ly/account">إدارة الحساب</a> — <a href="#" onclick="unifiedLogout();return false">تسجيل الخروج</a></p>`;
+  if(has)form=`<h1>مرحباً بعودتك${me.name?'، '+esc(me.name):''}</h1><p class="mt">أدخل كلمة مرور تشفير بيانات مدرستك لفتحها على هذا الجهاز.</p><label for="pw">كلمة مرور بيانات المدرسة</label><input id="pw" type="password" autocomplete="current-password"><button class="abtn" onclick="login()">فتح المنظومة</button><p class="note">البيانات مشفرة على هذا الجهاز. إذا نسيت كلمة المرور فلا يمكن استرجاعها.</p>${email}`;
+  else if(v==='legacy')form=`<h1>بيانات محفوظة على هذا الجهاز</h1><p class="mt">توجد بيانات مدرسة مشفرة على هذا الجهاز. أدخل كلمة مرور التشفير لفتحها. يجب أن يكون الحساب الحالي لنفس المدرسة.</p><label for="pw">كلمة مرور تشفير البيانات</label><input id="pw" type="password" autocomplete="current-password"><button class="abtn" onclick="login(true)">فتح البيانات</button><button class="lnk" onclick="lock('new')">إنشاء بيانات جديدة لهذا الحساب</button><p class="note">إن كانت البيانات المحفوظة لمدرسة أخرى فلا يمكن فتحها من هذا الحساب.</p>${email}`;
+  else form=`<h1>بيانات المدرسة</h1><p class="mt">${me.orgName?'المدرسة: '+esc(me.orgName)+'. ':''}اختر كلمة مرور لتشفير بيانات مدرستك على هذا الجهاز.</p><label for="pw">كلمة مرور تشفير البيانات</label><input id="pw" type="password" autocomplete="new-password"><label for="pw2">تأكيد كلمة المرور</label><input id="pw2" type="password" autocomplete="new-password"><label for="us">اسم المدرسة</label><input id="us" autocomplete="organization" value="${esc(me.orgName||'')}"><button class="abtn" onclick="login()">إنشاء الحساب</button>${legacyRaw?'<button class="lnk" onclick="lock(\'legacy\')">لديك بيانات محفوظة على هذا الجهاز؟ فتحها</button>':''}<div class="note">استعادة نسخة احتياطية <input type="file" accept=".json" onchange="restore(this.files[0])"></div>${email}`;
+ }else{
+  if(v==='login')form=`<h1>مرحباً بعودتك</h1><p class="mt">أدخل كلمة المرور لفتح بيانات مدرستك.</p><label for="pw">كلمة المرور</label><input id="pw" type="password" autocomplete="current-password"><button class="abtn" onclick="login()">دخول</button><p class="note">البيانات مشفرة على هذا الجهاز. إذا نسيت كلمة المرور فلا يمكن استرجاعها.</p>`;
+  else if(v==='register')form=`<h1>إنشاء حساب المدرسة</h1><p class="mt">أنشئ الحساب على هذا الجهاز أولاً.</p><label for="uu">اسم المستخدم</label><input id="uu" value="${esc(AUTH.u)}" autocomplete="username"><label for="pw">كلمة المرور</label><input id="pw" type="password" autocomplete="new-password"><label for="pw2">تأكيد كلمة المرور</label><input id="pw2" type="password" autocomplete="new-password"><button class="abtn" onclick="regNext()">التالي</button><p class="note">كلمة المرور 8 أحرف على الأقل.</p>`;
+  else form=`<h1>بيانات المدرسة</h1><p class="mt">الخطوة الأخيرة لإعداد المنظومة.</p><label for="us">اسم المدرسة</label><input id="us" autocomplete="organization"><button class="abtn" onclick="login()">إنشاء الحساب</button><button class="lnk" onclick="lock('register')">رجوع</button><div class="note">استعادة نسخة احتياطية <input type="file" accept=".json" onchange="restore(this.files[0])"></div>`;
+ }
+ $('m').innerHTML=`<div class="auth"><div class="acard">${aside}<section class="aform">${form}</section></div></div>`;
+ const f=$('m').querySelector('input');f&&f.focus({preventScroll:true});
+}
+function regNext(){const u=V('uu'),p=$('pw').value,p2=$('pw2').value;if(!u)return alert('أدخل اسم المستخدم');if(p.length<8)return alert('كلمة المرور 8 أحرف على الأقل');if(p!=p2)return alert('كلمتا المرور غير متطابقتين');AUTH.u=u;AUTH.p=p;AUTH.p2=p2;lock('setup')}
+async function login(legacy){let has=false;try{
+let raw=vaultGet();const useLegacy=!!legacy&&!!ME&&!raw;if(useLegacy)raw=localStorage.getItem('haomaEnc')||'';has=!!raw;
+if(has){const pw=$('pw').value,o=JSON.parse(raw);SALT=ub(o.s);KEY=await derive(pw,SALT);const dec=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(o.iv)},KEY,ub(o.d))));
+ if(useLegacy){if(o.orgId&&ME&&ME.org&&ME.org.id&&o.orgId!==ME.org.id)throw new Error('legacy_mismatch');const names=[ME&&ME.orgName,ME&&ME.org&&ME.org.name].filter(Boolean).map(normName);if(names.length&&!names.includes(normName(dec.school)))throw new Error('legacy_mismatch');const out=JSON.stringify({s:o.s,iv:o.iv,d:o.d,orgId:(ME.org&&ME.org.id)||'',orgName:ME.orgName||'',ownerEmail:(ME.user&&ME.user.email)||''});vaultSet(out);try{localStorage.removeItem('haomaEnc')}catch(e){}}
+ // Ownership verification: scoped vault must match current user identity
+ if(ME&&o.orgId&&ME.org&&ME.org.id&&o.orgId!==ME.org.id)throw new Error('vault_mismatch');
+ if(ME){const names=[ME.orgName,ME.org&&ME.org.name].filter(Boolean).map(normName);if(names.length&&!names.includes(normName(dec.school)))throw new Error('vault_mismatch');}
+ Object.assign(D,dec);
+ try{sessionStorage.setItem('haomaPw',pw)}catch(e){}
+ // migrate legacy/user-password vaults to automatic email-based key
+ const __ak=autoVaultKey();
+ if(ME && __ak && pw!==__ak){ try{ SALT=crypto.getRandomValues(new Uint8Array(16)); KEY=await derive(__ak,SALT); save(); }catch(e){} try{sessionStorage.setItem('haomaPw',__ak)}catch(e){} try{localStorage.setItem('haomaPwAuto:'+vaultScope(),__ak)}catch(e){} }
+}
+else{const unified=!!ME;const pw=unified?($('pw')?$('pw').value:''):AUTH.p,pw2=unified?($('pw2')?$('pw2').value:''):AUTH.p2;if(pw.length<8)return alert('كلمة المرور 8 أحرف على الأقل');if(pw!=pw2)return alert('كلمتا المرور غير متطابقتين');const schoolName=V('us'),user=unified?(ME.user&&(ME.user.name||ME.user.email))||'':'';if(!schoolName||(!unified&&!AUTH.u)||(unified&&!user))return alert('أدخل اسم المدرسة');if(ME){const on=ME.orgName||(ME.org&&ME.org.name);if(on)schoolName=on;}D={school:schoolName,user:unified?user:AUTH.u,logo:'',fmt:'s',per:7,teachers:[],classes:[],loads:[],tt:{},ex:{}};SALT=crypto.getRandomValues(new Uint8Array(16));KEY=await derive(pw,SALT);try{sessionStorage.setItem('haomaPw',pw)}catch(e){}
+ const __ak2=autoVaultKey(); if(ME && __ak2){ try{ SALT=crypto.getRandomValues(new Uint8Array(16)); KEY=await derive(__ak2,SALT); save(); pw=__ak2; }catch(e){} try{sessionStorage.setItem('haomaPw',pw)}catch(e){} try{localStorage.setItem('haomaPwAuto:'+vaultScope(),pw)}catch(e){} }}
+document.body.classList.remove('authmode');go();notifWelcome()}catch(e){const mm=e&&e.message;alert(mm==='legacy_mismatch'||mm==='vault_mismatch'?'هذه البيانات المحلية تخص مدرسة أخرى ولا يمكن فتحها من هذا الحساب. اختر «إنشاء بيانات جديدة» أو سجّل الدخول بحساب المدرسة الصحيح.':(has?'كلمة المرور غير صحيحة':'يلزم فتح المنظومة عبر https في متصفح حديث'))}}
+const gk=c=>c.s+c.g,gname=k=>ORD[k.slice(1)]+' '+ST[k[0]],cid=c=>c.s+c.g+'-'+c.n;
+const cname=c=>D.fmt=='s'?`${c.g} ${c.s} ${c.n}`:`${gname(gk(c))} ${c.n}`;
+const sorted=()=>[...D.classes].sort((a,b)=>'بعث'.indexOf(a.s)-'بعث'.indexOf(b.s)||a.g-b.g||a.n-b.n);
+const table=(h,r)=>`<div class="scroll"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(x=>`<tr>${x.map(y=>`<td>${y}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const del=(k,i)=>`<button onclick="D.${k}.splice(${i},1);go()">حذف</button>`;
+const opts=a=>a.map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
+const stages=()=>opts(Object.entries(ST)),V=id=>$(id).value.trim();
+function addC(){const s=V('cs'),g=+V('cg');if(g<1||g>(s=='ب'?6:3))return alert('رقم الصف غير صحيح لهذه المرحلة');for(let n=1;n<=+V('cn');n++)if(!D.classes.some(c=>cid(c)==s+g+'-'+n))D.classes.push({s,g,n});go()}
+const SUBS='القرآن الكريم,التربية الإسلامية,اللغة العربية,الكتابة (التعبير والإملاء والخط),اللغة الإنجليزية,الحاسوب,الرياضيات,العلوم,التاريخ,الجغرافيا,التربية الوطنية,التربية الفنية,التربية البدنية,التربية الموسيقية / المكتبة,تقنية المعلومات,الإحصاء,الفيزياء,الكيمياء,الأحياء,علم الاجتماع,التربية الفنية / الموسيقية,التربية البدنية / المكتبة,التربية البدنية / النشاط الحر'.split(',');
+const PLAN={'ب1 ب2':'0:2 1:2 2:6 4:3 5:1 6:5 11:1 12:2 13:1','ب3':'0:2 1:2 2:6 4:3 5:1 6:5 7:2 11:1 12:2 13:1','ب4 ب5':'0:2 1:2 2:4 3:2 4:3 5:1 6:5 7:3 8:1 9:1 10:1 11:1 12:1 13:1','ب6':'0:2 1:2 2:4 3:2 4:4 5:2 6:5 7:3 8:1 9:1 10:1 11:1 12:1 13:1','ع1 ع2':'0:2 1:2 2:3 3:2 4:4 5:2 6:5 7:4 8:2 9:2 10:1 11:1 12:1 13:1','ع3':'0:2 1:2 2:3 3:2 4:4 5:2 6:5 7:5 8:2 9:2 10:1 20:1 21:1','ث1':'0:2 1:2 2:4 4:4 14:2 6:5 16:3 17:3 18:3 8:2 9:2 19:1 10:1 22:1','ث2':'0:2 1:2 2:4 4:4 14:2 6:4 15:2 16:5 17:4 18:3 10:1 12:1','ث3':'0:2 1:2 2:4 4:4 14:2 6:5 15:2 16:5 17:4 18:4 10:1'};
+const NOEX=[11,12,13,20,21,22].map(i=>SUBS[i]);
+const official=k=>PLAN[Object.keys(PLAN).find(p=>p.split(' ').includes(k))].split(' ').map(x=>{const[i,n]=x.split(':');return{k,sub:SUBS[i],n:+n,x:NOEX.includes(SUBS[i])?1:0}});
+const KEYS=Object.keys(PLAN).flatMap(p=>p.split(' '));
+function applyPlan(k){if(!confirm(k?'استبدال نصاب هذا الصف بالخطة الرسمية؟':'استبدال نصاب كل الصفوف بالخطة الرسمية؟'))return;D.loads=[...D.loads.filter(l=>k&&l.k!=k),...(k?[k]:KEYS).flatMap(official)];go()}
+function setN(i,v){D.loads[i].n=Math.max(0,Math.round(+v)||0);go()}
+function addL(){const sub=V('lsub'),n=+V('ln');if(!sub||!(n>0))return;if(D.loads.some(l=>l.k==D.lv&&l.sub==sub))return alert('المادة موجودة، عدّل عدد حصصها');D.loads.push({k:D.lv,sub,n:Math.round(n),x:0});go()}
+function loadsView(){
+ const rows=D.loads.map((l,i)=>[l,i]).filter(([l])=>l.k==D.lv),sum=rows.reduce((a,[l])=>a+l.n,0),cap=5*L().length;
+ return `<div class="row">الصف<select onchange="D.lv=this.value;go()">${sel(KEYS.map(k=>[k,gname(k)]),D.lv)}</select><button onclick="applyPlan(D.lv)">استرجاع الخطة الرسمية للصف</button><button onclick="applyPlan()">تطبيقها على كل الصفوف</button></div><p><b>المجموع: <bdi>${sum}</bdi> حصة أسبوعياً</b>${sum>cap?` ⚠️ يتجاوز المتاح (<bdi>${cap}</bdi>). أضف حصة في الإعدادات.`:''}</p>`+(rows.length?table(['المادة','الحصص','يمتحن فيها',''],rows.map(([l,i])=>[esc(l.sub),`<input type="number" dir="ltr" min="0" style="width:70px" value="${l.n}" onchange="setN(${i},this.value)">`,`<input type="checkbox" ${l.x?'':'checked'} onchange="D.loads[${i}].x=this.checked?0:1;go()">`,del('loads',i)])):`<div class="empty"><b>لا توجد مواد لهذا الصف</b>استرجع الخطة الرسمية أو أضف مادة من الأسفل.</div>`)+`<div class="row"><input id="lsub" placeholder="مادة إضافية"><input id="ln" type="number" dir="ltr" placeholder="الحصص"><button onclick="addL()">إضافة</button></div><small>الخطة الرسمية للعام <bdi>2026-2027</bdi>. القسم الأدبي غير مدرج.</small>`
+}
+const allSubs=()=>[...new Set(D.loads.map(l=>l.sub))];
+const subSel=(id,v=[])=>`<select id="${id}" multiple size="6">${allSubs().map(s=>`<option ${v.includes(s)?'selected':''}>${esc(s)}</option>`).join('')}</select>`;
+const picked=id=>[...$(id).selectedOptions].map(o=>o.value);
+function teacherInfo(name){
+ const rows=[],by=new Map();
+ for(const c of sorted()){
+  const id=cid(c),g=D.tt[id]||{};
+  for(const k in g){
+   const x=g[k];if(!x||x[1]!==name)continue;
+   const [d,sid]=k.split('-'),slot=D.slots.find(s=>String(s.id)===String(sid));
+   if(!slot||slot.br)continue;
+   rows.push({id,c,day:+d,slot,sub:x[0],pinned:!!x[2]});
+   if(!by.has(id))by.set(id,{id,c,subs:new Set(),n:0,pinned:0});
+   const o=by.get(id);o.subs.add(x[0]);o.n++;if(x[2])o.pinned++;
+  }
+ }
+ const classes=[...by.values()].map(o=>({id:o.id,c:o.c,name:cname(o.c),grade:gname(gk(o.c)),subs:[...o.subs],sub:[...o.subs].join('، '),n:o.n,pinned:o.pinned}));
+ return {t:D.teachers.find(x=>x.name===name)||null,rows,classes,weekly:rows.length,subjects:[...new Set(rows.map(r=>r.sub))],days:[...new Set(rows.map(r=>r.day))].sort((a,b)=>a-b)};
+}
+function subjPicker(id,selected=[]){
+ const all=[...new Set([...allSubs(),...selected])],sel=new Set(selected);
+ return `<div class="tpick" id="${id}"><div class="tpick-bar"><input type="search" id="${id}_q" placeholder="ابحث عن مادة..." oninput="filterSubs('${id}')"><span class="tcount" id="${id}_c"></span></div><div class="tlist" id="${id}_l">${all.length?all.map(s=>`<label class="tchk" data-name="${esc(s)}"><input type="checkbox" value="${esc(s)}" ${sel.has(s)?'checked':''} onchange="countSubs('${id}')"><span>${esc(s)}</span></label>`).join(''):'<div class="tempty">أضف المواد من تبويب «المواد والنصاب» أولاً.</div>'}</div><div class="tpick-foot"><button type="button" class="o" onclick="pickAll('${id}',1)">تحديد الكل</button><button type="button" class="o" onclick="pickAll('${id}',0)">مسح التحديد</button></div></div>`;
+}
+function filterSubs(id){const q=($(id+'_q')?.value||'').trim().toLowerCase();document.querySelectorAll('#'+id+'_l .tchk').forEach(l=>{l.hidden=!!q&&!l.dataset.name.toLowerCase().includes(q)})}
+function pickAll(id,on){document.querySelectorAll('#'+id+'_l .tchk').forEach(l=>{if(!l.hidden)l.querySelector('input').checked=!!on});countSubs(id)}
+function pickedSubs(id){return [...document.querySelectorAll('#'+id+'_l .tchk input:checked')].map(x=>x.value)}
+function countSubs(id){const c=$(id+'_c');if(c)c.textContent=pickedSubs(id).length+' مادة مختارة'}
+const tDialog=h=>{$('dlg').innerHTML=h;$('dlg').classList.add('wide');$('dlg').showModal()};
+function addT(){openTeacherForm(-1)}
+function editT(i){openTeacherForm(i)}
+function openTeacherForm(i){
+ const t=i>=0?D.teachers[i]:null;
+ const p=t?.personal||{},q=t?.qual||{},pay=t?.pay||{};
+ const stageOpts=['ب','ث'].map(s=>`<label class="chk"><input type="checkbox" value="${s}" ${ (t?.stages||[]).includes(s)?'checked':''}> ${s==='ب'?'الأساسي':'الثانوي'}</label>`).join('');
+ const classOpts=D.classes.map(c=>`<option value="${cid(c)}" ${(t?.classIds||[]).includes(cid(c))?'selected':''}>${esc(cname(c))}</option>`).join('');
+ tDialog(`<div class="tform"><div class="thead"><div><h3>${t?'تعديل بيانات المعلم':'إضافة معلم جديد'}</h3><p class="mt">أدخل البيانات الشخصية والوظيفية والمالية للمعلم.</p></div></div>
+ <div class="tgrid2">
+ <div class="tcol">
+ <h4>البيانات الشخصية</h4>
+ <label>اسم المعلم <span class="req">*</span></label><input id="tn" value="${esc(t?.name||'')}" placeholder="أحمد محمد" autocomplete="off">
+ <label>الرقم الوظيفي</label><input id="tid" value="${esc(t?.id||'')}" placeholder="تلقائي" readonly>
+ <label>الجنس</label><select id="tgender"><option value="" ${!p.gender?'selected':''}>—</option><option value="ذكر" ${p.gender==='ذكر'?'selected':''}>ذكر</option><option value="أنثى" ${p.gender==='أنثى'?'selected':''}>أنثى</option></select>
+ <label>تاريخ الميلاد</label><input id="tbirth" type="date" value="${esc(p.birth||'')}">
+ <label>الرقم الوطني</label><input id="tnat" value="${esc(p.nationalId||'')}">
+ <label>الهاتف</label><input id="tphone" value="${esc(p.phone||'')}">
+ <label>البريد الإلكتروني</label><input id="temail" type="email" value="${esc(p.email||'')}">
+ <label>العنوان</label><input id="taddr" value="${esc(p.address||'')}">
+ <h4>المؤهل والخبرة</h4>
+ <label>المؤهل العلمي</label><input id="tdeg" value="${esc(q.degree||'')}">
+ <label>التخصص</label><input id="tspec" value="${esc(q.specialization||'')}">
+ <label>الجامعة/المؤسسة</label><input id="tuni" value="${esc(q.university||'')}">
+ <label>سنة التخرج</label><input id="tgrad" type="number" value="${esc(q.gradYear||'')}">
+ <label>سنوات الخبرة</label><input id="texp" type="number" value="${esc(q.experience||'')}">
+ </div>
+ <div class="tcol">
+ <h4>البيانات الوظيفية</h4>
+ <label>تاريخ التعيين</label><input id="thire" type="date" value="${esc(t?.hireDate||'')}">
+ <label>نوع العقد</label><select id="tcontract">${[['permanent','دائم'],['contract','عقد محدد'],['parttime','دوام جزئي'],['hourly','بالساعة']].map(([v,tx])=>`<option value="${v}" ${t?.contractType===v?'selected':''}>${tx}</option>`).join('')}</select>
+ <label>انتهاء العقد</label><input id="tcontractend" type="date" value="${esc(t?.contractEnd||'')}">
+ <label>الحالة</label><select id="tstatus">${[['active','نشط'],['leave','في إجازة'],['suspended','موقوف']].map(([v,tx])=>`<option value="${v}" ${t?.status===v?'selected':''}>${tx}</option>`).join('')}</select>
+ <label>المراحل</label><div class="row">${stageOpts}</div>
+ <label>الفصول/الشعب</label><select id="tclasses" multiple size="4">${classOpts}</select>
+ <label>النصاب الأقصى (حصة/أسبوع)</label><div class="tunit"><input id="tmx" type="number" dir="ltr" min="1" max="60" value="${t?.max||24}"><span>حصة</span></div>
+ <label>ملاحظات</label><textarea id="tnote" rows="3">${esc(t?.note||'')}</textarea>
+ <h4>المواد التي يدرّسها <span class="req">*</span></h4>${subjPicker('tp',t?t.subs:[])}
+ </div>
+ </div>
+ <h4>نظام الأجر</h4>
+ <div class="row">
+ <label>نوع الأجر <select id="tpaytype">${[['monthly','راتب شهري'],['hourly','أجر بالساعة'],['perlesson','أجر بالحصة'],['mixed','مختلط']].map(([v,tx])=>`<option value="${v}" ${pay.type===v?'selected':''}>${tx}</option>`).join('')}</select></label>
+ <label>القيمة <input id="tpayvalue" type="number" dir="ltr" value="${pay.value||0}"></label>
+ <label>علاوات/بدلات <input id="tpayallow" type="number" dir="ltr" value="${pay.allowances||0}"></label>
+ <label>استقطاعات <input id="tpayded" type="number" dir="ltr" value="${pay.deductions||0}"></label>
+ <label>سلف <input id="tpayadv" type="number" dir="ltr" value="${pay.advances||0}"></label>
+ </div>
+ <h4>الصورة والمستندات</h4>
+ <div class="row">
+ <label>صورة شخصية <input type="file" accept="image/*" id="tphoto" onchange="previewPhoto(this)"></label>
+ ${t?.photo?`<img src="${t.photo}" style="height:60px;border-radius:8px">`:''}
+ <label>مرفقات <input type="file" multiple id="tdocs" onchange="readDocs(this)"></label>
+ </div>
+ <div id="tdocslist">${(t?.docs||[]).map((d,idx)=>`<small>${esc(d.name)}</small>`).join(' ')}</div>
+ <div class="tacts"><button type="button" onclick="saveTeacher(${i})">${t?'حفظ التعديلات':'إضافة المعلم'}</button><button type="button" class="o" onclick="$('dlg').close()">إلغاء</button></div></div>`);
+ countSubs('tp');
+ const n=$('tn');if(n)setTimeout(()=>n.focus(),60);
+}
+function previewPhoto(inp){const f=inp.files&&inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{window._photoData=r.result};r.readAsDataURL(f)}
+function readDocs(inp){window._docsData=[];const files=inp.files||[];let done=0;if(!files.length)return;for(const f of files){const r=new FileReader();r.onload=()=>{window._docsData.push({name:f.name,data:r.result});done++;if(done===files.length){const el=$('tdocslist');if(el)el.innerHTML=window._docsData.map(d=>`<small>${esc(d.name)}</small>`).join(' ')}};r.readAsDataURL(f)}}
+function saveTeacher(i){
+ const nameV=($('tn')?.value||'').trim(),subs=pickedSubs('tp'),max=Math.max(1,Math.min(60,Math.round(+$('tmx').value)||24)),note=($('tnote')?.value||'').trim();
+ if(nameV.length<2)return alert('أدخل اسم المعلم (حرفان على الأقل)');
+ if(!subs.length)return alert('اختر مادة واحدة على الأقل');
+ if(D.teachers.some((t,ix)=>ix!==i&&t.name.trim()===nameV))return alert('يوجد معلم آخر بهذا الاسم');
+ const personal={gender:$('tgender')?.value||'',birth:$('tbirth')?.value||'',nationalId:$('tnat')?.value||'',phone:$('tphone')?.value||'',email:$('temail')?.value||'',address:$('taddr')?.value||''};
+ const qual={degree:$('tdeg')?.value||'',specialization:$('tspec')?.value||'',university:$('tuni')?.value||'',gradYear:$('tgrad')?.value||'',experience:$('texp')?.value||''};
+ const stages=[...document.querySelectorAll('#dlg input[type=checkbox]:checked')].map(x=>x.value).filter(v=>v==='ب'||v==='ث');
+ const classIds=[...($('tclasses')?.selectedOptions||[])].map(o=>o.value);
+ const hireDate=$('thire')?.value||'',contractType=$('tcontract')?.value||'permanent',contractEnd=$('tcontractend')?.value||'',status=$('tstatus')?.value||'active';
+ const pay={type:$('tpaytype')?.value||'monthly',value:+($('tpayvalue')?.value||0),allowances:+($('tpayallow')?.value||0),deductions:+($('tpayded')?.value||0),advances:+($('tpayadv')?.value||0)};
+ const photo=window._photoData|| (i>=0?D.teachers[i].photo:'') || '';
+ const docs= (window._docsData&&window._docsData.length)?window._docsData : (i>=0?D.teachers[i].docs:[]) ;
+ if(i>=0){
+  const t=D.teachers[i],old=t.name;
+  if(old!==nameV)for(const id in D.tt)for(const k in D.tt[id]){const x=D.tt[id][k];if(x&&x[1]===old)x[1]=nameV}
+  Object.assign(t,{name:nameV,subs,max,note,status,personal,qual,stages,classIds,hireDate,contractType,contractEnd,photo,docs,pay});
+ }else{
+  const id='EMP-'+String(++D.teacherSeq).padStart(4,'0');
+  D.teachers.push({name:nameV,subs,max,note,status,personal,qual,stages,classIds,hireDate,contractType,contractEnd,photo,docs,pay,id,attendance:[],leaves:[]});
+ }
+ window._photoData=null;window._docsData=null;
+ auditLog('teacher.save',nameV);
+ done();
+}
+function viewTeacher(i){
+ const t=D.teachers[i];if(!t)return;
+ const info=teacherInfo(t.name),map={};info.rows.forEach(r=>map[r.day+'|'+r.slot.id]=r);
+ const rows=DAYS.map((day,d)=>`<tr><th>${day}</th>${D.slots.map(s=>{if(s.br)return '<td class="brk">—</td>';const r=map[d+'|'+s.id];return `<td>${r?`<b>${esc(r.sub)}</b><small>${bdi(cname(r.c))}</small>`:''}</td>`}).join('')}</tr>`).join('');
+ const clsRows=info.classes.map(c=>`<tr><td>${bdi(c.name)}</td><td>${esc(c.grade)}</td><td>${esc(c.sub)}</td><td><bdi>${c.n}</bdi></td></tr>`).join('');
+ tDialog(`<div class="tview"><div class="thead"><div><h3>${esc(t.name)}</h3><p class="mt">${t.note?esc(t.note):'جدول الحصص الأسبوعي'}</p></div><div class="tstat"><span><b>${info.weekly}</b> ${hoursWord(info.weekly)}</span><span><b>${info.classes.length}</b> فصل/شعبة</span><span><b>${info.subjects.length}</b> مادة</span></div></div><div class="tscroll"><table class="tvt"><thead><tr><th>اليوم</th>${D.slots.map(s=>s.br?'<th class="brk">استراحة</th>':`<th>${esc(s.n)}<small><bdi>${esc(s.a)} - ${esc(s.b)}</bdi></small></th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>${info.classes.length?`<h4>الفصول والشعب التي يدرسها</h4><div class="scroll"><table class="tct"><thead><tr><th>الفصل/الشعبة</th><th>الصف</th><th>المادة</th><th>الحصص</th></tr></thead><tbody>${clsRows}</tbody></table></div>`:'<p class="mt">لم تُسند له حصص بعد.</p>'}<div class="tacts"><button onclick="printTeacher(${i})">طباعة جدول المعلم</button><button class="o" onclick="editT(${i})">تعديل البيانات</button><button class="o" onclick="$('dlg').close()">إغلاق</button></div></div>`);
+}
+function delT(i){
+ const t=D.teachers[i];if(!t)return;
+ if(!confirm(`حذف المعلم «${t.name}»؟ ستُفرَّغ الحصص المسندة إليه في الجدول.`))return;
+ for(const id in D.tt)for(const k in D.tt[id]){const x=D.tt[id][k];if(x&&x[1]===t.name)delete D.tt[id][k]}
+ D.teachers.splice(i,1);go();
+}
+function printTeacher(i){
+ const t=D.teachers[i];if(!t)return;
+ if($('dlg').open)$('dlg').close();
+ Object.assign(D.printOpts,{paper:'A4',orient:'landscape',times:1,notes:1,sigs:1,date:1,pageNo:1,mark:1});save();
+ openPrint({kind:'teacher',name:t.name});
+}
+const hoursWord=n=>(n>=3&&n<=10)?'حصص':'حصة';
+function pTeacherSummary(info){
+ return `<div class="psum"><div><span>المعلم</span><b>${esc(info.t?.name||'')}</b></div><div><span>الحصص الأسبوعية</span><b><bdi>${info.weekly}${info.t?.max?` من ${info.t.max}`:''}</bdi></b></div><div><span>الفصول والشعب</span><b>${info.classes.length}</b></div><div><span>المواد</span><b>${info.subjects.length?esc(info.subjects.join('، ')):'—'}</b></div><div><span>أيام الدوام</span><b>${info.days.length?info.days.map(d=>DAYS[d]).join('، '):'—'}</b></div></div>`;
+}
+function pTeacherGrid(info,o){
+ const map={};info.rows.forEach(r=>map[r.day+'|'+r.slot.id]=r);
+ return `<table class="pt tpt"><colgroup><col class="cdcol">${D.slots.map(s=>`<col class="${s.br?'cbr':''}">`).join('')}</colgroup><thead><tr><th class="pday">اليوم</th>${D.slots.map(s=>s.br?'<th class="brk"><span>استراحة</span></th>':`<th class="ples">${esc(s.n)}${o.times?`<br><bdi class="ptime">${esc(s.a)} - ${esc(s.b)}</bdi>`:''}</th>`).join('')}</tr></thead><tbody>${DAYS.map((day,d)=>`<tr><th class="pday">${day}</th>${D.slots.map(s=>{if(s.br)return '<td class="brk"></td>';const r=map[d+'|'+s.id];return `<td class="ples">${r?`<div class="psub">${esc(r.sub)}</div><div class="ptch">${bdi(cname(r.c))}${r.pinned?' •':''}</div>`:''}</td>`}).join('')}</tr>`).join('')}</tbody></table>`;
+}
+function pTeacherClasses(info){
+ if(!info.classes.length)return '';
+ return `<div class="tclasses"><div class="nlab">الفصول والشعب التي يدرسها</div><table class="pt tct"><thead><tr><th>الفصل / الشعبة</th><th>الصف</th><th>المادة</th><th>الحصص الأسبوعية</th></tr></thead><tbody>${info.classes.map(c=>`<tr><td>${bdi(c.name)}</td><td><bdi>${esc(c.grade)}</bdi></td><td>${esc(c.sub)}</td><td>${c.n}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function pTeacherNotes(t){
+ return `<div class="notesbox"><div class="nlab">ملاحظات المعلم</div><div class="notes" contenteditable="true" role="textbox" aria-multiline="true" data-nstage="t:${esc(t.name)}" data-ph="اكتب ملاحظات المعلم هنا...">${noteHtml(t.note||'')}</div></div>`;
+}
+
+const loadBar=t=>{const u=Object.values(D.tt).reduce((a,g)=>a+Object.values(g).filter(x=>x[1]==t.name).length,0);return `<div class="bar"><i style="width:${Math.min(100,u/t.max*100)}%"></i></div><small>${u} من ${t.max}</small>`};
+function tvView(){
+ const cs=sorted();if(!cs.length)return '<div class="hd"><h1>الجدول الدراسي</h1></div>'+tvEmpty('لا توجد فصول بعد','أضف الفصول أولاً لتوليد الجدول الدراسي.','إضافة فصول','الفصول');
+ const c=cs.find(x=>cid(x)==D.cv)||cs[0];D.cv=cid(c);
+ return `<div class="hd"><h1>الجدول الدراسي</h1><div class="row"><button onclick="build()">توليد الجدول</button><button class="o" onclick="pA3()">طباعة <bdi>A3</bdi></button><button class="o" onclick="pA4(x=>cid(x)=='${cid(c)}')">طباعة الفصل <bdi>A4</bdi></button><button class="o" onclick="pA4(()=>1)">كل الفصول <bdi>A4</bdi></button><select id="ps">${stages()}</select><button class="o" onclick="pA4(x=>x.s==V('ps'))">طباعة المرحلة <bdi>A4</bdi></button></div></div>`
+ +(D.miss?.length?`<div class="cd wn">⚠️ ${D.miss.map(esc).join('<br>⚠️ ')}</div>`:'')
+ +`<div class="tabs">${cs.map(x=>`<button class="${cid(x)==D.cv?'on':''}" onclick="D.cv='${cid(x)}';go()">${bdi(cname(x))}</button>`).join('')}</div><div class="cd"><h3>الفصل ${bdi(cname(c))}</h3>${grid(c,1)}</div><small>الحصص المثبتة 📌 لا تتغير عند إعادة التوليد. اضغط أي خانة لعرض الخيارات.</small>`}
+function dash(){
+ const cs=sorted(),cells=cs.reduce((a,c)=>a+Object.keys(D.tt[cid(c)]||{}).length,0),need=D.loads.reduce((a,l)=>a+cs.filter(c=>gk(c)==l.k).length*l.n,0),pct=need?Math.min(100,Math.round(cells/need*100)):0,miss=D.miss?.length||0;
+ const st=(a,b)=>`<div class="cd"><div class="mt">${a}</div><div class="n">${b}</div></div>`,sp=(a,ok,t)=>`<tr><td>${a}</td><td class="${ok?'ok':'mt'}">${t}</td></tr>`;
+ return `<h1>لوحة التحكم</h1><div class="g4">${st('المعلمون',D.teachers.length)}${st('الفصول',cs.length)}${st('الحصص الموزعة',pct+'%')}${st('التنبيهات',miss)}</div>
+<div class="g2"><div class="cd"><h3>خطوات الإعداد</h3><table>${sp('بيانات المدرسة',D.school&&D.school!='اسم المدرسة','مكتمل')}${sp('الفصول والخطة الرسمية',cs.length&&D.loads.length,'مكتمل')}${sp('المعلمون ومواد تدريسهم',D.teachers.length,'مكتمل')}${sp('الجدول الدراسي',pct>=100,pct>=100?'مكتمل':pct?pct+'%':'لم يبدأ')}${sp('جدول الامتحانات',Object.keys(D.exams).length,Object.keys(D.exams).length?'مكتمل':'لم يبدأ')}</table></div>
+<div class="cd"><h3>إجراءات سريعة</h3><div style="display:flex;flex-direction:column;gap:10px"><button onclick="build()">توليد الجدول الدراسي</button><button class="o" onclick="pA3()">طباعة جداول <bdi>A3</bdi></button><button class="o" onclick="go('الامتحانات')">إنشاء جدول الامتحانات</button><button class="o" onclick="backup()">تنزيل نسخة احتياطية</button></div><p class="mt">آخر نسخة تلقائية: ${snaps()[0]?.day?`<bdi>${esc(snaps()[0].day)}</bdi>`:'لا يوجد'}</p></div></div>
+<div class="cd"><h3>تنبيهات</h3>${miss?D.miss.map(esc).join('<br>'):'<div class="empty"><b>لا توجد تنبيهات</b>كل الحصص موزعة بدون تعارضات.</div>'}</div>`}
+const L=()=>D.slots.filter(x=>!x.br),iso=d=>d.toISOString().slice(0,10);
+const fmtD=x=>new Date(x+'T12:00').toLocaleDateString('ar-LY-u-nu-latn',{weekday:'long',day:'numeric',month:'numeric'});
+function dates(a,b){const r=[];if(a&&b)for(let d=new Date(a+'T12:00');iso(d)<=b&&r.length<250;d.setDate(d.getDate()+1))if(d.getDay()<5)r.push(iso(d));return r}
+function retime(){const[h,m]=D.auto.start.split(':').map(Number),f=x=>String((x/60|0)%24).padStart(2,'0')+':'+String(x%60).padStart(2,'0');let t=h*60+m;for(const s of D.slots){const d=s.br?D.auto.brk:D.auto.len;s.a=f(t);s.b=f(t+d);t+=d}}
+function autoTerm(){const d=new Date(),y=d.getFullYear(),m=d.getMonth()+1;return m>=8?{a:y+'-09-01',b:(y+1)+'-01-15'}:{a:y+'-02-01',b:y+'-06-15'}}
+function setAuto(f,v){if(!v||(f!='start'&&!(+v>0)))return go();D.auto[f]=f=='start'?v:+v;retime();go()}
+function restoreSnap(i){if(!confirm('استرجاع هذه النسخة بدل البيانات الحالية؟'))return;Q.then(()=>{vaultSet(JSON.parse(snapGet())[i].d);location.reload()})}
+const snaps=()=>{try{return JSON.parse(snapGet()||'[]')}catch(e){return[]}};
+function migrate(){
+ D.lv??='ب1';if(!D.plan){if(!D.loads.length)D.loads=KEYS.flatMap(official);D.plan=1}
+ D.term??={a:'',b:''};D.exams??={};D.ex??={};D.ex.s??='ث';
+ D.auto??={start:'08:00',len:40,brk:15};delete D.logo;
+ D.printOpts??={};const oldPO=D.printOpts.v!==2;for(const k in PO_DEF)if(D.printOpts[k]==null)D.printOpts[k]=PO_DEF[k];if(oldPO)Object.assign(D.printOpts,{notes:0,sigs:0,date:0,pageNo:0,mark:0,legend:0,v:2});
+ D.printNotes??={};for(const k of ['default','ب','ع','ث'])if(D.printNotes[k]==null)D.printNotes[k]='';
+ D.examNotes??='';
+ D.teacherSeq??=0;D.audit??=[];D.role??='director';D.leaveTypes??=['سنوية','مرضية','عرضية','بدون راتب'];
+ for(const t of (D.teachers||[])){t.id??=('EMP-'+String(++D.teacherSeq).padStart(4,'0'));t.status??='active';t.personal??={phone:'',email:'',address:'',birth:'',nationalId:'',gender:''};t.qual??={degree:'',specialization:'',university:'',gradYear:'',experience:''};t.stages??=[];t.classIds??=[];t.hireDate??='';t.contractType??='permanent';t.contractEnd??='';t.photo??='';t.docs??=[];t.pay??={type:'monthly',value:0,allowances:0,deductions:0,advances:0};t.attendance??=[];t.leaves??=[]}
+ if(!D.slots){D.slots=Array.from({length:+D.per||7},(_,i)=>({id:i+1,n:'الحصة '+(i+1)}));D.slots.splice(3,0,{id:99,n:'استراحة',br:1});retime()}
+ if(!D.term.a&&!D.term.b)D.term=autoTerm();
+ for(const k in D.tt)if(Array.isArray(D.tt[k])){const o={};D.tt[k].forEach((r,d)=>r.forEach((x,p)=>{if(x&&D.slots[p])o[d+'-'+D.slots[p].id]=x}));D.tt[k]=o}
+}
+function build(){
+ let best;
+ for(let r=0;r<150;r++){
+  const tt={},busy={},used={},miss=[],jobs=[];
+  sorted().forEach(c=>{const g=tt[cid(c)]={};for(const[k,x]of Object.entries(D.tt[cid(c)]||{}))if(x[2]){g[k]=x;busy[x[1]+k]=1;used[x[1]]=(used[x[1]]||0)+1}D.loads.filter(l=>l.k==gk(c)).forEach(l=>jobs.push({c,l}))});
+  jobs.sort((a,b)=>b.l.n-a.l.n||Math.random()-.5);
+  for(const{c,l}of jobs){
+   const g=tt[cid(c)],fix=Object.values(g).filter(x=>x[0]==l.sub),need=l.n-fix.length;if(need<=0)continue;
+   const t=fix[0]?D.teachers.find(t=>t.name==fix[0][1]):D.teachers.filter(t=>t.subs.includes(l.sub)&&(used[t.name]||0)+need<=t.max).sort((a,b)=>(used[a.name]||0)-(used[b.name]||0)||Math.random()-.5)[0];
+   if(!t){miss.push(`${cname(c)}: لا يوجد معلم متاح لمادة ${l.sub}`);continue}
+   for(let i=0;i<need;i++){
+    const free=[];DAYS.forEach((_,d)=>L().forEach((s,p)=>{const k=d+'-'+s.id;if(!g[k]&&!busy[t.name+k])free.push([k,Object.entries(g).filter(([q,y])=>q[0]==d&&y[0]==l.sub).length*100+p+Math.random()*3])}));
+    if(!free.length||(used[t.name]||0)>=t.max){miss.push(`${cname(c)}: تعذر وضع حصة ${l.sub}`);continue}
+    const k=free.sort((a,b)=>a[1]-b[1])[0][0];g[k]=[l.sub,t.name];busy[t.name+k]=1;used[t.name]=(used[t.name]||0)+1}
+  }
+  if(!best||miss.length<best.miss.length)best={tt,miss};if(!miss.length)break
+ }
+ D.tt=best.tt;D.miss=best.miss;go();notifScan(true);if(!best.miss.length)notifEmit({key:'build-ok:'+new Date().toISOString().slice(0,10),level:'info',cat:'schedule',title:'تم توليد الجدول الدراسي',body:'تم توزيع جميع الحصص بدون تعارضات.'})
+}
+const grid=(c,edit)=>{const li={};let n=0;D.slots.forEach(s=>{if(!s.br)li[s.id]=n++});return table(['اليوم',...D.slots.map(s=>`${esc(s.n)}<br><small><bdi>${esc(s.a)} - ${esc(s.b)}</bdi></small>`)],DAYS.map((day,d)=>[day,...D.slots.map(s=>{if(s.br)return '—';const k=d+'-'+s.id,x=D.tt[cid(c)]?.[k],h=x?`<b>${esc(x[0])}</b><br><small>${esc(x[1])}</small>`:'';return edit?`<button class="k" data-r="${d}" data-c="${li[s.id]}" onclick="cell('${cid(c)}','${k}',event)" aria-haspopup="menu">${h?(x[2]?'📌 ':'')+h:'+'}</button>`:h})]))};
+const modal=h=>{$('dlg').classList.remove('wide');$('dlg').innerHTML=h+'<div class="row"><button onclick="$(\'dlg\').close()">إغلاق</button></div>';$('dlg').showModal()};
+const done=()=>{closePop();if($('dlg').open)$('dlg').close();go()};
+const clash=(t,k,id)=>sorted().find(c=>cid(c)!=id&&D.tt[cid(c)]?.[k]?.[1]==t);
+const sel=(a,v)=>a.map(([x,t])=>`<option value="${esc(x)}" ${x==v?'selected':''}>${esc(t)}</option>`).join('');
+let POP=null,CUR=null;
+function closePop(){if(!POP)return;POP.remove();POP=null;CUR=null;document.removeEventListener('pointerdown',outPop,true);document.removeEventListener('keydown',escPop)}
+function outPop(e){if(POP&&!POP.contains(e.target))closePop()}
+function escPop(e){if(e.key==='Escape'){e.preventDefault();const a=CUR?.anchor;closePop();if(a&&document.contains(a))a.focus();return}}
+function cell(id,k,ev){
+ ev&&ev.stopPropagation();
+ const anchor=ev?.currentTarget;
+ if(POP&&CUR&&CUR.id==id&&CUR.k==k){closePop();return}
+ closePop();
+ CUR={id,k,anchor};
+ renderPop();
+}
+function renderPop(panel){
+ const{id,k,anchor}=CUR,c=D.classes.find(c=>cid(c)==id),x=D.tt[id]?.[k],[d,s]=k.split('-'),slot=D.slots.find(p=>p.id==s);
+ const g=gk(c);let subs=D.loads.filter(l=>l.k==g).map(l=>[l.sub,l.sub]);if(x&&!subs.some(q=>q[0]==x[0]))subs.unshift([x[0],x[0]]);
+ const moves=DAYS.flatMap((n,i)=>L().map(p=>[i+'-'+p.id,n+'، '+p.n])).filter(m=>m[0]!=k),days=dates(D.term.a,D.term.b).filter(y=>new Date(y+'T12:00').getDay()==d);
+ const title=`${bdi(cname(c))}: ${DAYS[d]}، ${slot?esc(slot.n):''}`;
+ let body='';
+ if(panel=='assign')body=`<label for="xs">المادة</label><select id="xs">${sel(subs,x?.[0])}</select><label for="xt">المعلم</label><select id="xt">${sel(D.teachers.map(t=>[t.name,t.name]),x?.[1])}</select><label class="chk"><input type="checkbox" id="xp" ${x?.[2]?'checked':''}> تثبيت الحصة</label><div class="acts"><button onclick="setCell('${id}','${k}')">حفظ الحصة</button><button class="o" onclick="renderPop()">رجوع</button></div>`;
+ else if(panel=='move')body=`<label for="xm">النقل إلى</label><select id="xm">${sel(moves)}</select><div class="acts"><button onclick="moveCell('${id}','${k}')">نقل أو تبديل</button><button class="o" onclick="renderPop()">رجوع</button></div>`;
+ else if(panel=='exam')body=days.length?`<label for="xd">تاريخ الامتحان — ${esc(x[0])}</label><select id="xd">${sel(days.map(y=>[y,fmtD(y)]))}</select><label for="xh">الوقت</label><input id="xh" type="time" dir="ltr" value="09:00"><div class="acts"><button onclick="setExam('${g}',V('xd'),D.tt['${id}']['${k}'][0],V('xh'))">إسناد</button><button class="o" onclick="renderPop()">رجوع</button></div>`:`<p class="mt">حدد بداية ونهاية الفصل الدراسي في الإعدادات.</p><div class="acts"><button class="o" onclick="renderPop()">رجوع</button></div>`;
+ else body=`<button class="mi hi" role="menuitem" onclick="renderPop('assign')">إسناد حصة ومعلم</button><button class="mi" role="menuitem" ${x?'':'disabled'} onclick="renderPop('move')">نقل أو تبديل</button><button class="mi" role="menuitem" ${x?'':'disabled'} onclick="D.tt['${id}']['${k}'][2]=D.tt['${id}']['${k}'][2]?0:1;done()">${x?.[2]?'إلغاء التثبيت':'تثبيت الحصة'}</button><button class="mi" role="menuitem" ${x?'':'disabled'} onclick="renderPop('exam')">إسناد امتحان</button><button class="mi" role="menuitem" ${x?'':'disabled'} onclick="delete D.tt['${id}']['${k}'];done()">تفريغ الخانة</button>`;
+ let p=POP;
+ if(!p){p=document.createElement('div');p.className='pop';p.setAttribute('role','menu');p.setAttribute('aria-label','خيارات الخانة');document.body.appendChild(p);POP=p;
+  document.addEventListener('pointerdown',outPop,true);document.addEventListener('keydown',escPop);}
+ p.innerHTML=`<div class="ttl">${title}</div>${body}`;
+ if(!panel){
+  if(innerWidth<800){p.classList.add('sheet');p.style.insetInlineStart='';p.style.insetInlineEnd='';p.style.top=''}
+  else{p.classList.remove('sheet');const r=anchor?.getBoundingClientRect(),w=p.offsetWidth,h=p.offsetHeight,vw=document.documentElement.clientWidth,vh=document.documentElement.clientHeight,rtl=getComputedStyle(document.documentElement).direction==='rtl';let start=r?(rtl?vw-r.right:r.left):8;start=Math.max(8,Math.min(start,vw-w-8));let top=r?r.bottom+6:8;if(top+h>vh-8)top=Math.max(8,r?r.top-h-6:8);p.style.insetInlineEnd='';p.style.insetInlineStart=start+'px';p.style.top=top+'px'}
+ }
+ const f=p.querySelector(panel?'select,input,button':'button');f&&f.focus({preventScroll:true});
+}
+function setCell(id,k){const s=V('xs'),t=V('xt');if(!s||!t)return alert('أضف المادة والمعلم أولاً');const o=clash(t,k,id);if(o)return alert(`المعلم لديه حصة في هذا الوقت مع ${cname(o)}`);(D.tt[id]??={})[k]=[s,t,$('xp').checked?1:0];done()}
+function moveCell(id,k){const g=D.tt[id],to=V('xm'),a=g[k],b=g[to];if(clash(a[1],to,id)||(b&&clash(b[1],k,id)))return alert('تعارض: المعلم مشغول في الوقت الجديد');g[to]=a;if(b)g[k]=b;else delete g[k];done()}
+function setExam(g,day,sub,time){if(!sub)return alert('أضف مواد لهذا الصف أولاً');for(const k in D.exams)if(k.startsWith(g+'|')&&D.exams[k].sub==sub)delete D.exams[k];D.exams[g+'|'+day]={sub,time};done()}
+function exCell(g,day){const x=D.exams[g+'|'+day];modal(`<h3>${gname(g)}: <bdi>${fmtD(day)}</bdi></h3><div class="row"><select id="es2">${sel(D.loads.filter(l=>l.k==g&&!l.x&&l.n).map(l=>[l.sub,l.sub]),x?.sub)}</select><input id="eh" type="time" dir="ltr" value="${x?.time||'09:00'}"><button onclick="setExam('${g}','${day}',V('es2'),V('eh'))">إسناد امتحان</button>${x?`<button onclick="delete D.exams['${g}|${day}'];done()">حذف</button>`:''}</div>`)}
+const grades=s=>[...new Set(sorted().filter(c=>c.s==s).map(gk))];
+function exTable(edit){const e=D.ex,gs=grades(e.s);
+ const head=['التاريخ',...gs.map(g=>esc(gname(g)))].map(x=>`<th>${x}</th>`).join('');
+ const rows=dates(e.a||D.term.a,e.b||D.term.b).map(y=>`<tr><td><bdi>${fmtD(y)}</bdi></td>${gs.map(g=>{const x=D.exams[g+'|'+y],h=x?`<span class="exs">${esc(x.sub)}</span><small><bdi>${esc(x.time)}</bdi></small>`:'<span class="plus">+</span>';return `<td>${edit?`<button class="k exc${x?' on':''}" onclick="exCell('${g}','${y}')">${h}</button>`:h}</td>`}).join('')}</tr>`).join('');
+ return rows?`<div class="scroll"><table class="ex"><tr>${head}</tr>${rows}</table></div>`:'<div class="empty"><b>لا توجد أيام في الفترة المحددة</b>حدد تواريخ الفترة أو تواريخ الفصل الدراسي.</div>'}
+function exView(){
+ const s=D.ex.s,gs=grades(s);
+ return `<div class="hd"><h1>جدول الامتحانات</h1></div><div class="cd"><h3>إعدادات الجدول</h3><div class="row">
+ <label>المرحلة <select onchange="D.ex.s=this.value;go()">${sel(Object.entries(ST),s)}</select></label>
+ <label>من <input type="date" dir="ltr" value="${D.ex.a||''}" onchange="D.ex.a=this.value;go()"></label>
+ <label>إلى <input type="date" dir="ltr" value="${D.ex.b||''}" onchange="D.ex.b=this.value;go()"></label>
+ <label>الفاصل <select id="gap"><option value="1">امتحان كل يوم</option><option value="2">يوم راحة بينها</option></select></label>
+ <button onclick="autoEx()">توزيع تلقائي</button><button class="o" onclick="pExam()">معاينة وطباعة</button></div>
+ <small>اضغط على أي خانة لإسناد امتحان. التواريخ الفارغة تأخذ تواريخ الفصل الدراسي.</small></div>
+ <div class="cd"><h3>امتحانات ${ST[s]}</h3>${gs.length?exTable(1):'<div class="empty"><b>لا توجد فصول في هذه المرحلة</b>أضف فصول المرحلة أولاً.<br><button class="o" onclick="go(\'الفصول\')">إضافة فصول</button></div>'}</div>`}
+function autoEx(){const days=dates(D.ex.a||D.term.a,D.ex.b||D.term.b),gap=+V('gap');let short=0;for(const g of grades(D.ex.s)){const subs=D.loads.filter(l=>l.k==g&&!l.x&&l.n).map(l=>l.sub);for(const k in D.exams)if(k.startsWith(g+'|'))delete D.exams[k];subs.forEach((sub,i)=>{const y=days[i*gap];if(y)D.exams[g+'|'+y]={sub,time:'09:00'};else short++})}go();if(short)alert(`الفترة قصيرة: ${short} امتحان لم يوزع`)}
+function slot(i,m){const a=D.slots;if(!m){if(!confirm('حذف هذا التوقيت وحصصه؟'))return;const id=a[i].id;a.splice(i,1);for(const c in D.tt)for(const k in D.tt[c])if(k.split('-')[1]==id)delete D.tt[c][k]}else if(a[i+m])[a[i],a[i+m]]=[a[i+m],a[i]];retime();go()}
+function addSlot(br){D.slots.push({id:Date.now(),n:br?'استراحة':'الحصة '+(L().length+1),br});retime();go()}
+const slotRows=()=>table(['الاسم','من','إلى','ترتيب'],D.slots.map((s,i)=>[...['n','a','b'].map(f=>`<input ${f=='n'?'':'type="time" dir="ltr"'} value="${esc(s[f])}" onchange="D.slots[${i}].${f}=this.value;go()">`),`<button onclick="slot(${i},-1)">▲</button> <button onclick="slot(${i},1)">▼</button> <button onclick="slot(${i},0)">حذف</button>`]));
+const dateIn=(o,f,l)=>`<label>${l} <input type="date" dir="ltr" value="${D[o][f]||''}" onchange="D.${o}.${f}=this.value;go()"></label>`;
+const PO_DEF={paper:'A4',orient:'landscape',teachers:1,times:1,notes:0,sigs:0,date:0,pageNo:0,mark:0,legend:0,bw:0,group:1,v:2};
+const EXAM_INSTR='الحضور قبل الامتحان بربع ساعة، منع الهواتف، إحضار الأدوات';
+const fmtLong=x=>new Date(x+'T12:00').toLocaleDateString('ar-LY-u-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const pdNow=()=>new Date().toLocaleDateString('ar-LY-u-nu-latn',{day:'numeric',month:'long',year:'numeric'});
+const termName=()=>{const a=D.term.a||D.term.b||iso(new Date());const m=+(a.slice(5,7)||9);return m>=8?'الفصل الدراسي الأول':'الفصل الدراسي الثاني'};
+const schoolYear=()=>{const a=D.term.a||D.term.b||iso(new Date());let y=+a.slice(0,4)||new Date().getFullYear();if(+(a.slice(5,7)||9)<8)y-=1;return y+'-'+(y+1)};
+const termLine=()=>`${termName()} <bdi>${schoolYear()}</bdi>`;
+const bdi=s=>`<bdi>${esc(s)}</bdi>`;
+const noteHtml=t=>String(t||'').split(/(\d{1,2}:\d{2}(?:\s*[-–]\s*\d{1,2}:\d{2})?|\d{4}-\d{2}-\d{2}|\d+(?:[.,]\d+)?)/g).map((x,i)=>i%2?`<bdi>${x}</bdi>`:esc(x)).join('');
+const noteVal=st=>(D.printNotes?.[st]||'').trim()||(D.printNotes?.default||'').trim();
+const instrVal=()=>(D.examNotes||'').trim()||EXAM_INSTR;
+const NOTE_SUG={times:()=>'أوقات الحصص: '+L().map(s=>`${s.n} ${s.a} - ${s.b}`).join('، '),pinned:()=>'الحصص المثبتة لا تُنقل إلا بموافقة الإدارة',start:()=>`يبدأ الدوام في الساعة ${D.auto.start}`,date:()=>`تاريخ بدء العمل بالجدول: ${D.term.a?fmtLong(D.term.a):'—'}`};
+let PRINT_JOB=null,SAVE_TIMER=null;
+const saveSoon=()=>{clearTimeout(SAVE_TIMER);SAVE_TIMER=setTimeout(()=>save(),350)};
+function pGrid(c,first){
+ const o=D.printOpts,id=cid(c);
+ return `<table class="pt"><colgroup><col class="cdcol">${D.slots.map(s=>`<col class="${s.br?'cbr':''}">`).join('')}</colgroup><thead><tr><th class="pday">${first?bdi(first):'اليوم'}</th>${D.slots.map(s=>s.br?`<th class="brk"><span>استراحة</span></th>`:`<th class="ples">${esc(s.n)}${o.times?`<br><bdi class="ptime">${esc(s.a)} - ${esc(s.b)}</bdi>`:''}</th>`).join('')}</tr></thead><tbody>${DAYS.map((day,d)=>`<tr><th class="pday">${day}</th>${D.slots.map(s=>{if(s.br)return '<td class="brk"></td>';const x=(D.tt[id]||{})[d+'-'+s.id];return `<td class="ples">${x?`<div class="psub">${esc(x[0])}</div>${o.teachers?`<div class="ptch">${esc(x[1])}</div>`:''}`:''}</td>`}).join('')}</tr>`).join('')}</tbody></table>`;
+}
+function pExamTable(gs,days){
+ return `<table class="pt expt"><colgroup><col class="cdcol">${gs.map(()=>'<col>').join('')}</colgroup><thead><tr><th class="pday">التاريخ</th>${gs.map(g=>`<th class="ples">${esc(gname(g))}</th>`).join('')}</tr></thead><tbody>${days.map(y=>`<tr><th class="pday pdate"><bdi>${fmtLong(y)}</bdi></th>${gs.map(g=>{const x=D.exams[g+'|'+y];return `<td class="ples">${x?`<div class="psub">${esc(x.sub)}</div><bdi class="ptch">${esc(x.time)}</bdi>`:''}</td>`}).join('')}</tr>`).join('')}</tbody></table>`;
+}
+function pLegend(c){
+ const rows=D.loads.filter(l=>l.k==gk(c)&&l.n>0).map(l=>{let t='';const g=D.tt[cid(c)]||{};for(const k in g)if(g[k][0]==l.sub){t=g[k][1];break}if(!t){const tt=D.teachers.find(t=>t.subs?.includes(l.sub));t=tt?tt.name:'—'}return [esc(l.sub),esc(t),String(l.n)]});
+ if(!rows.length)return '';
+ const half=Math.ceil(rows.length/2),mk=rs=>`<table class="lgt"><colgroup><col style="width:52%"><col style="width:34%"><col style="width:14%"></colgroup><thead><tr><th>المادة</th><th>المعلم</th><th>الحصص</th></tr></thead><tbody>${rs.map(r=>`<tr><td class="lgs">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table>`;
+ return `<div class="legend"><div class="lgt-h">جدول المواد الأسبوعية</div><div class="lgt-wrap">${mk(rows.slice(0,half))}${rows.length>1?mk(rows.slice(half)):''}</div></div>`;
+}
+function pNotes(stage,exam){
+ const val=exam?instrVal():noteVal(stage),lab=exam?'تعليمات الامتحان':'ملاحظات';
+ return `<div class="notesbox"><div class="nlab">${lab}</div><div class="notes" contenteditable="true" role="textbox" aria-multiline="true" data-nstage="${exam?'__exam':stage}" data-ph="اكتب ${lab} هنا...">${noteHtml(val)}</div></div>`;
+}
+function pHead(title,boxHtml,sub){
+ return `<header class="ph"><img class="ph-logo" src="${$('hl').src}" alt="HAOMA"><div class="ph-mid"><div class="ph-school">${esc(D.school)}</div><div class="ph-title">${esc(title)}</div><div class="ph-term">${termLine()}${sub?` • <bdi>${sub}</bdi>`:''}</div></div><div class="ph-box">${boxHtml}</div></header>`;
+}
+function pFoot(i,n){
+ const o=D.printOpts;let sig='',meta='';
+ if(o.sigs)sig=`<div class="sigs">${['مدير المدرسة','وكيل الشؤون الدراسية','معد الجدول'].map(x=>`<div class="sig"><span>${x}</span><i></i></div>`).join('')}</div>`;
+ if(o.date)meta+=`<span>تاريخ الطباعة: <bdi>${pdNow()}</bdi></span>`;
+ if(o.pageNo)meta+=`<span>صفحة <bdi>${i+1}</bdi> من <bdi>${n}</bdi></span>`;
+ if(o.mark)meta+=`<span class="mark" lang="en">HAOMA EDU</span>`;
+ return `<footer class="pfoot">${sig}${meta?`<div class="pmeta">${meta}</div>`:''}</footer>`;
+}
+function fitLegend(){
+ document.querySelectorAll('#print .pg').forEach(pg=>{const lg=pg.querySelector('.legend');if(!lg)return;lg.style.display='';const body=pg.querySelector('.pbody');const over=()=>pg.scrollHeight>pg.clientHeight+1||(body&&body.scrollHeight>body.clientHeight+1);if(over())lg.style.display='none'});
+}
+function poCheck(k,l){return `<label><input type="checkbox" data-po="${k}" ${+D.printOpts[k]?'checked':''}> ${l}</label>`}
+function poSelect(k,l,arr){return `<label>${l} <select data-po="${k}">${arr.map(([v,t])=>`<option value="${v}" ${D.printOpts[k]==v?'selected':''}>${t}</option>`).join('')}</select></label>`}
+function setPO(k,v){D.printOpts[k]=v;if(k==='group'&&+v&&D.printOpts.paper!=='A3')D.printOpts.paper='A3';save();renderPrint(true)}
+function setDefNote(v){D.printNotes.default=v;saveSoon();document.querySelectorAll('#print .notes[data-nstage]').forEach(el=>{const st=el.dataset.nstage;if(st==='__exam'||st.startsWith('t:'))return;if(!(D.printNotes[st]||'').trim()&&document.activeElement!==el)el.innerHTML=noteHtml(v)});fitLegend()}
+function insertDefNote(kind){const t=NOTE_SUG[kind]();const cur=(D.printNotes.default||'').trim();D.printNotes.default=cur?cur+'\
+'+t:t;const ta=$('po-ndef');if(ta)ta.value=D.printNotes.default;saveSoon();document.querySelectorAll('#print .notes[data-nstage]').forEach(el=>{const st=el.dataset.nstage;if(st==='__exam'||st.startsWith('t:'))return;if(!(D.printNotes[st]||'').trim()&&document.activeElement!==el)el.innerHTML=noteHtml(D.printNotes.default)});fitLegend()}
+async function openPrint(job){if(job.kind==='classes'&&!job.ids.length)return alert('لا يوجد ما يمكن طباعته');if(!paidNow()){await subRefresh(true);if(!paidNow())return openSub('print')}closePop();PRINT_JOB=job;renderPrint()}
+function closePrint(){closePop();PRINT_JOB=null;const p=$('print');p.className='';p.innerHTML=''}
+function renderPrint(keepScroll){
+ if(!PRINT_JOB)return;
+ const o=D.printOpts,paper=o.paper==='A3'?'A3':'A4',orient=o.orient==='portrait'?'portrait':'landscape';
+ const dim=paper==='A3'?(orient==='landscape'?{w:420,h:297}:{w:297,h:420}):(orient==='landscape'?{w:297,h:210}:{w:210,h:297});
+ const contentH=dim.h-16;
+ let pages=[];
+ if(PRINT_JOB.kind==='teacher'){
+  const info=teacherInfo(PRINT_JOB.name);
+  if(!info.t)return alert('المعلم غير موجود');
+  const box=`<div class="ph-cls"><bdi>${info.weekly} ${hoursWord(info.weekly)}</bdi></div>`;
+  const head=pHead(`جدول المعلم: ${info.t.name}`,box,'');
+  const body=`<div class="pbody">${pTeacherSummary(info)}${pTeacherGrid(info,o)}${pTeacherClasses(info)}${o.notes?pTeacherNotes(info.t):''}</div>`;
+  pages.push({stage:'t',html:head+body});
+ } else if(PRINT_JOB.kind==='exam'){
+  const st=PRINT_JOB.stage,gs=grades(st),a=D.ex.a||D.term.a,b=D.ex.b||D.term.b,all=dates(a,b);
+  const per=Math.max(1,Math.floor((contentH-72)/14));
+  const sub=all.length?`${fmtLong(all[0])} - ${fmtLong(all[all.length-1])}`:'';
+  const box=`<div class="ph-cls exam">${esc(ST[st])}</div>`;
+  if(!all.length)pages.push({stage:st,html:pHead(`جدول امتحانات ${ST[st]}`,box,sub)+`<div class="pbody"><div class="empty-p">لا توجد أيام في الفترة المحددة.</div></div>`});
+  else for(let i=0;i<all.length;i+=per){const chunk=all.slice(i,i+per);
+   pages.push({stage:st,html:pHead(`جدول امتحانات ${ST[st]}`,box,sub)+`<div class="pbody">${pExamTable(gs,chunk)}${o.notes?pNotes(st,true):''}</div>`});
+  }
+ }else{
+  const cs=PRINT_JOB.ids.map(id=>D.classes.find(c=>cid(c)==id)).filter(Boolean);
+  let groups=[];
+  if(o.group&&paper==='A3'){const m={};cs.forEach(c=>(m[c.s+Math.ceil(c.g/3)+'-'+c.n]??=[]).push(c));Object.values(m).forEach(g=>{for(let i=0;i<g.length;i+=3)groups.push(g.slice(i,i+3))})}
+  else cs.forEach(c=>groups.push([c]));
+  groups.forEach(gs=>{
+   const multi=gs.length>1;
+   const box=multi?`<div class="ph-grp">${gs.map(c=>`<div><bdi>${esc(cname(c))}</bdi></div>`).join('')}</div>`:`<div class="ph-cls"><bdi>${esc(cname(gs[0]))}</bdi></div>`;
+   const head=pHead(PRINT_JOB.title||'الجدول الدراسي',box,'');
+   let body;
+   if(multi)body=`<div class="pbody"><div class="agrp" style="--rows:${gs.length}">${gs.map(c=>`<section class="pblk"><div class="pblkt">${pGrid(c,`${c.g} ${c.s} ${c.n}`)}</div></section>`).join('')}</div>${o.notes?pNotes(gs[0].s,false):''}</div>`;
+   else{const c=gs[0];body=`<div class="pbody">${pGrid(c)}${o.notes?pNotes(c.s,false):''}${paper==='A4'&&o.legend?pLegend(c):''}</div>`}
+   pages.push({stage:gs[0].s,html:head+body});
+  });
+ }
+ const total=pages.length;
+ if(!total)return alert('لا يوجد ما يمكن طباعته');
+ const html=pages.map((pg,i)=>`<div class="pg" data-paper="${paper}" data-orient="${orient}">${pg.html}${pFoot(i,total)}</div>`).join('');
+ const def=D.printNotes.default||'';
+ const isT=PRINT_JOB.kind==='teacher',isCls=PRINT_JOB.kind==='classes',isEx=PRINT_JOB.kind==='exam';
+ const opt=`<div class="popt" id="popt"${innerWidth<800?' hidden':''}>${poSelect('paper','الورق',[['A4','A4'],['A3','A3']])}${poSelect('orient','الاتجاه',[['landscape','أفقي'],['portrait','عمودي']])}${isCls?poSelect('group','تجميع الصفحات',[['0','فصل واحد لكل صفحة'],['1','ثلاثة فصول في صفحة A3']]):''}${isCls?poCheck('teachers','أسماء المعلمين'):''}${poCheck('times','أوقات الحصص')}${isCls?poCheck('legend','جدول المواد الأسبوعية'):''}${poCheck('notes',isEx?'تعليمات الامتحان':isT?'ملاحظات المعلم':'الملاحظات')}${poCheck('sigs','التواقيع')}${poCheck('date','تاريخ الطباعة')}${poCheck('pageNo','رقم الصفحة')}${poCheck('mark','شعار <span lang="en">HAOMA EDU</span>')}${poCheck('bw','أبيض وأسود')}${isT?'':`<div class="po-notes"><label for="po-ndef">ملاحظات افتراضية لكل المراحل (تُستخدم إن لم توجد ملاحظة للمرحلة)</label><textarea id="po-ndef" placeholder="اكتب الملاحظات الافتراضية هنا...">${esc(def)}</textarea><div class="po-chips">${[['times','أوقات الحصص'],['pinned','الحصص المثبتة'],['start','بداية الدوام'],['date','تاريخ بدء العمل']].map(([k,v])=>`<button type="button" class="o" onclick="insertDefNote('${k}')">${v}</button>`).join('')}</div></div>`}</div>`;
+ const prev=$('print'),st=prev.scrollTop;
+ $('pgs').textContent=`@page{size:${paper} ${orient};margin:8mm}`;
+ prev.style.setProperty('--pw',dim.w+'mm');prev.style.setProperty('--ph',dim.h+'mm');prev.style.setProperty('--pz',Math.min(1,(innerWidth-(innerWidth<800?20:60))/(dim.w*3.779527559)));
+ prev.innerHTML=`<div class="ptop noprint"><div class="pbar"><div class="pgp"><button onclick="window.print()">طباعة / حفظ <span lang="en">PDF</span></button><button class="o" onclick="closePrint()">إغلاق المعاينة</button><button class="o" onclick="var p=$('popt');p.hidden=!p.hidden">خيارات الطباعة</button></div><span class="pi"><bdi>${paper}</bdi> <bdi>${orient==='portrait'?'عمودي':'أفقي'}</bdi> • <bdi>${total}</bdi> صفحة</span></div>${opt}</div><div class="pwrap">${html}</div>`;
+ prev.className='show'+(+o.bw?' bw':'');
+ bindPopts();
+ fitLegend();
+ setTimeout(fitLegend,120);
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fitLegend());
+ prev.scrollTop=keepScroll?st:0;
+}
+function bindPopts(){
+ document.querySelectorAll('#print [data-po]').forEach(el=>{el.onchange=()=>setPO(el.dataset.po,el.type==='checkbox'?(el.checked?1:0):el.value)});
+ const ta=$('po-ndef');if(ta)ta.oninput=()=>setDefNote(ta.value);
+}
+function pA3(){const ids=sorted().filter(c=>D.tt[cid(c)]).map(cid);D.printOpts.paper='A3';D.printOpts.group=1;save();openPrint({kind:'classes',ids,title:'الجدول الدراسي'})}
+function pA4(f){const ids=sorted().filter(c=>D.tt[cid(c)]&&f(c)).map(cid);D.printOpts.paper='A4';save();openPrint({kind:'classes',ids,title:'الجدول الدراسي'})}
+function pExam(){D.printOpts.paper='A4';save();openPrint({kind:'exam',stage:D.ex.s})}
+async function backup(){if(!paidNow()){await subRefresh(true);if(!paidNow())return openSub('backup')}Q.then(()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([vaultGet()]));a.download='haoma-edu-encrypted.json';a.click();notifEmit({key:'backup:'+new Date().toISOString().slice(0,10),level:'info',cat:'backup',title:'تم تنزيل النسخة الاحتياطية',body:'نسخة مشفرة من بيانات المدرسة.'})})}
+function restore(f){f.text().then(t=>{try{const o=JSON.parse(t);if(!o.s||!o.iv||!o.d)throw 0;vaultSet(JSON.stringify({...o,orgId:(ME&&ME.org&&ME.org.id)||'',orgName:(ME&&ME.orgName)||'',ownerEmail:(ME&&ME.user&&ME.user.email)||''}));location.reload()}catch(e){alert('ملف غير صالح')}})}
+const tvEmpty=(t,d,l,tab)=>`<div class="cd empty"><b>${t}</b>${d}<br><button onclick="go('${tab}')">${l}</button></div>`;
+function auditLog(action,detail){D.audit??=[];D.audit.unshift({ts:new Date().toISOString(),user:D.user||'مستخدم',role:D.role||'director',action,detail:String(detail||'')});if(D.audit.length>500)D.audit.length=500;try{save()}catch(e){}}
+function tStatusBadge(t){const m={active:'نشط',leave:'في إجازة',suspended:'موقوف'};return m[t.status||'active']||'نشط'}
+function tDays(a,b){if(!a||!b)return 0;const d1=new Date(a+'T12:00'),d2=new Date(b+'T12:00');return Math.max(1,Math.round((d2-d1)/86400000)+1)}
+function tPay(t){const p=t.pay||{},weekly=teacherInfo(t.name).weekly;let base=0;if(p.type==='monthly')base=+p.value||0;else if(p.type==='hourly')base=(+p.value||0)*weekly*4;else if(p.type==='perlesson')base=(+p.value||0)*weekly*4;else if(p.type==='mixed')base=+p.value||0;const allow=+p.allowances||0;const ded=+p.deductions||0;const adv=+p.advances||0;const absentDed=(t.attendance||[]).filter(a=>a.status==='absent').length*(p.type==='perlesson'?(+p.value||0):0);return {base,allow,ded,adv,absentDed,total:base+allow-ded-adv-absentDed}}
+let TSUB='لوحة التحكم';
+function setTSUB(s){TSUB=s;go('إدارة المعلمين')}
+const st=(a,b)=>`<div class="cd"><div class="mt">${a}</div><div class="n">${b}</div></div>`;
+function teachersView(){
+ const subs=['لوحة التحكم','ملفات المعلمين','الحضور','الإجازات','العقود والمرتبات','التقارير','الصلاحيات والتدقيق'];
+ const bar='<div class="row">'+subs.map(s=>'<button class="'+(s===TSUB?'on':'')+'" onclick="setTSUB(\''+s+'\')">'+s+'</button>').join('')+'</div>';
+ let body='';
+ if(TSUB==='لوحة التحكم')body=tDashView();
+ else if(TSUB==='ملفات المعلمين')body=tFilesView();
+ else if(TSUB==='الحضور')body=tAttendanceHub();
+ else if(TSUB==='الإجازات')body=tLeaveHub();
+ else if(TSUB==='العقود والمرتبات')body=tContractsHub();
+ else if(TSUB==='التقارير')body=tReportsView();
+ else if(TSUB==='الصلاحيات والتدقيق')body=tPermsView();
+ return '<div class="hd"><h1>إدارة المعلمين</h1><span class="tbadge">'+D.teachers.length+' معلم</span></div>'+bar+body;
+}
+function tDashView(){
+ const total=D.teachers.length;
+ const active=D.teachers.filter(t=>t.status==='active').length;
+ const onleave=D.teachers.filter(t=>t.status==='leave').length;
+ const susp=D.teachers.filter(t=>t.status==='suspended').length;
+ const todayIdx=new Date().getDay();
+ const todayLessons=D.teachers.reduce((a,t)=>a+teacherInfo(t.name).rows.filter(r=>r.day===todayIdx).length,0);
+ const weeklyLoad=D.teachers.reduce((a,t)=>a+teacherInfo(t.name).weekly,0);
+ const monthlyDues=D.teachers.reduce((a,t)=>a+tPay(t).total,0);
+ const alerts=[];
+ const soon=new Date();soon.setDate(soon.getDate()+30);
+ for(const t of D.teachers){if(t.contractEnd){const d=new Date(t.contractEnd+'T12:00');if(d<=soon)alerts.push('عقد '+t.name+' ينتهي في '+t.contractEnd)}}
+ const pending=(D.teachers.flatMap(t=>t.leaves||[])).filter(l=>l.status==='pending').length;
+ if(pending)alerts.push(pending+' طلب إجازة بانتظار الاعتماد');
+ const over=D.teachers.filter(t=>teacherInfo(t.name).weekly>t.max);
+ if(over.length)alerts.push(over.length+' معلم تجاوز النصاب');
+ const absentToday=D.teachers.flatMap(t=>(t.attendance||[]).filter(a=>a.date===new Date().toISOString().slice(0,10)&&a.status==='absent')).length;
+ if(absentToday)alerts.push(absentToday+' غياب اليوم');
+ return '<div class="g4">'+st('إجمالي المعلمين',total)+st('نشطون',active)+st('في إجازة',onleave)+st('موقوفون',susp)+'</div>'+
+ '<div class="g4">'+st('حصص اليوم',todayLessons)+st('النصاب الأسبوعي',weeklyLoad)+st('المستحقات الشهرية',Math.round(monthlyDues))+st('التنبيهات',alerts.length)+'</div>'+
+ '<div class="cd"><h3>تنبيهات</h3>'+(alerts.length?alerts.map(a=>'<div class="warnbox" style="margin:6px 0;padding:8px;border-radius:8px">'+esc(a)+'</div>').join(''):'<p class="mt">لا توجد تنبيهات.</p>')+'</div>'+
+ '<div class="cd"><h3>ملخص المعلمين</h3><div class="scroll"><table class="ttbl"><thead><tr><th>المعلم</th><th>الحالة</th><th>الحصص</th><th>النصاب</th><th>المستحقات</th></tr></thead><tbody>'+D.teachers.map(t=>'<tr><td>'+esc(t.name)+'</td><td>'+tStatusBadge(t)+'</td><td>'+teacherInfo(t.name).weekly+'</td><td>'+t.max+'</td><td>'+Math.round(tPay(t).total)+'</td></tr>').join('')+'</tbody></table></div></div>';
+}
+function tFilesView(){
+ const q=(window._tq||'').toLowerCase();
+ const list=D.teachers.filter(t=>!q||t.name.toLowerCase().includes(q));
+ const rows=list.map(t=>'<tr><td>'+esc(t.id||'')+'</td><td><b>'+esc(t.name)+'</b></td><td>'+esc(t.personal?.phone||'')+'</td><td>'+esc(t.qual?.specialization||'')+'</td><td>'+tStatusBadge(t)+'</td><td><button onclick="viewTeacherProfile('+D.teachers.indexOf(t)+')">عرض الملف</button><button class="o" onclick="editT('+D.teachers.indexOf(t)+')">تعديل</button></td></tr>').join('');
+ return '<div class="row"><input id="tq" placeholder="بحث..." value="'+esc(window._tq||'')+'" oninput="window._tq=this.value;go(\'إدارة المعلمين\')"><button onclick="addT()">+ تسجيل معلم جديد</button></div>'+
+ '<div class="cd"><div class="scroll"><table class="ttbl"><thead><tr><th>الرقم</th><th>المعلم</th><th>الهاتف</th><th>التخصص</th><th>الحالة</th><th>الإجراءات</th></tr></thead><tbody>'+(rows||'<tr><td colspan="6">لا يوجد</td></tr>')+'</tbody></table></div></div>';
+}
+function viewTeacherProfile(i){
+ const t=D.teachers[i];if(!t)return;
+ const info=teacherInfo(t.name);
+ const cls=info.classes.map(c=>esc(c.name)).join('، ');
+ const att=(t.attendance||[]).slice(0,10).map(a=>'<tr><td>'+esc(a.date)+'</td><td>'+esc(a.in||'')+'</td><td>'+esc(a.out||'')+'</td><td>'+esc(a.status)+'</td></tr>').join('');
+ const lvs=(t.leaves||[]).map(l=>'<tr><td>'+esc(l.type)+'</td><td>'+esc(l.from)+'</td><td>'+esc(l.to)+'</td><td>'+esc(l.status)+'</td></tr>').join('');
+ tDialog('<div class="tview"><h3>'+esc(t.name)+' <small>'+esc(t.id||'')+'</small></h3>'+
+ '<div class="g2"><div class="cd"><h4>البيانات الشخصية</h4><p>الهاتف: '+esc(t.personal?.phone||'—')+'<br>البريد: '+esc(t.personal?.email||'—')+'<br>العنوان: '+esc(t.personal?.address||'—')+'<br>الميلاد: '+esc(t.personal?.birth||'—')+'<br>الرقم الوطني: '+esc(t.personal?.nationalId||'—')+'</p></div>'+
+ '<div class="cd"><h4>المؤهل</h4><p>'+esc(t.qual?.degree||'—')+' — '+esc(t.qual?.specialization||'')+'<br>جامعة: '+esc(t.qual?.university||'—')+'<br>تخرج: '+esc(t.qual?.gradYear||'—')+'<br>خبرة: '+esc(t.qual?.experience||'—')+' سنة</p></div></div>'+
+ '<div class="cd"><h4>الوظيفة</h4><p>تعيين: '+esc(t.hireDate||'—')+'<br>عقد: '+esc(t.contractType)+'<br>انتهاء: '+esc(t.contractEnd||'—')+'<br>حالة: '+tStatusBadge(t)+'<br>المراحل: '+((t.stages||[]).join('، ')||'—')+'<br>الفصول: '+(cls||'—')+'<br>النصاب: '+t.max+' (الحالي '+info.weekly+')<br>المواد: '+esc((t.subs||[]).join('، '))+'</p></div>'+
+ '<div class="cd"><h4>الحضور (آخر 10)</h4><div class="scroll"><table class="ttbl"><thead><tr><th>التاريخ</th><th>دخول</th><th>خروج</th><th>الحالة</th></tr></thead><tbody>'+(att||'<tr><td colspan="4">لا يوجد</td></tr>')+'</tbody></table></div></div>'+
+ '<div class="cd"><h4>الإجازات</h4><div class="scroll"><table class="ttbl"><thead><tr><th>النوع</th><th>من</th><th>إلى</th><th>الحالة</th></tr></thead><tbody>'+(lvs||'<tr><td colspan="4">لا يوجد</td></tr>')+'</tbody></table></div></div>'+
+ '<div class="cd"><h4>الأجر</h4><p>نوع: '+esc(t.pay?.type)+'<br>قيمة: '+t.pay?.value+'<br>علاوات: '+t.pay?.allowances+'<br>استقطاعات: '+t.pay?.deductions+'<br>سلف: '+t.pay?.advances+'<br><b>المستحق: '+Math.round(tPay(t).total)+'</b></p></div>'+
+ '<div class="tacts"><button onclick="printTeacherFile('+i+')">طباعة الملف</button><button class="o" onclick="editT('+i+')">تعديل</button><button class="o" onclick="closeDlg()">إغلاق</button></div></div>');
+}
+function tAttendanceHub(){
+ const selT=window._attT|| (D.teachers[0]?.name||'');
+ const t=D.teachers.find(x=>x.name===selT);
+ const rows=(t?.attendance||[]).map((a,idx)=>'<tr><td>'+esc(a.date)+'</td><td>'+esc(a.in||'')+'</td><td>'+esc(a.out||'')+'</td><td>'+esc(a.status)+'</td><td>'+esc(a.excuse||'')+'</td><td><button class="o danger" onclick="delAttendance(\''+esc(selT)+'\','+idx+')">حذف</button></td></tr>').join('');
+ const present=(t?.attendance||[]).filter(a=>a.status==='present').length;
+ const late=(t?.attendance||[]).filter(a=>a.status==='late').length;
+ const absent=(t?.attendance||[]).filter(a=>a.status==='absent').length;
+ const excused=(t?.attendance||[]).filter(a=>a.status==='excused').length;
+ return '<div class="row"><label>المعلم <select onchange="window._attT=this.value;go(\'إدارة المعلمين\')">'+D.teachers.map(x=>'<option value="'+esc(x.name)+'" '+(x.name===selT?'selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select></label></div>'+
+ '<div class="cd"><h3>تسجيل حضور</h3><div class="row">'+
+ '<input type="date" id="attDate" value="'+new Date().toISOString().slice(0,10)+'">'+
+ '<input type="time" id="attIn" value="08:00">'+
+ '<input type="time" id="attOut" value="13:00">'+
+ '<select id="attStatus"><option value="present">حاضر</option><option value="late">متأخر</option><option value="absent">غائب</option><option value="excused">مبرر</option></select>'+
+ '<input id="attExcuse" placeholder="مبرر/ملاحظة">'+
+ '<button onclick="addAttendance(\''+esc(selT)+'\')">تسجيل</button>'+
+ '</div></div>'+
+ '<div class="g4">'+st('حاضر',present)+st('متأخر',late)+st('غائب',absent)+st('مبرر',excused)+'</div>'+
+ '<div class="cd"><h3>سجل الحضور</h3><div class="scroll"><table class="ttbl"><thead><tr><th>التاريخ</th><th>دخول</th><th>خروج</th><th>الحالة</th><th>ملاحظة</th><th></th></tr></thead><tbody>'+(rows||'<tr><td colspan="6">لا يوجد</td></tr>')+'</tbody></table></div></div>';
+}
+function addAttendance(name){
+ const t=D.teachers.find(x=>x.name===name);if(!t)return;
+ t.attendance??=[];
+ t.attendance.unshift({date:$('attDate').value,in:$('attIn').value,out:$('attOut').value,status:$('attStatus').value,excuse:$('attExcuse').value});
+ auditLog('attendance.add',name+' '+$('attDate').value);
+ go('إدارة المعلمين');
+}
+function delAttendance(name,idx){
+ const t=D.teachers.find(x=>x.name===name);if(!t)return;
+ if(!confirm('حذف السجل؟'))return;
+ t.attendance.splice(idx,1);go('إدارة المعلمين');
+}
+function tLeaveHub(){
+ const all=D.teachers.flatMap(t=>(t.leaves||[]).map(l=>({...l,teacher:t.name})));
+ const rows=all.map(l=>'<tr><td>'+esc(l.teacher)+'</td><td>'+esc(l.type)+'</td><td>'+esc(l.from)+'</td><td>'+esc(l.to)+'</td><td>'+l.days+'</td><td>'+esc(l.status)+'</td><td>'+(l.status==='pending'?'<button onclick="approveLeave(\''+esc(l.teacher)+'\',\''+l.id+'\',\'approved\')">اعتماد</button><button class="o danger" onclick="approveLeave(\''+esc(l.teacher)+'\',\''+l.id+'\',\'rejected\')">رفض</button>':'')+'</td></tr>').join('');
+ return '<div class="cd"><h3>طلب إجازة جديد</h3><div class="row">'+
+ '<select id="lvT">'+D.teachers.map(t=>'<option value="'+esc(t.name)+'">'+esc(t.name)+'</option>').join('')+'</select>'+
+ '<select id="lvType">'+(D.leaveTypes||[]).map(x=>'<option>'+esc(x)+'</option>').join('')+'</select>'+
+ '<input type="date" id="lvFrom" value="'+new Date().toISOString().slice(0,10)+'">'+
+ '<input type="date" id="lvTo" value="'+new Date().toISOString().slice(0,10)+'">'+
+ '<input id="lvReason" placeholder="السبب">'+
+ '<button onclick="addLeave()">تقديم الطلب</button>'+
+ '</div></div>'+
+ '<div class="cd"><h3>الطلبات ('+all.length+')</h3><div class="scroll"><table class="ttbl"><thead><tr><th>المعلم</th><th>النوع</th><th>من</th><th>إلى</th><th>أيام</th><th>الحالة</th><th>الإجراءات</th></tr></thead><tbody>'+(rows||'<tr><td colspan="7">لا يوجد</td></tr>')+'</tbody></table></div></div>';
+}
+function addLeave(){
+ const name=$('lvT').value,t=D.teachers.find(x=>x.name===name);if(!t)return;
+ const from=$('lvFrom').value,to=$('lvTo').value;
+ const l={id:'LV-'+Date.now(),type:$('lvType').value,from,to,days:tDays(from,to),reason:$('lvReason').value,status:'pending'};
+ t.leaves??=[];t.leaves.unshift(l);
+ auditLog('leave.request',name+' '+from);
+ go('إدارة المعلمين');
+}
+function approveLeave(name,id,status){
+ if(D.role!=='director' && D.role!=='hr')return alert('لا صلاحية');
+ const t=D.teachers.find(x=>x.name===name);if(!t)return;
+ const l=(t.leaves||[]).find(x=>x.id===id);if(!l)return;
+ l.status=status;l.approvedBy=D.user;l.approvedAt=new Date().toISOString();
+ if(status==='approved')t.status='leave';
+ auditLog('leave.'+status,name+' '+id);
+ go('إدارة المعلمين');
+}
+function tContractsHub(){
+ const rows=D.teachers.map((t,i)=>{
+  const pay=t.pay||{};
+  return '<tr><td>'+esc(t.name)+'</td><td>'+esc(t.contractType)+'</td><td>'+esc(t.contractEnd||'—')+'</td><td>'+esc(pay.type)+'</td><td>'+pay.value+'</td><td>'+Math.round(tPay(t).total)+'</td><td><button class="o" onclick="editT('+i+')">تعديل</button></td></tr>';
+ }).join('');
+ return '<div class="cd"><h3>العقود</h3><div class="scroll"><table class="ttbl"><thead><tr><th>المعلم</th><th>نوع العقد</th><th>انتهاء</th><th>نظام الأجر</th><th>القيمة</th><th>المستحق</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div></div>'+
+ '<div class="cd"><h3>كشوف المرتبات</h3><div class="row"><input type="month" id="payMonth" value="'+new Date().toISOString().slice(0,7)+'"><button onclick="printPayroll()">طباعة كشوف المرتبات</button></div>'+
+ '<div class="scroll"><table class="ttbl"><thead><tr><th>المعلم</th><th>الأساسي</th><th>علاوات</th><th>استقطاعات</th><th>سلف</th><th>غياب</th><th>المجموع</th></tr></thead><tbody>'+D.teachers.map(t=>{const p=tPay(t);return '<tr><td>'+esc(t.name)+'</td><td>'+Math.round(p.base)+'</td><td>'+Math.round(p.allow)+'</td><td>'+Math.round(p.ded)+'</td><td>'+Math.round(p.adv)+'</td><td>'+Math.round(p.absentDed)+'</td><td><b>'+Math.round(p.total)+'</b></td></tr>'}).join('')+'</tbody></table></div></div>';
+}
+function tReportsView(){
+ return '<div class="cd"><h3>التقارير والطباعة</h3><div class="row">'+
+ '<button onclick="printTeacherList()">قائمة المعلمين</button>'+
+ '<button onclick="printTeacherFiles()">الملفات الوظيفية</button>'+
+ '<button onclick="printTeacherSchedule()">الجدول الأسبوعي</button>'+
+ '<button onclick="printTeacherLoads()">كشف النصاب</button>'+
+ '<button onclick="printAttendanceReport()">الحضور والغياب</button>'+
+ '<button onclick="printLeaveReport()">الإجازات</button>'+
+ '<button onclick="printContractsReport()">العقود</button>'+
+ '<button onclick="printPayroll()">كشف المستحقات والمرتبات</button>'+
+ '</div></div>';
+}
+function tPermsView(){
+ return '<div class="cd"><h3>الصلاحيات</h3><div class="row"><label>دور المستخدم الحالي <select onchange="D.role=this.value;auditLog(\'role.change\',this.value);go(\'إدارة المعلمين\')">'+['director','hr','accountant'].map(r=>'<option value="'+r+'" '+(D.role===r?'selected':'')+'>'+(r==='director'?'مدير':r==='hr'?'موارد بشرية':'محاسب')+'</option>').join('')+'</select></label></div><p class="mt">المدير: جميع الصلاحيات. الموارد البشرية: إدارة المعلمين والحضور والإجازات. المحاسب: العقود والمرتبات.</p></div>'+
+ '<div class="cd"><h3>سجل التدقيق (Audit Log)</h3><div class="scroll"><table class="ttbl"><thead><tr><th>الوقت</th><th>المستخدم</th><th>الدور</th><th>العملية</th><th>التفاصيل</th></tr></thead><tbody>'+((D.audit||[]).slice(0,100).map(a=>'<tr><td>'+esc(a.ts)+'</td><td>'+esc(a.user)+'</td><td>'+esc(a.role)+'</td><td>'+esc(a.action)+'</td><td>'+esc(a.detail)+'</td></tr>').join('')||'<tr><td colspan="5">لا يوجد</td></tr>')+'</tbody></table></div></div>';
+}
+function printTeacherFile(i){const t=D.teachers[i];if(!t)return;printHtml('الملف الوظيفي - '+t.name,'<h2>'+esc(t.name)+' ('+esc(t.id)+')</h2><p>الهاتف: '+esc(t.personal?.phone||'')+'</p><p>التخصص: '+esc(t.qual?.specialization||'')+'</p><p>الحالة: '+tStatusBadge(t)+'</p><p>النصاب: '+teacherInfo(t.name).weekly+'/'+t.max+'</p>')}
+function printTeacherList(){printHtml('قائمة المعلمين','<table><tr><th>الرقم</th><th>المعلم</th><th>الهاتف</th><th>التخصص</th><th>الحالة</th><th>النصاب</th></tr>'+D.teachers.map(t=>'<tr><td>'+esc(t.id)+'</td><td>'+esc(t.name)+'</td><td>'+esc(t.personal?.phone||'')+'</td><td>'+esc(t.qual?.specialization||'')+'</td><td>'+tStatusBadge(t)+'</td><td>'+teacherInfo(t.name).weekly+'/'+t.max+'</td></tr>').join('')+'</table>')}
+function printTeacherFiles(){printHtml('الملفات الوظيفية',D.teachers.map(t=>'<h3>'+esc(t.name)+'</h3><p>'+esc(t.qual?.degree||'')+' - '+esc(t.qual?.specialization||'')+' | '+esc(t.personal?.phone||'')+'</p>').join(''))}
+function printTeacherSchedule(){printHtml('الجدول الأسبوعي للمعلمين',D.teachers.map(t=>{const info=teacherInfo(t.name);return '<h3>'+esc(t.name)+'</h3><p>'+info.weekly+' حصة</p>'}).join(''))}
+function printTeacherLoads(){printHtml('كشف النصاب','<table><tr><th>المعلم</th><th>الحصص</th><th>النصاب</th><th>التجاوز</th></tr>'+D.teachers.map(t=>{const w=teacherInfo(t.name).weekly;return '<tr><td>'+esc(t.name)+'</td><td>'+w+'</td><td>'+t.max+'</td><td>'+(w>t.max?'نعم':'لا')+'</td></tr>'}).join('')+'</table>')}
+function printAttendanceReport(){printHtml('الحضور والغياب',D.teachers.map(t=>'<h3>'+esc(t.name)+'</h3><p>حاضر: '+(t.attendance||[]).filter(a=>a.status==='present').length+' | غائب: '+(t.attendance||[]).filter(a=>a.status==='absent').length+'</p>').join(''))}
+function printLeaveReport(){printHtml('الإجازات','<table><tr><th>المعلم</th><th>النوع</th><th>من</th><th>إلى</th><th>أيام</th><th>الحالة</th></tr>'+D.teachers.flatMap(t=>(t.leaves||[]).map(l=>'<tr><td>'+esc(t.name)+'</td><td>'+esc(l.type)+'</td><td>'+esc(l.from)+'</td><td>'+esc(l.to)+'</td><td>'+l.days+'</td><td>'+esc(l.status)+'</td></tr>')).join('')+'</table>')}
+function printContractsReport(){printHtml('العقود','<table><tr><th>المعلم</th><th>نوع العقد</th><th>انتهاء</th><th>نظام الأجر</th><th>القيمة</th></tr>'+D.teachers.map(t=>'<tr><td>'+esc(t.name)+'</td><td>'+esc(t.contractType)+'</td><td>'+esc(t.contractEnd||'—')+'</td><td>'+esc(t.pay?.type)+'</td><td>'+t.pay?.value+'</td></tr>').join('')+'</table>')}
+function printPayroll(){printHtml('كشف المستحقات والمرتبات','<table><tr><th>المعلم</th><th>الأساسي</th><th>علاوات</th><th>استقطاعات</th><th>سلف</th><th>غياب</th><th>المجموع</th></tr>'+D.teachers.map(t=>{const p=tPay(t);return '<tr><td>'+esc(t.name)+'</td><td>'+Math.round(p.base)+'</td><td>'+Math.round(p.allow)+'</td><td>'+Math.round(p.ded)+'</td><td>'+Math.round(p.adv)+'</td><td>'+Math.round(p.absentDed)+'</td><td><b>'+Math.round(p.total)+'</b></td></tr>'}).join('')+'</table>')}
+function printHtml(title,html){const w=window.open('','_blank');if(!w)return alert('تعذر فتح نافذة الطباعة');w.document.write('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>'+title+'</title><style>body{font-family:Tajawal,Tahoma,sans-serif;padding:20px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ccc;padding:6px;text-align:center}th{background:#eee}</style></head><body><h2>'+title+'</h2>'+html+'</body></html>');w.document.close();setTimeout(()=>w.print(),500)}
+
+function classesView(){
+ const add=`<div class="cd"><h3>إضافة فصول</h3><div class="row"><select id="cs">${stages()}</select><input id="cg" type="number" dir="ltr" placeholder="رقم الصف (2)"><input id="cn" type="number" dir="ltr" placeholder="عدد الفصول"><button onclick="addC()">إضافة فصول</button></div></div>`;
+ if(!D.classes.length)return `<div class="hd"><h1>الفصول</h1></div>`+add+`<div class="cd empty"><b>لا توجد فصول بعد</b>أضف فصول المرحلة من الأعلى.</div>`;
+ return `<div class="hd"><h1>الفصول</h1></div>`+add+`<div class="cd"><h3>الفصول (${D.classes.length})</h3>`+table(['الفصل / القاعة',''],D.classes.map((c,i)=>[cname(c),del('classes',i)]))+`</div>`}
+function setView(){
+ const sb=snaps().map((x,i)=>`<button class="o" onclick="restoreSnap(${i})">استرجاع نسخة <bdi>${esc(x.day)}</bdi></button>`).join('');
+ return `<div class="hd"><h1>الإعدادات</h1></div>
+ <div class="cd"><h3>الفصل الدراسي</h3><div class="row">${dateIn('term','a','البداية')}${dateIn('term','b','النهاية')}</div></div>
+ <div class="cd"><h3>مواقيت الحصص وترتيبها</h3><div class="row"><label>بداية الدوام <input type="time" dir="ltr" value="${D.auto.start}" onchange="setAuto('start',this.value)"></label><label>مدة الحصة (دقيقة) <input type="number" dir="ltr" min="1" style="width:90px" value="${D.auto.len}" onchange="setAuto('len',this.value)"></label><label>مدة الاستراحة <input type="number" dir="ltr" min="1" style="width:90px" value="${D.auto.brk}" onchange="setAuto('brk',this.value)"></label></div><small>تُحسب المواقيت تلقائياً، ويمكنك تعديل أي وقت يدوياً.</small>${slotRows()}<div class="row"><button onclick="addSlot()">إضافة حصة</button><button class="o" onclick="addSlot(1)">إضافة استراحة</button></div></div>
+ <div class="cd"><h3>المدرسة</h3><div class="row"><label>المدرسة <input value="${esc(D.school)}" onchange="D.school=this.value;go()"></label><label>المستخدم <input value="${esc(D.user)}" onchange="D.user=this.value;go()"></label><label>تسمية الفصل <select onchange="D.fmt=this.value;go()">${[['s','مختصرة: 2 ث 1'],['f','كاملة: الثاني ثانوي 1']].map(([v,t])=>`<option value="${v}" ${D.fmt==v?'selected':''}>${t}</option>`).join('')}</select></label></div></div>
+ ${notifSettingsHtml()}
+ <div class="cd"><h3>النسخ الاحتياطي والخروج</h3><div class="row"><button onclick="backup()">تنزيل نسخة احتياطية مشفرة</button><button class="o" onclick="ME?unifiedLogout():Q.then(()=>{try{sessionStorage.removeItem('haomaPw')}catch(e){}try{localStorage.removeItem('haomaPw')}catch(e){};notifCloseCenter();notifClearToasts();location.reload()})">قفل وخروج</button>${sb}</div><p class="mt">${snaps().length?'نسخ تلقائية محفوظة على هذا الجهاز.':'لا توجد نسخ تلقائية بعد.'}</p></div>`}
+function subView(){
+ const S=SSTATE, st=subStatusInfo(), req=S.request, openReq=req&&['awaiting_document','pending','rejected'].includes(req.status);
+ const plans=['m','y','t'].map(k=>S.plans[k]?Object.assign({k},S.plans[k]):null).filter(Boolean);
+ const desc={m:'تجديد شهري مرن',y:'عام دراسي كامل بقيمة أفضل',t:'ثلاثة أعوام دراسية بأفضل قيمة'};
+ const now=Date.now();
+ const until=S.until?+S.until:0;
+ const daysLeft=until?Math.max(0,Math.ceil((until-now)/(86400000))):0;
+ const totalDays=S.plan&&S.plans[S.plan]?S.plans[S.plan].d:0;
+ const startDate=req&&req.createdAt?+req.createdAt:0;
+ const duration=totalDays||30;
+ const elapsed=startDate?Math.max(0,Math.min(duration,Math.floor((now-startDate)/86400000))):0;
+ const progress=duration?Math.min(100,Math.round(elapsed/duration*100)):0;
+ const alertLevel=daysLeft>7?'ok':daysLeft>0?'warn':daysLeft===0?'urgent':'expired';
+ const alertText=daysLeft>7?'اشتراك فعال':daysLeft>0?'قرب انتهاء الاشتراك':daysLeft===0?'ينتهي اليوم':'اشتراك منتهٍ';
+ const planLabel=S.planLabel||S.plan||'—';
+ const planInfo=S.plan&&S.plans[S.plan]?S.plans[S.plan]:null;
+ const lastPayment=req?{amount:req.amount,status:req.status,createdAt:req.createdAt,approvedAt:req.approvedAt,rejectedAt:req.rejectedAt,reason:req.reason}:null;
+ const expired=st.label==='منتهي'||st.label==='موقوف'||st.label==='ملغى';
+ const features=['print','pdf','excel','archive','backup','preview','reports'];
+ const featNames={print:'الطباعة',pdf:'تصدير PDF',excel:'تصدير Excel',archive:'الحفظ طويل المدى',backup:'النسخ الاحتياطي',preview:'المعاينة المتقدمة',reports:'التقارير'};
+ const hist=req&&Array.isArray(req.history)?req.history:[];
+ // Time indicator card
+ const timeCard=`<div class="cd subtime ${alertLevel}"><div class="subtime-head"><div><h3>مؤشر مدة الاشتراك</h3><p class="mt">${alertText}</p></div><span class="subbadge ${alertLevel==='ok'?'ok':alertLevel==='warn'?'wait':'no'}">${alertText}</span></div><div class="subtime-grid"><div class="subtime-item"><span>الأيام المتبقية</span><b>${daysLeft}</b></div><div class="subtime-item"><span>البداية</span><b>${subFmt(startDate||until-duration*86400000)}</b></div><div class="subtime-item"><span>النهاية</span><b>${subFmt(until)}</b></div><div class="subtime-item"><span>التجديد القادم</span><b>${subFmt(until)}</b></div></div><div class="subprogress"><div class="subprogress-bar" style="width:${progress}%"></div></div><div class="subprogress-labels"><span>${subFmt(startDate||until-duration*86400000)}</span><span>${progress}%</span><span>${subFmt(until)}</span></div>${daysLeft<=7&&daysLeft>0?`<div class="subnote warn">⚠️ اشتراكك ينتهي خلال ${daysLeft} ${daysLeft===1?'يوم':'أيام'}. جدّد الآن لتجنب انقطاع الخدمة.</div>`:''}${daysLeft===0?`<div class="subnote err">🚨 اشتراكك ينتهي اليوم! جدّد الآن لتجنب انقطاع الخدمة.</div>`:''}${expired?`<div class="subnote err">⛔ اشتراكك منتهٍ. بياناتك محفوظة. جدّد لاستعادة جميع المزايا.</div>`:''}</div>`;
+ // Subscription info card
+ const infoCard=`<div class="cd subinfo"><h3>معلومات الاشتراك</h3><div class="subinfo-grid"><div class="subinfo-row"><span>اسم الباقة</span><b>${esc(planLabel)}</b></div><div class="subinfo-row"><span>حالة الاشتراك</span><b>${esc(st.label)}</b></div><div class="subinfo-row"><span>تاريخ البداية</span><b>${subFmt(startDate||until-duration*86400000)}</b></div><div class="subinfo-row"><span>تاريخ التفعيل</span><b>${subFmt(req&&req.approvedAt?req.approvedAt:(startDate||until-duration*86400000))}</b></div><div class="subinfo-row"><span>تاريخ الانتهاء</span><b>${subFmt(until)}</b></div><div class="subinfo-row"><span>الأيام المتبقية</span><b>${daysLeft}</b></div><div class="subinfo-row"><span>التجديد القادم</span><b>${subFmt(until)}</b></div><div class="subinfo-row"><span>نوع الاشتراك / المدة</span><b>${planInfo?planInfo.l+' — '+planInfo.d+' يوم':'—'}</b></div><div class="subinfo-row"><span>آخر عملية دفع</span><b>${lastPayment?lastPayment.amount+' د.ل — '+({approved:'مقبولة',pending:'قيد المراجعة',rejected:'مرفوضة',awaiting_document:'بانتظار المستند'}[lastPayment.status]||lastPayment.status):'—'}</b></div></div></div>`;
+ // Plans comparison
+ const currentPlan=S.plan;
+ const planCards=plans.map(p=>`<div class="cd pl ${p.k===currentPlan?'pl-current':''}"><h3>${esc(p.l)}${p.k===currentPlan?' <span class="subbadge ok" style="font-size:10px">الحالية</span>':''}</h3><div class="pr">${p.p} <small>د.ل</small></div><div class="pd">${p.d} يوم</div><p class="mt">${desc[p.k]||''}</p>${p.k!==currentPlan?`<button class="o" style="margin-top:8px;width:100%" onclick="openSub('print')">تبديل إلى ${esc(p.l)}</button>`:''}</div>`).join('');
+ const plansSection=`<div class="cd"><h3>الباقات المتاحة</h3><div class="g3">${planCards}</div><div class="cd" style="margin-top:10px"><h3>كل الباقات تشمل</h3><p>الخطة الدراسية الرسمية، توليد الجدول ومنع التعارضات، جداول الامتحانات، الطباعة و<span lang="en">PDF</span> والتصدير والنسخ الاحتياطي، والبيانات المشفرة على الجهاز.</p><p class="mt">للاشتراك أو التجديد: فعّل من داخل النظام عبر التحويل المصرفي أو تواصل مع إدارة HAOMA عبر واتساب <bdi dir="ltr">+${esc(S.whatsapp||'218934754022')}</bdi>.</p></div></div>`;
+ // Additional features
+ const featSection=`<div class="cd"><h3>الميزات الإضافية</h3><div class="subfeat-grid">${features.map(f=>{const locked=!paidNow();return`<div class="subfeat-card"><div class="subfeat-info"><b>${featNames[f]}</b><small>${SUBF[f]?SUBF[f].desc:''}</small></div><div class="subfeat-status">${locked?'<span class="subbadge wait">بحاجة لاشتراك</span>':'<span class="subbadge ok">متاحة</span>'}</div>${locked?`<button class="o" onclick="openSub('${f}')">طلب تفعيل</button>`:''}</div>`}).join('')}</div></div>`;
+ // Subscription history
+ const histSection=hist.length?`<div class="cd"><h3>سجل الاشتراك</h3><ul class="substeps">${hist.map(h=>`<li class="${h.status==='approved'?'done':h.status==='rejected'?'bad':''}"><b>${{awaiting_document:'بانتظار المستند',pending:'قيد المراجعة',approved:'مقبول',rejected:'مرفوض',trial:'تجريبي'}[h.status]||h.status}</b><small>${esc(h.note||'')} — ${subFmtDT(h.at)}</small></li>`).join('')}</ul></div>`:'';
+ // Expired handling
+ const expiredSection=expired?`<div class="cd" style="border-color:#f0c4c4;background:#fde8e8"><h3 style="color:#9c1c1c">⛔ اشتراك منتهٍ</h3><p>بياناتك محفوظة. الوظائف المدفوعة متوقفة. جدّد لاستعادة جميع المزايا.</p><div class="tacts"><button onclick="openSub('print')">تجديد الاشتراك</button></div></div>`:'';
+ // Actions
+ const actions=`<div class="tacts">${S.active?'':'<button onclick="openSub(\'print\')">تفعيل الاشتراك</button>'}${openReq?`<button class="o" onclick="subOpenStatus()">متابعة طلب #${esc(req.ref||'')}</button>`:''}<button class="o" onclick="subRefresh(true).then(()=>go('الاشتراك'))">تحديث الحالة</button></div>`;
+ return `<div class="hd"><h1>الاشتراك</h1></div>${timeCard}${infoCard}${expiredSection}${actions}${plansSection}${featSection}${histSection}`;
+}
+
+const V_={
+'لوحة التحكم':dash,
+'إدارة المعلمين':teachersView,
+'الفصول':classesView,
+'المواد والنصاب':loadsView,
+'الجدول':tvView,
+'الامتحانات':exView,
+'الإعدادات':setView,
+'الاشتراك':subView};
+let tab='لوحة التحكم';
+function go(t){if(ME){const on=ME.orgName||(ME.org&&ME.org.name);if(on)D.school=on;}migrate();document.body.classList.remove('authmode');$('tm').innerHTML=D.term.a?`الفصل الدراسي: <bdi>${esc(D.term.a)}</bdi> إلى <bdi>${esc(D.term.b)}</bdi>`:'حدد تواريخ الفصل من الإعدادات';tab=t||tab;save();$('sn').textContent=D.school+(D.user?' | '+D.user:'');$('nav').innerHTML=Object.keys(V_).map(k=>`<button class="${k==tab?'on':''}" onclick="go('${k}')">${k}</button>`).join('');$('m').innerHTML=V_[tab]();subOnGo();decorateLocks();notifRenderBell();notifScan();notifSwOnce()}
+function pNormalizeNotes(){document.querySelectorAll('#print .notes[data-nstage]').forEach(el=>{const t=el.innerText.replace(/\r/g,'');el.innerHTML=noteHtml(t)})}
+document.addEventListener('keydown',e=>{
+ const t=e.target;
+ if(t&&t.matches&&t.matches('#m button.k[data-r]')){
+  const r=+t.dataset.r,c=+t.dataset.c;let nr=r,nc=c;
+  if(e.key==='ArrowLeft')nc=c+1;else if(e.key==='ArrowRight')nc=c-1;else if(e.key==='ArrowUp')nr=r-1;else if(e.key==='ArrowDown')nr=r+1;else return;
+  const nx=$('m').querySelector(`button.k[data-r="${nr}"][data-c="${nc}"]`);if(nx){e.preventDefault();nx.focus()}
+ }
+});
+$('print').addEventListener('input',e=>{
+ const el=e.target.closest?.('.notes[data-nstage]');if(!el)return;
+ const st=el.dataset.nstage,txt=el.innerText.replace(/\r/g,'');
+ if(st==='__exam')D.examNotes=txt;else if(st.startsWith('t:')){const t=D.teachers.find(x=>x.name===st.slice(2));if(t)t.note=txt}else D.printNotes[st]=txt;
+ document.querySelectorAll(`#print .notes[data-nstage="${st}"]`).forEach(o=>{if(o!==el)o.innerHTML=noteHtml(txt)});
+ saveSoon();
+});
+$('print').addEventListener('focusout',e=>{
+ const el=e.target.closest?.('.notes[data-nstage]');if(!el)return;
+ const txt=el.innerText.replace(/\r/g,'');el.innerHTML=noteHtml(txt);
+});
+window.addEventListener('beforeprint',()=>{pNormalizeNotes();fitLegend()});
+
+/* ===== HAOMA Smart Access – نظام الوصول الذكي والاشتراكات ===== */
+const SSTATE={loaded:false,state:'trial',active:false,until:null,plan:'',org:null,request:null,plans:{m:{l:'شهري',p:40,d:30},y:{l:'سنوي',p:450,d:365},t:{l:'3 سنوات',p:1200,d:1095}},whatsapp:'218934754022',bank:null,at:0};
+const SUBF={
+ print:{label:'الطباعة',title:'جدولك جاهز للطباعة!',desc:'فعّل اشتراك مدرستك للاستفادة من الطباعة والتصدير وحفظ الجداول دون قيود.'},
+ pdf:{label:'تصدير PDF',title:'احصل على نسخة رسمية قابلة للمشاركة',desc:'فعّل الاشتراك لطباعة جداولك وحفظها PDF بجودة احترافية ومشاركتها رسمياً.'},
+ excel:{label:'تصدير Excel',title:'استخدم بياناتك خارج النظام',desc:'فعّل الاشتراك لتصدير الجداول والبيانات واستخدامها في برامجك الأخرى.'},
+ archive:{label:'الحفظ طويل المدى',title:'احتفظ بأرشيف مدرستك',desc:'فعّل الاشتراك لحفظ جداولك وأرشيفك الدراسي والرجوع إليه في أي وقت.'},
+ backup:{label:'النسخ الاحتياطي',title:'احمِ بياناتك من الفقدان',desc:'فعّل الاشتراك لتنزيل نسخة احتياطية مشفرة من بيانات مدرستك.'},
+ preview:{label:'المعاينة المتقدمة',title:'استعرض جميع تفاصيل الجداول',desc:'فعّل الاشتراك للاستفادة من المعاينة المتقدمة وكل تفاصيل الجداول.'},
+ reports:{label:'التقارير',title:'احصل على تقارير مدرسية متكاملة',desc:'فعّل الاشتراك للحصول على تقارير مدرسية شاملة وجاهزة للطباعة.'}
+};
+const SUB_BENEFITS=['طباعة جميع الجداول','تصدير PDF وExcel','حفظ طويل المدى','قاعدة بيانات خاصة بالمدرسة'];
+let SUBUI=null,SUBPOLL=null;
+function paidNow(){return !!(SSTATE.active&&(!SSTATE.until||Date.now()<+SSTATE.until))}
+function subFmt(t){return t?new Date(+t).toLocaleDateString('ar-LY-u-nu-latn',{year:'numeric',month:'long',day:'numeric'}):'—'}
+function subFmtDT(t){return t?new Date(+t).toLocaleString('ar-LY-u-nu-latn',{dateStyle:'medium',timeStyle:'short'}):'—'}
+function subStatusInfo(){
+ const r=SSTATE.request;let st=SSTATE.state||'trial';
+ if(paidNow())st='active';
+ if(st==='active')return{label:'اشتراك نشط',cls:'ok',desc:'اشتراك مدرستك مفعّل. يمكنك الطباعة والتصدير والنسخ الاحتياطي وكل المزايا'+(SSTATE.until?' حتى '+subFmt(SSTATE.until):'')+'.'};
+ if(st==='pending')return{label:'قيد المراجعة',cls:'wait',desc:'تم استلام مستند الدفع وطلبك قيد مراجعة الإدارة. سنفعّل الاشتراك تلقائياً بعد الاعتماد.'};
+ if(st==='awaiting_document')return{label:'بانتظار المستند',cls:'wait',desc:'تم إنشاء طلب الاشتراك. أرفع إيصال التحويل لإرساله إلى الإدارة.'};
+ if(st==='rejected')return{label:'مرفوض',cls:'no',desc:'تم رفض الطلب'+(r&&r.reason?' — السبب: '+r.reason:'')+'. يمكنك إعادة رفع مستند دفع جديد.'};
+ if(st==='expired')return{label:'منتهي',cls:'no',desc:'انتهى اشتراك مدرستك. بياناتك محفوظة ويمكنك التجديد لاستعادة كل المزايا.'};
+ if(st==='suspended')return{label:'موقوف',cls:'no',desc:'تم إيقاف الاشتراك مؤقتاً. تواصل مع إدارة HAOMA.'};
+ if(st==='cancelled')return{label:'ملغى',cls:'no',desc:'تم إلغاء الاشتراك. تواصل مع إدارة HAOMA للتجديد.'};
+ return{label:'نسخة تجريبية',cls:'wait',desc:'أنشئ الجداول واستعرضها مجاناً. الطباعة والتصدير والنسخ الاحتياطي تتطلب تفعيل الاشتراك.'};
+}
+function updateBadge(){const b=$('bd');if(!b)return;const st=subStatusInfo();b.textContent=st.label;b.className='bd '+st.cls;}
+function decorateLocks(){
+ document.querySelectorAll('#m .lk').forEach(x=>x.remove());
+ document.querySelectorAll('#m .feat-locked').forEach(b=>{b.classList.remove('feat-locked');b.removeAttribute('title')});
+ if(paidNow()||document.body.classList.contains('authmode'))return;
+ document.querySelectorAll('#m button').forEach(b=>{const oc=b.getAttribute('onclick')||'';if(/pA3\(|pA4\(|pExam\(|backup\(|openPrint\(/.test(oc)&&!b.classList.contains('feat-locked')){b.insertAdjacentHTML('afterbegin','<span class="lk" aria-hidden="true">🔒</span> ');b.classList.add('feat-locked');b.title='ميزة مدفوعة — فعّل الاشتراك';}});
+}
+async function subRefresh(force){
+ if(!force&&SSTATE.at&&Date.now()-SSTATE.at<12000)return SSTATE;
+ SSTATE.at=Date.now();
+ const prev=SSTATE.state+'|'+SSTATE.active+'|'+(SSTATE.request?SSTATE.request.id+':'+SSTATE.request.status:'')+'|'+JSON.stringify(SSTATE.plans);
+ try{const r=await fetch('/api/subscription/status',{credentials:'include',cache:'no-store'});
+  if(r.ok){const d=await r.json();if(d.ok){SSTATE.loaded=true;SSTATE.state=d.state||'trial';SSTATE.active=!!d.active;SSTATE.until=d.until||null;SSTATE.plan=d.plan||'';SSTATE.org=d.org||null;SSTATE.request=d.request||null;if(d.plans)SSTATE.plans=d.plans;if(d.whatsapp)SSTATE.whatsapp=d.whatsapp;if(d.bank){SSTATE.bank=d.bank;SSTATE.bankPlan=(d.request&&d.request.plan)||SSTATE.plan||''}}}
+ }catch(e){}
+ updateBadge();notifSubAlerts();notifRenderBell();
+ const now=SSTATE.state+'|'+SSTATE.active+'|'+(SSTATE.request?SSTATE.request.id+':'+SSTATE.request.status:'')+'|'+JSON.stringify(SSTATE.plans);
+ if(now!==prev&&tab==='الاشتراك'&&!document.body.classList.contains('authmode')&&$('m')&&!( $('dlg')&&$('dlg').open)){$('m').innerHTML=V_[tab]();decorateLocks()}
+ return SSTATE;
+}
+function subOnGo(){
+ updateBadge();decorateLocks();subRefresh();
+ if(!SUBPOLL)SUBPOLL=setInterval(()=>{if(!document.body.classList.contains('authmode')&&$('m')&&!( $('dlg')&&$('dlg').open))subRefresh(true)},45000);
+}
+const subPlan=()=>SSTATE.plans[SUBUI&&SUBUI.plan]||SSTATE.plans.y||{l:'سنوي',p:450,d:365};
+function subErr(m){if(SUBUI){SUBUI.error=m||'';subRender()}}
+function subOpenStatus(){const req=SSTATE.request;const f=(req&&req.features&&req.features[0])||'print';openSub(f,true)}
+function openSub(feature,statusOnly){
+ const key=SUBF[feature]?feature:'print', req=SSTATE.request;
+ SUBUI={feature:key,step:(statusOnly&&req)?'status':'method',plan:(req&&req.plan)||SSTATE.plan||'y',method:'',files:[],reqId:(req&&['awaiting_document','pending','rejected'].includes(req.status))?req.id:null,ref:req?req.ref:'',bank:SSTATE.bank||null,amount:0,error:'',busy:false,msg:'',waUrl:''};
+ const d=$('dlg');if(!d)return;
+ d.innerHTML=subModalHTML();d.classList.add('wide');if(!d.open)d.showModal();
+ if(statusOnly)subRefresh(true).then(()=>{if(SUBUI&&SUBUI.step==='status'&&$('dlg')&&$('dlg').open)subRender()});
+}
+function subRender(){
+ const d=$('dlg');if(!d||!SUBUI)return;
+ const top=d.scrollTop;d.innerHTML=subModalHTML();
+ if(!d.open)d.showModal();
+ const nm=d.querySelector('.subm');if(nm)nm.scrollTop=0;
+}
+function subHead(title,sub){
+ return `<button class="sclose" onclick="$('dlg').close()" aria-label="إغلاق">×</button><div class="subhero"><span class="subbadge paid">ميزة مدفوعة</span><h2>${esc(title)}</h2>${sub?`<p>${esc(sub)}</p>`:''}</div>`;
+}
+function subModalHTML(){
+ if(!SUBUI)return '';
+ const f=SUBF[SUBUI.feature]||SUBF.print, pl=subPlan(), b=SUBUI.bank||SSTATE.bank||{}, req=SSTATE.request;
+ const err=SUBUI.error?`<div class="suberr">${esc(SUBUI.error)}</div>`:'';
+ const close=`<div class="subfoot"><button class="sbtn ghost" onclick="$('dlg').close()">العودة إلى النظام</button></div>`;
+ if(SUBUI.step==='method'){
+  const plans=['m','y','t'].map(k=>SSTATE.plans[k]?`<button type="button" class="subplan ${SUBUI.plan===k?'on':''}" onclick="subPickPlan('${k}')"><b>${esc(SSTATE.plans[k].l)}</b><span class="pr">${SSTATE.plans[k].p} <small>د.ل</small></span><small>${SSTATE.plans[k].d} يوم</small></button>`:'').join('');
+  let banner='';
+  if(req&&['pending','awaiting_document','rejected'].includes(req.status)){
+   const m={pending:['wait','طلبك #'+(req.ref||'')+' قيد المراجعة'],awaiting_document:['wait','طلبك #'+(req.ref||'')+' بانتظار مستند الدفع'],rejected:['err','تم رفض طلبك #'+(req.ref||'')+(req.reason?' — السبب: '+req.reason:'')]}[req.status];
+   banner=`<div class="subnote ${m[0]==='err'?'err':'warn'}">${esc(m[1])} <button class="sbtn light" style="padding:4px 10px;font-size:12px;margin-inline-start:8px" onclick="subShowStatus()">عرض حالة الطلب</button>${req.status==='rejected'?' <button class="sbtn" style="padding:4px 10px;font-size:12px" onclick="subReupload()">إعادة رفع المستند</button>':''}</div>`;
+  }
+  return `<div class="subm">${subHead('تفعيل ميزة '+f.label,f.desc)}<ul class="subpoints">${SUB_BENEFITS.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${banner}<h4>اختر الباقة المناسبة</h4><div class="subplans">${plans}</div><h4>كيف تريد تفعيل الاشتراك؟</h4><div class="submethods"><button class="sbtn wa" onclick="subGo('whatsapp')"><b>التواصل مع HAOMA عبر WhatsApp</b><small>محادثة مباشرة مع فريق المبيعات</small></button><button class="sbtn bank" onclick="subGo('bank')"><b>الدفع عبر التحويل المصرفي</b><small>بيانات الحساب ورفع إيصال التحويل</small></button></div>${err}${SUBUI.busy?'<div class="subwait">جاري تجهيز الطلب...</div>':''}${close}</div>`;
+ }
+ if(SUBUI.step==='bank'){
+  const rows=[['اسم المستفيد',b.beneficiary],['المصرف',b.bank],['رقم الحساب',b.account],['رقم الآيبان IBAN',b.iban]].filter(x=>x[1]).map(x=>`<div class="subrow"><span>${esc(x[0])}</span><bdi dir="ltr">${esc(x[1])}</bdi></div>`).join('');
+  return `<div class="subm">${subHead('الدفع عبر التحويل المصرفي','خطوة 1 من 3 — حوّل قيمة الاشتراك إلى الحساب الرسمي ثم ارفع إيصال التحويل.')}<div class="subnote">الباقة المختارة: <b>${esc(pl.l)}</b> — <b>${pl.p} د.ل</b> (${pl.d} يوم)${SUBUI.ref?` · رقم الطلب <b>#${esc(SUBUI.ref)}</b>`:''}</div><div class="subbank"><h4 style="margin-top:0">بيانات التحويل المصرفي</h4>${rows||'<div class="subnote warn">لم تُضف بيانات الحساب المصرفي بعد. تواصل مع HAOMA عبر واتساب لتأكيد بيانات التحويل قبل إتمام العملية.</div>'}${b.note?`<div class="subnote">${esc(b.note)}</div>`:''}<div class="subrow"><span>قيمة الاشتراك</span><b>${pl.p} د.ل</b></div><div class="tacts"><button class="sbtn light" onclick="subCopyBank()">نسخ بيانات الحساب</button><span class="subhint" id="subCopyMsg"></span></div></div>${err}<div class="subfoot"><button class="sbtn light" onclick="subBackMethod()">رجوع</button><button class="sbtn bank" onclick="subToUpload()">لقد حوّلت المبلغ — رفع إيصال التحويل</button></div></div>`;
+ }
+ if(SUBUI.step==='upload'){
+  const files=SUBUI.files.map((x,i)=>`<div class="subfile"><span>${esc(x.name)} <small class="subhint">(${Math.max(1,Math.round(x.size/1024))} ك.ب)</small></span><button type="button" onclick="subRemoveFile(${i})">حذف</button></div>`).join('');
+  return `<div class="subm">${subHead('رفع مستند إثبات الدفع','خطوة 2 من 3 — بعد إتمام التحويل ارفع صورة الإيصال أو ملف PDF لإرساله إلى إدارة الاشتراكات.')}<div class="subnote">الباقة: <b>${esc(pl.l)}</b> — <b>${pl.p} د.ل</b>${SUBUI.ref?` · رقم الطلب <b>#${esc(SUBUI.ref)}</b>`:''}</div><div class="subnote warn">لا يتم تفعيل الاشتراك بمجرد رفع الإيصال. تراجع الإدارة وصول المبلغ إلى حساب الشركة ثم يُعتمد الطلب ويُفعّل الاشتراك تلقائياً.</div><input type="file" id="subFiles" accept="image/jpeg,image/png,application/pdf" multiple onchange="subPickFiles(this)"><p class="subhint">JPG · PNG · PDF — حتى 3 ملفات، بحد أقصى 4 ميجابايت لكل ملف.</p>${files}${err}<div class="subfoot"><button class="sbtn light" onclick="subBackMethod()">رجوع</button><button class="sbtn bank" onclick="subSubmitBank()" ${SUBUI.busy?'disabled':''}>${SUBUI.busy?'جاري الإرسال...':'إرسال مستند الدفع'}</button></div></div>`;
+ }
+ if(SUBUI.step==='status'){
+  const r=req||{};const st=r.status||SSTATE.state;
+  const labelMap={awaiting_document:'بانتظار المستند',pending:'قيد المراجعة',approved:'معتمد',rejected:'مرفوض',suspended:'موقوف',cancelled:'ملغى'};
+  const clsMap={awaiting_document:'wait',pending:'wait',approved:'ok',rejected:'no',suspended:'no',cancelled:'no'};
+  const hasFiles=(r.files&&r.files.length)||r.file;
+  const steps=[
+   {t:'تم إنشاء طلب الاشتراك',s:'تم تسجيل الطلب بنجاح.',done:true},
+   {t:'تم استلام مستند الدفع',s:hasFiles?'تم رفع الإيصال وإرساله للإدارة.':'بانتظار رفع إيصال التحويل.',done:!!hasFiles,cur:st==='awaiting_document'},
+   {t:'مراجعة التحويل المصرفي',s:st==='rejected'?('تم رفض الطلب: '+(r.reason||'يرجى مراجعة الإدارة')):st==='pending'?'بانتظار التحقق من وصول المبلغ.':(st==='approved'?'تم التحقق من وصول المبلغ واعتماد الطلب.':'تبدأ بعد استلام المستند.'),done:st==='approved',cur:st==='pending'||st==='rejected',bad:st==='rejected'},
+   {t:'تفعيل الاشتراك',s:paidNow()?'تم تفعيل الاشتراك بنجاح.':'يتم التفعيل تلقائياً بعد اعتماد الدفع.',done:paidNow(),cur:st==='approved'&&!paidNow()}
+  ];
+  const acts=st==='rejected'?`<button class="sbtn bank" onclick="subReupload()">إعادة رفع المستند</button>`:st==='awaiting_document'?`<button class="sbtn bank" onclick="subToUpload()">رفع مستند الدفع</button>`:`<button class="sbtn light" onclick="subRefreshStatus()">تحديث الحالة</button>`;
+  return `<div class="subm">${subHead('طلب الاشتراك '+(r.ref?'#'+r.ref:''),paidNow()?'اشتراك مدرستك نشط الآن. يمكنك استخدام جميع المزايا.':'يمكنك متابعة حالة طلبك من هنا.')}<div class="subnote"><b>الحالة:</b> <span class="subbadge ${clsMap[st]||'wait'}">${labelMap[st]||st||'—'}</span>${r.planLabel||pl?' · <b>الباقة:</b> '+esc(r.planLabel||pl.l)+' — '+(r.amount||pl.p)+' د.ل':''}${r.until?' · <b>نهاية الصلاحية:</b> '+subFmt(r.until):''}${r.createdAt?'<br><b>تاريخ الطلب:</b> '+subFmtDT(r.createdAt):''}${r.reason&&st==='rejected'?'<br><b>سبب الرفض:</b> '+esc(r.reason):''}</div><ul class="substeps">${steps.map(x=>`<li class="${x.done?'done':''} ${x.cur?'cur':''} ${x.bad?'bad':''}"><b>${x.t}</b><small>${esc(x.s)}</small></li>`).join('')}</ul>${err}${SUBUI.busy?'<div class="subwait">جاري تحديث الحالة...</div>':''}<div class="subfoot"><button class="sbtn ghost" onclick="$('dlg').close()">إغلاق</button>${acts}${st!=='pending'&&st!=='awaiting_document'?'':''}<button class="sbtn light" onclick="subOpenWhatsAppExisting()">تواصل عبر WhatsApp</button></div></div>`;
+ }
+ if(SUBUI.step==='wa'){
+  return `<div class="subm">${subHead('تم تجهيز طلبك عبر WhatsApp','تم تسجيل الطلب وفتح محادثة واتساب مع فريق مبيعات HAOMA في نافذة جديدة. أرسل الرسالة الظاهرة لديهم لمتابعة التفعيل.')}<div class="subnote"><b>رقم الطلب:</b> #${esc(SUBUI.ref||'')}<br><b>الباقة:</b> ${esc(pl.l)} — ${pl.p} د.ل</div>${SUBUI.waUrl?`<div class="tacts"><a class="sbtn wa" href="${esc(SUBUI.waUrl)}" target="_blank" rel="noreferrer">فتح محادثة WhatsApp</a></div>`:''}${err}<div class="subfoot"><button class="sbtn ghost" onclick="$('dlg').close()">العودة إلى النظام</button><button class="sbtn light" onclick="subShowStatus()">متابعة حالة الطلب</button></div></div>`;
+ }
+ return '';
+}
+function subPickPlan(k){if(!SSTATE.plans[k]||!SUBUI)return;SUBUI.plan=k;SUBUI.error='';subRender();fetch('/api/subscription/plans?plan='+k,{credentials:'include'}).then(r=>r.json()).then(d=>{if(d&&d.ok&&d.bank){SSTATE.bank=d.bank;if(SUBUI&&SUBUI.plan===k)SUBUI.bank=d.bank}}).catch(()=>{})}
+function subBackMethod(){if(!SUBUI)return;SUBUI.step='method';SUBUI.error='';SUBUI.busy=false;subRender()}
+function subShowStatus(){if(!SUBUI)return;SUBUI.step='status';SUBUI.error='';subRender();subRefreshStatus()}
+function subRefreshStatus(){if(!SUBUI)return;SUBUI.busy=true;subRender();subRefresh(true).then(()=>{if(!SUBUI)return;SUBUI.busy=false;if(SSTATE.request)SUBUI.reqId=SSTATE.request.id;subRender()})}
+function subReupload(){const r=SSTATE.request;if(!r||!SUBUI)return;SUBUI.reqId=r.id;SUBUI.ref=r.ref;SUBUI.plan=r.plan||SUBUI.plan;SUBUI.step='upload';SUBUI.error='';SUBUI.files=[];subRender()}
+async function subEnsureReq(method){
+ if(SUBUI.reqId)return{id:SUBUI.reqId,ref:SUBUI.ref,bank:SUBUI.bank};
+ const r=await fetch('/api/payment-request',{method:'POST',headers:{'content-type':'application/json'},credentials:'include',body:JSON.stringify({plan:SUBUI.plan,method,features:[SUBUI.feature],school:D.school,user:D.user,phone:''})});
+ let d;try{d=await r.json()}catch(e){throw new Error('تعذر الاتصال بالخادم')}
+ if(!r.ok||!d.ok)throw new Error(d.error||'تعذر إنشاء طلب الاشتراك');
+ SUBUI.reqId=d.id;SUBUI.ref=d.ref;if(d.bank)SUBUI.bank=d.bank;if(d.amount)SUBUI.amount=d.amount;
+ return d;
+}
+async function subGo(method){
+ if(!SUBUI)return;
+ if(!SUBUI.plan||!SSTATE.plans[SUBUI.plan])return subErr('اختر الباقة أولاً');
+ SUBUI.error='';SUBUI.method=method;
+ if(method==='whatsapp')return subWhatsApp();
+ SUBUI.busy=true;subRender();
+ try{const d=await subEnsureReq('bank');if(d.bank)SUBUI.bank=d.bank;SUBUI.step='bank'}catch(e){SUBUI.error=e.message||'تعذر الاتصال بالخادم'}
+ SUBUI.busy=false;subRender();
+}
+function subWaMessage(withRef){
+ const pl=subPlan(), f=SUBF[(SUBUI&&SUBUI.feature)||'print']||SUBF.print;
+ const school=(ME&&(ME.orgName||(ME.org&&ME.org.name)))||(SSTATE.org&&SSTATE.org.name)||D.school||'—';
+ const sid=(ME&&ME.org&&ME.org.id)||(SSTATE.org&&SSTATE.org.id)||'—';
+ const ref=(withRef&&SUBUI&&SUBUI.ref)?SUBUI.ref:(SSTATE.request&&SSTATE.request.ref)||'';
+ return 'السلام عليكم ورحمة الله وبركاته،\
+\
+نرغب في تفعيل الاشتراك المدفوع لنظام HAOMA EDU.\
+\
+اسم المدرسة: '+school+'\
+رقم المدرسة: '+sid+'\
+الباقة المطلوبة: '+pl.l+' — '+pl.p+' د.ل\
+الميزة المطلوبة: '+f.label+'\
+'+(ref?'رقم الطلب: #'+ref+'\
+':'')+'\
+نرجو تزويدنا بباقات الاشتراك وآلية التفعيل.\
+\
+شكراً لكم.\
+HAOMA EDU';
+}
+function subWaUrl(msg){return 'https://wa.me/'+(SSTATE.whatsapp||'218934754022')+'?text='+encodeURIComponent(msg)}
+async function subWhatsApp(){
+ if(!SUBUI)return;
+ SUBUI.busy=true;subRender();
+ try{await subEnsureReq('whatsapp')}catch(e){SUBUI.busy=false;SUBUI.error=e.message||'تعذر إنشاء الطلب';subRender();return}
+ const url=subWaUrl(subWaMessage(true));
+ try{window.open(url,'_blank','noopener')}catch(e){}
+ SUBUI.waUrl=url;SUBI.step='wa';
+ SUBUI.busy=false;subRefresh(true);subRender();
+}
+function subOpenWhatsAppExisting(){const url=subWaUrl(subWaMessage(false));try{window.open(url,'_blank','noopener')}catch(e){}}
+function subCopyBank(){
+ const b=(SUBUI&&SUBUI.bank)||SSTATE.bank||{},pl=subPlan();
+ const txt=['بيانات التحويل المصرفي — HAOMA EDU','اسم المستفيد: '+(b.beneficiary||''),b.bank?'المصرف: '+b.bank:'',b.account?'رقم الحساب: '+b.account:'',b.iban?'IBAN: '+b.iban:'','قيمة الاشتراك: '+pl.p+' د.ل ('+pl.l+')'].filter(Boolean).join('\
+');
+ const done=()=>{const m=$('subCopyMsg');if(m)m.textContent='تم نسخ بيانات الحساب.'};
+ try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done).catch(()=>{});else done()}catch(e){}
+ const m=$('subCopyMsg');if(m&&!m.textContent)m.textContent='انسخ البيانات يدوياً.';
+ return false;
+}
+async function subToUpload(){
+ if(!SUBUI)return;SUBUI.error='';
+ if(!SUBUI.reqId){SUBUI.busy=true;subRender();try{const d=await subEnsureReq('bank');if(d.bank)SUBUI.bank=d.bank}catch(e){SUBUI.busy=false;SUBUI.error=e.message||'تعذر الاتصال بالخادم';subRender();return}}
+ SUBUI.busy=false;SUBUI.step='upload';subRender();
+}
+const subReadFile=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsDataURL(f)});
+async function subPickFiles(input){
+ if(!SUBUI)return;SUBUI.error='';
+ const list=[...input.files||[]];
+ for(const f of list){
+  if(SUBUI.files.length>=3){SUBUI.error='يمكن إرفاق 3 ملفات كحد أقصى.';break}
+  if(!/^(image\/jpeg|image\/png|application\/pdf)$/.test(f.type)){SUBUI.error='نوع الملف غير مدعوم: '+f.name+' — المسموح JPG أو PNG أو PDF.';continue}
+  if(f.size>4*1024*1024){SUBUI.error='حجم الملف كبير: '+f.name+' — الحد الأقصى 4 ميجابايت.';continue}
+  try{const data=await subReadFile(f);SUBUI.files.push({name:f.name,size:f.size,type:f.type,data})}catch(e){SUBUI.error='تعذر قراءة الملف: '+f.name}
+ }
+ subRender();
+}
+function subRemoveFile(i){if(!SUBUI)return;SUBUI.files.splice(i,1);subRender()}
+async function subSubmitBank(){
+ if(!SUBUI)return;
+ if(!SUBUI.files.length)return subErr('اختر مستند الدفع أولاً.');
+ SUBUI.busy=true;SUBUI.error='';subRender();
+ try{
+  await subEnsureReq('bank');
+  const r=await fetch('/api/payment-request/upload',{method:'POST',headers:{'content-type':'application/json'},credentials:'include',body:JSON.stringify({id:SUBUI.reqId,files:SUBUI.files.map(f=>({name:f.name,data:f.data}))})});
+  let d;try{d=await r.json()}catch(e){throw new Error('تعذر الاتصال بالخادم')}
+  if(!r.ok||!d.ok)throw new Error(d.error||'تعذر إرسال مستند الدفع');
+  SUBUI.files=[];if(d.request)SSTATE.request=d.request;SSTATE.state='pending';SSTATE.active=false;SSTATE.at=0;
+  await subRefresh(true);SUBUI.step='status';SUBUI.msg='';
+ }catch(e){SUBUI.error=e.message||'تعذر إرسال مستند الدفع'}
+ SUBUI.busy=false;updateBadge();subRender();
+}
+document.addEventListener('keydown',e=>{
+ if((e.ctrlKey||e.metaKey)&&(e.key==='p'||e.key==='P')&&!document.body.classList.contains('authmode')&&!paidNow()){e.preventDefault();openSub('print')}
+},true);
+
+async function tryAutoUnlock(){
+ const pw=sessionStorage.getItem('haomaPw');
+ if(!pw) return false;
+ let raw=vaultGet();
+ const legacy=!raw && !!ME && !!(localStorage.getItem('haomaEnc')||'');
+ if(!raw && legacy) raw=localStorage.getItem('haomaEnc')||'';
+ if(!raw) return false;
+ try{
+  const o=JSON.parse(raw);
+  SALT=ub(o.s);KEY=await derive(pw,SALT);
+  const dec=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(o.iv)},KEY,ub(o.d))));
+  // Ownership verification (vault must belong to current user/org)
+  if(ME&&o.orgId&&ME.org&&ME.org.id&&o.orgId!==ME.org.id) throw new Error('vault_mismatch');
+  if(ME){const names=[ME.orgName,ME.org&&ME.org.name].filter(Boolean).map(normName);if(names.length&&!names.includes(normName(dec.school))) throw new Error('vault_mismatch');}
+  // Legacy migration: move haomaEnc to scoped vault
+  if(legacy && ME){
+   if(o.orgId&&ME.org&&ME.org.id&&o.orgId!==ME.org.id) throw new Error('legacy_mismatch');
+   const names=[ME.orgName,ME.org&&ME.org.name].filter(Boolean).map(normName);
+   if(names.length&&!names.includes(normName(dec.school))) throw new Error('legacy_mismatch');
+   const out=JSON.stringify({s:o.s,iv:o.iv,d:o.d,orgId:(ME.org&&ME.org.id)||'',orgName:ME.orgName||'',ownerEmail:(ME.user&&ME.user.email)||''});
+   vaultSet(out);try{localStorage.removeItem('haomaEnc')}catch(e){}
+  }
+  Object.assign(D,dec);
+  // Sync school name with control panel (org name) so they always match
+  if(ME){const on=ME.orgName||(ME.org&&ME.org.name);if(on)D.school=on;}
+  try{sessionStorage.setItem('haomaPw',pw)}catch(e){}
+  document.body.classList.remove('authmode');
+  go();notifWelcome();
+  return true;
+ }catch(e){sessionStorage.removeItem('haomaPw');return false}
+}
+async function bootAuth(){
+ try{const r=await fetch('/api/auth/me',{credentials:'include'});if(r.ok){const d=await r.json();if(d.ok){ME=d;if(await tryAutoUnlock())return;lock();return}}if(r.status===401&&/haoma\.ly$/.test(location.hostname)){location.href='https://edu.haoma.ly/login?next='+encodeURIComponent(location.href);return}}catch(e){}
+ if(await tryAutoUnlock()) return;
+ lock();
+}
+bootAuth()
+function closeDlg(){const d=document.getElementById("dlg");if(d&&d.open)d.close()}
+</script>
+<script type="module">
+import { makeLocalStorageAdapter, makeIndexedDBAdapter, makeSQLiteAdapter } from './shared/storage.js';
+if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) { import('./capacitor_bridge.js').catch(function () {}); }
+import { makeSyncQueue } from './shared/sync-queue.js';
+import { makeApiClient } from './shared/api.js';
+import { makeOnlineStatus } from './shared/online-status.js';
+import { makeSyncEngine } from './shared/sync-engine.js';
+import { showConflict } from './shared/conflict-ui.js';
+
+(async function initOfflineEngine(){
+  try {
+    // Service worker registration + update handling
+    if ('serviceWorker' in navigator) {
+      const reg = await navigator.serviceWorker.register('/sw.js').catch(()=>null);
+      if (reg) {
+        reg.addEventListener('updatefound', () => {
+          const nw = reg.installing;
+          if (!nw) return;
+          nw.addEventListener('statechange', () => {
+            if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+              // New version available; prompt user
+              try { if (confirm('نسخة جديدة متاحة. تحديث الآن؟')) { nw.postMessage({type:'SKIP_WAITING'}); location.reload(); } } catch(e){}
+            }
+          });
+        });
+      }
+      navigator.serviceWorker.addEventListener('message', (e) => {
+        if (!e.data) return;
+        if (e.data.type === 'SW_UPDATED') { /* new version activated */ }
+        if (e.data.type === 'SW_ROLLED_BACK') { /* rollback done */ }
+      });
+    }
+
+    // Online status + sync engine (local storage adapter scoped to org if available)
+    const scope = (window.ME && window.ME.org && window.ME.org.id) ? window.ME.org.id : 'default';
+    const isCapacitor = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+    const adapter = (window.desktopBridge && window.haomaStorageBridge)
+      ? makeSQLiteAdapter(window.haomaStorageBridge)
+      : (isCapacitor ? makeIndexedDBAdapter('haoma') : makeLocalStorageAdapter(scope));
+    const queue = makeSyncQueue(adapter);
+    const api = makeApiClient({ baseUrl: '', queue });
+    const engine = makeSyncEngine({ queue, api, storage: adapter, onConflict: (c) => showConflict(c, { onResolve: (res) => { /* resolution recorded; server reconcile in Phase 6 */ } }) });
+    const status = makeOnlineStatus({ onOnline: () => engine.drain().catch(()=>{}) });
+    status.start();
+    engine.startAuto(30000);
+
+    // Expose for debugging / other scripts
+    window.__haomaOffline = { queue, api, engine, status, adapter };
+  } catch (e) {
+    // Never break the app if offline engine init fails
+    try { console.warn('offline engine init failed', e); } catch(err){}
+  }
+})();
+</script>
+</body></html>
