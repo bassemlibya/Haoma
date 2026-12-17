@@ -7,7 +7,8 @@ export default {
     "one": "HAOMA ONE",
     "labs": "المختبر",
     "technology": "التقنية",
-    "contact": "تواصل معنا"
+    "contact": "تواصل معنا",
+    "downloads": "التنزيلات"
   },
   "hero": {
     "eyebrow": "هندسة برمجيات وحلول رقمية",

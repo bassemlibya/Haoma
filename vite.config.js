@@ -11,7 +11,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: entry('./index.html'),
-        haomaOne: entry('./products/haoma-one/index.html')
+        haomaOne: entry('./products/haoma-one/index.html'),
+        downloads: entry('./downloads/index.html')
       }
     }
   }

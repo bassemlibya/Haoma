@@ -2,7 +2,7 @@
 // Text content lives in home.<lang>.js.
 export const PRODUCT_STYLE = {
   one: { color: '#6d4df6', icon: 'one', href: '/products/haoma-one/', character: 'haoma-mascot' },
-  edu: { color: '#5b3fd6', icon: 'edu', character: 'edu' },
+  edu: { color: '#5b3fd6', icon: 'edu', character: 'edu', href: 'https://edu.haoma.ly' },
   oil: { color: '#b84a0a', icon: 'oil', character: 'oil' },
   finance: { color: '#0b7a5a', icon: 'finance', character: 'finance' },
   nexus: { color: '#1d4fd8', icon: 'nexus', character: 'nexus' },

@@ -7,7 +7,8 @@ export default {
     "one": "HAOMA ONE",
     "labs": "Labs",
     "technology": "Technology",
-    "contact": "Contact"
+    "contact": "Contact",
+    "downloads": "Downloads"
   },
   "hero": {
     "eyebrow": "Software engineering & digital solutions",

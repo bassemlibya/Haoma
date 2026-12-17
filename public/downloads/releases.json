@@ -1,0 +1,66 @@
+{
+  "portal": "HAOMA Official Downloads",
+  "updated": "2026-12-17",
+  "version_scheme": "semver",
+  "products": [
+    {
+      "product_id": "haoma-edu",
+      "product_name": "HAOMA EDU",
+      "platform": "Web App",
+      "version": "0.1.0",
+      "build_number": "web",
+      "release_date": "2026-12-17",
+      "status": "available",
+      "file_name": null,
+      "file_size": null,
+      "download_url": "https://edu.haoma.ly",
+      "sha256": null,
+      "minimum_requirements": "Modern browser (Chrome, Edge, Safari, Firefox) with JavaScript enabled.",
+      "release_notes": "Web app with offline engine, sync reconciliation and security hardening.",
+      "release_notes_url": null,
+      "previous_versions": []
+    },
+    {
+      "product_id": "haoma-edu",
+      "product_name": "HAOMA EDU",
+      "platform": "Windows",
+      "version": "0.1.0",
+      "build_number": null,
+      "release_date": null,
+      "status": "coming_soon",
+      "file_name": null,
+      "file_size": null,
+      "download_url": null,
+      "sha256": null,
+      "minimum_requirements": "Windows 10 or later, 64-bit, 4 GB RAM, 200 MB free disk space.",
+      "release_notes": "Desktop package (Python/PySide6) is source-only in v0.1.0; binary build is pending.",
+      "release_notes_url": null,
+      "previous_versions": []
+    },
+    {
+      "product_id": "haoma-edu",
+      "product_name": "HAOMA EDU",
+      "platform": "Android",
+      "version": "0.1.0",
+      "build_number": null,
+      "release_date": null,
+      "status": "coming_soon",
+      "file_name": null,
+      "file_size": null,
+      "download_url": null,
+      "sha256": null,
+      "minimum_requirements": "Android 8.0 (API 26) or later.",
+      "release_notes": "Capacitor Android project is source-only in v0.1.0; APK build is pending.",
+      "release_notes_url": null,
+      "previous_versions": []
+    }
+  ],
+  "future_platforms": [
+    {
+      "product_id": "haoma-edu",
+      "product_name": "HAOMA EDU",
+      "platform": "iOS",
+      "status": "coming_soon"
+    }
+  ]
+}

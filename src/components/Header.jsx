@@ -16,6 +16,7 @@ export default function Header({ t, rtl, onToggleLang, jump }) {
         {LINKS.map((k) => (
           <a key={k} href={`#${TARGET[k]}`} onClick={go(TARGET[k])} className={k === 'one' ? 'nav-one' : undefined}>{t.nav[k]}</a>
         ))}
+        <a href="/downloads/" className="nav-downloads">{t.nav.downloads}</a>
       </nav>
       <div className="nav-actions">
         <button className="lang-toggle" onClick={onToggleLang} aria-label={rtl ? 'Switch to English' : 'التبديل إلى العربية'}>{rtl ? 'EN' : 'عربي'}</button>
