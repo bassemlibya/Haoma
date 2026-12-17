@@ -1,9 +1,6 @@
 name: HAOMA EDU Build
 
 on:
-  push:
-    branches:
-      - haoma-edu-build-pipeline
   workflow_dispatch:
     inputs:
       platform:
@@ -23,7 +20,7 @@ jobs:
   windows:
     name: Build Windows
     runs-on: windows-latest
-    if: ${{ github.event_name == 'push' || github.event.inputs.platform == 'windows' || github.event.inputs.platform == 'both' }}
+    if: ${{ github.event.inputs.platform == 'windows' || github.event.inputs.platform == 'both' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -101,7 +98,7 @@ jobs:
   android:
     name: Build Android
     runs-on: ubuntu-latest
-    if: ${{ github.event_name == 'push' || github.event.inputs.platform == 'android' || github.event.inputs.platform == 'both' }}
+    if: ${{ github.event.inputs.platform == 'android' || github.event.inputs.platform == 'both' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
