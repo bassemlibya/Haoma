@@ -73,7 +73,7 @@ jobs:
           foreach ($f in $files) {
             if (-not (Test-Path $f)) { throw "Missing $f" }
           }
-          if (-not (Test-Path "dist/HAOMA EDU/app")) { throw "Missing app resources in one-folder build" }
+          if (-not (Test-Path "dist/HAOMA EDU/_internal/app")) { throw "Missing app resources in one-folder build" }
           Write-Host "All Windows outputs present"
 
       - name: Compute checksums
