@@ -50,7 +50,7 @@ jobs:
 
       - name: Run desktop storage tests
         shell: pwsh
-        run: pytest desktop/tests/test_storage.py -q
+        run: python -m pytest desktop/tests/test_storage.py -q
 
       - name: Build portable EXE
         shell: pwsh
